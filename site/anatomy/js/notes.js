@@ -386,6 +386,22 @@ export const NOTES = {
     },
     src: ['g4-duden', 'wpde', 'spektrum', 'po', 'wpen', 'cnrtl', 'g4-uclouvain'],
   },
+  gewebearten: {
+    title: { en: 'Gewebearten: the four German tissue systems', fr: 'Gewebearten : les quatre systèmes de tissus allemands' },
+    body: {
+      en: [
+        'German botany sorts every plant tissue into four Gewebearten. The {{meristem}} is the Bildungsgewebe, the tissue that divides; the other three are finished tissues. From the {{apical-meristem}} come three primary meristems — the {{protoderm}}, the {{ground-meristem}} and the {{procambium}} — and each matures into one of the finished systems. ^spektrum,wpde,openstax^',
+        'The {{protoderm}} becomes the Abschlussgewebe, the dermal tissue: the {{epidermis}} and, in woody stems, the {{periderm}} with its cork. The {{ground-meristem}} becomes the Grundgewebe, the ground tissue: {{parenchyma}}, {{collenchyma}} and {{sclerenchyma}} — and {{aerenchyma}}, the airy form of parenchyma. The {{procambium}} becomes the Leitgewebe, the conducting tissue: the {{xylem}} and the {{phloem}}. ^spektrum,wpde,openstax^',
+        'On a trunk these line up from the inside out as the {{pith}} ([[de:Mark]]), the {{wood}} ([[de:Holz]]), the {{vascular-cambium}} ([[de:Kambium]]), the {{inner-bark}} or {{secondary-phloem}} ([[de:Bast]]) and the {{rhytidome}} ([[de:Borke]]); German [[de:Rinde]] is the bark as a whole. The bark words are split further in the Rinde–Borke–Bast note. ^spektrum,wpde^',
+      ],
+      fr: [
+        'La botanique allemande range chaque tissu végétal dans quatre Gewebearten. Le {{meristem}} est le Bildungsgewebe, le tissu qui se divise ; les trois autres sont des tissus achevés. De l’{{apical-meristem}} naissent trois méristèmes primaires — le {{protoderm}}, le {{ground-meristem}} et le {{procambium}} — et chacun mûrit en l’un des systèmes achevés. ^spektrum,wpde,openstax^',
+        'Le {{protoderm}} devient l’Abschlussgewebe, le tissu de revêtement : l’{{epidermis}} et, dans les tiges ligneuses, le {{periderm}} avec son liège. Le {{ground-meristem}} devient le Grundgewebe, le tissu fondamental : {{parenchyma}}, {{collenchyma}} et {{sclerenchyma}} — et l’{{aerenchyma}}, la forme aérée du parenchyme. Le {{procambium}} devient le Leitgewebe, le tissu conducteur : le {{xylem}} et le {{phloem}}. ^spektrum,wpde,openstax^',
+        'Sur un tronc, ces couches s’alignent de l’intérieur vers l’extérieur : la {{pith}} ([[de:Mark]]), le {{wood}} ([[de:Holz]]), le {{vascular-cambium}} ([[de:Kambium]]), le {{inner-bark}} ou {{secondary-phloem}} ([[de:Bast]]) et le {{rhytidome}} ([[de:Borke]]) ; l’allemand [[de:Rinde]] est l’écorce dans son ensemble. Les mots allemands de l’écorce sont détaillés dans la note Rinde–Borke–Bast. ^spektrum,wpde^',
+      ],
+    },
+    src: ['spektrum', 'wpde', 'openstax'],
+  },
 };
 
 /** Which entries show which notes. */
@@ -417,4 +433,5 @@ export const NOTE_ENTRIES = {
   'secondary-meristem': ['lateral-meristem', 'cambium', 'vascular-cambium', 'fascicular-cambium', 'interfascicular-cambium', 'shoot-cambium', 'root-cambium', 'phellogen'],
   bast: ['secondary-phloem', 'inner-bark', 'phloem-fibre', 'phloem'],
   'phyll-type-size': ['microphyll', 'megaphyll', 'mesophyll'],
+  gewebearten: ['meristem', 'protoderm', 'ground-meristem', 'procambium'],
 };

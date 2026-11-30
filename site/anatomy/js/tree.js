@@ -5,7 +5,7 @@ import { fold, foldGerman, buildIndex as buildTreeIndex, pathTo, descendantCount
 
 export { fold, foldGerman, pathTo, descendantCount, search };
 
-export const LANGS = ['la', 'fr', 'de', 'en'];
+export const LANGS = ['fr', 'de', 'en'];
 
 /** Search keys of an anatomy entry: every name, synonym and confusable word in every language. */
 export function anatomyKeys(e) {

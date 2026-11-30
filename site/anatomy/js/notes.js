@@ -254,12 +254,12 @@ export const NOTES = {
     title: { en: 'Hypophysis: a plant cell, a gland, a moss stalk', fr: 'Hypophyse : une cellule végétale, une glande, un pied de mousse' },
     body: {
       en: [
-        'In all four languages the word is first of all medical: [[de:Hypophyse]], [[fr:hypophyse]], [[en:hypophysis]] is the pituitary gland at the base of the brain. The TLFi and IATE give only this sense, so a general dictionary will not help. ^cnrtl,iate,spektrum^',
+        'In all three languages the word is first of all medical: [[de:Hypophyse]], [[fr:hypophyse]], [[en:hypophysis]] is the pituitary gland at the base of the brain. The TLFi and IATE give only this sense, so a general dictionary will not help. ^cnrtl,iate,spektrum^',
         'In plant embryology, the {{hypophysis}} is one cell: the uppermost cell of the {{suspensor}}, which the embryo takes in and which builds the centre of the root tip. German also calls it [[de:Keimanschluss]]. ^spektrum,po,g2-luettge2010^',
         'In mosses, the swollen top of the capsule stalk, just below the capsule, is the [[de:Apophyse]], [[fr:apophyse]], [[en:apophysis]], and is sometimes also called hypophysis (Spektrum, Plant Ontology). The French Wikipedia article on the embryo cell gives apophyse as a synonym, which mixes the two senses: for the embryo, say hypophyse only. ^spektrum,po,wpfr^',
       ],
       fr: [
-        'Dans les quatre langues, le mot est d’abord médical : [[de:Hypophyse]], hypophyse, [[en:hypophysis]] désigne la glande pituitaire, à la base du cerveau. Le TLFi et IATE ne donnent que ce sens : un dictionnaire général n’aide pas. ^cnrtl,iate,spektrum^',
+        'Dans les trois langues, le mot est d’abord médical : [[de:Hypophyse]], hypophyse, [[en:hypophysis]] désigne la glande pituitaire, à la base du cerveau. Le TLFi et IATE ne donnent que ce sens : un dictionnaire général n’aide pas. ^cnrtl,iate,spektrum^',
         'En embryologie végétale, l’{{hypophysis}} est une cellule : la plus haute du {{suspensor}}, que l’embryon intègre et qui forme le centre de la pointe de la racine. L’allemand l’appelle aussi [[de:Keimanschluss]]. ^spektrum,po,g2-luettge2010^',
         'Chez les mousses, le renflement au sommet du pied de la capsule, juste sous celle-ci, est l’apophyse ([[de:Apophyse]], [[en:apophysis]]), parfois appelée aussi hypophyse (Spektrum, Plant Ontology). L’article de Wikipédia sur la cellule de l’embryon donne apophyse comme synonyme, ce qui mêle les deux sens : pour l’embryon, dites seulement hypophyse. ^spektrum,po,wpfr^',
       ],

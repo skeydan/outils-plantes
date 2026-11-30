@@ -222,13 +222,13 @@ for (const device of Object.keys(devices)) {
     await waitCurrent(page, id);
   }
   ok(ids.length > 250, `anatomy: ${ids.length} entries rendered`);
-  // Drawings: every label stays inside its drawing, in the four languages.
+  // Drawings: every label stays inside its drawing, in the three languages.
   const { clipped, drawn, keys } = await page.evaluate(async () => {
     const { DRAWINGS } = await import('./anatomy/js/drawings.js');
     const out = [];
     let drawn = 0;
     for (const [key, d] of Object.entries(DRAWINGS)) {
-      for (const l of ['la', 'fr', 'de', 'en']) {
+      for (const l of ['fr', 'de', 'en']) {
         document.querySelectorAll('#a-labels button').forEach((b) => { if (b.dataset.l === l) b.click(); });
         location.hash = `anatomy/${d.for[0]}`;
         await new Promise((r) => setTimeout(r, 60));
@@ -245,7 +245,7 @@ for (const device of Object.keys(devices)) {
     return { clipped: out, drawn, keys: Object.keys(DRAWINGS).length };
   });
   ok(clipped.length === 0, `anatomy: labels outside the drawing: ${clipped.slice(0, 12).join('; ')}`);
-  ok(drawn === 4 * keys, `anatomy: drawings shown ${drawn / 4} of ${keys}`);
+  ok(drawn === 3 * keys, `anatomy: drawings shown ${drawn / 3} of ${keys}`);
   await page.click('#a-labels button[data-l="en"]');
   for (const id of ['fruit-types', 'stem-modified', 'pollen', 'meristem', 'prickle', 'root-types']) {
     await page.evaluate((id) => { location.hash = `anatomy/${id}`; }, id);

@@ -46,7 +46,7 @@ test('ids, links and citations used inside texts exist', () => {
   }
   const used = new Set();
   const collect = (list) => (list ?? []).forEach((s) => used.add(typeof s === 'string' ? s : s.k));
-  for (const e of ENTRIES) { collect(e.def.src); for (const l of LANGS) { collect(e.names[l].src); collect(e.names[l].checked); } }
+  for (const e of ENTRIES) { collect(e.def.src); if (e.wd) used.add('wd'); for (const l of LANGS) { collect(e.names[l].src); collect(e.names[l].checked); } }
   for (const n of Object.values(NOTES)) { collect(n.src); for (const p of [...n.body.en, ...n.body.fr]) for (const m of p.matchAll(/\^([a-z0-9-,]+)\^/g)) m[1].split(',').forEach((k) => used.add(k)); }
   for (const d of Object.values(DRAWINGS)) collect(d.src);
   for (const s of SOURCES) assert.ok(used.has(s.id), `source ${s.id} is listed but never cited`);
@@ -63,7 +63,7 @@ test('the hard cases have their notes, on the right entries', () => {
   for (const id of ['receptacle', 'hypanthium', 'accessory-fruit']) hasNote(id, 'bluetenboden');
 });
 
-test('search works in the four languages, with or without accents and umlauts', () => {
+test('search works in the three languages, with or without accents and umlauts', () => {
   assert.equal(fold('Tüpfel'), 'tupfel');
   assert.equal(foldGerman('Tüpfel'), 'tuepfel');
   for (const q of ['Tüpfel', 'tupfel', 'tuepfel', 'ponctuation', 'pit']) assert.equal(top(q), 'pit', q);
@@ -108,8 +108,8 @@ test('key terms are found, in the right place, in every language they have', () 
     assert.ok(ids('Porus', 6).includes(id), `Porus: ${ids('Porus', 6)}`);
     assert.ok(index.byId.get(id).notes.includes('porus'), `${id} should show note porus`);
   }
-  // Sakkoderm has no French, English or Latin equivalent: said so, not coined
-  for (const l of ['la', 'fr', 'en']) assert.equal(index.byId.get('saccoderm').names[l].term, null, l);
+  // Sakkoderm has no French or English equivalent: said so, not coined
+  for (const l of ['fr', 'en']) assert.equal(index.byId.get('saccoderm').names[l].term, null, l);
 });
 
 test('peroxisome kinds, oleosome, suspensor, hypophysis and the three primary meristems', () => {
@@ -125,7 +125,7 @@ test('peroxisome kinds, oleosome, suspensor, hypophysis and the three primary me
     ['Glyoxisom', 'glyoxysome'], ['Glyoxysom', 'glyoxysome'], ['glyoxysome', 'glyoxysome'],
     ['Oleosom', 'oleosome'], ['oléosome', 'oleosome'], ['corps lipidique', 'oleosome'], ['oil body', 'oleosome'], ['Sphärosomen', 'oleosome'],
     ['Hypophyse', 'hypophysis'], ['Keimanschluß', 'hypophysis'], ['hypophysis', 'hypophysis'],
-    ['Suspensor', 'suspensor'], ['suspenseur', 'suspensor'], ['Embryoträger', 'suspensor'], ['suspensorium', 'suspensor'],
+    ['Suspensor', 'suspensor'], ['suspenseur', 'suspensor'], ['Embryoträger', 'suspensor'],
     ['Wurzelkappe', 'root-cap'], ['Wurzelhaube', 'root-cap'], ['Calyptra', 'root-cap'],
     ['Protoderm', 'protoderm'], ['protoderme', 'protoderm'], ['Dermatogen', 'protoderm'],
     ['Grundmeristem', 'ground-meristem'], ['méristème fondamental', 'ground-meristem'], ['ground meristem', 'ground-meristem'],
@@ -140,8 +140,10 @@ test('peroxisome kinds, oleosome, suspensor, hypophysis and the three primary me
   // Hypophyse is also the pituitary gland and, in mosses, the apophysis: the note says so
   assert.ok(index.byId.get('hypophysis').notes.includes('hypophyse'));
   assert.equal(top('Apophyse'), 'hypophysis');
-  // No Latin is coined for the organelles or the young tissues
-  for (const id of ['leaf-peroxisome', 'glyoxysome', 'oleosome', 'hypophysis', 'protoderm', 'ground-meristem']) assert.equal(index.byId.get(id).names.la.term, null, id);
+  // The organelles and young tissues are named in French, German and English only
+  for (const id of ['leaf-peroxisome', 'glyoxysome', 'oleosome', 'hypophysis', 'protoderm', 'ground-meristem']) {
+    for (const l of ['fr', 'de', 'en']) assert.ok(index.byId.get(id).names[l].term, `${id}: ${l}`);
+  }
 });
 
 test('lateral meristems, cambia, periderm and the Bast pitfall hang together', () => {
@@ -171,10 +173,10 @@ test('the terms of Nutzpflanzen ch. 2 are found, in place, with the book cited',
   for (const id of ['ovary', 'style', 'stigma']) assert.equal(e(id).parent, 'pistil', id);
   assert.equal(e('seed-coat').parent, 'seed');
   for (const [q, id] of [
-    ['Vegetationskegel', 'shoot-apex'], ['punctum vegetationis', 'shoot-apex'], ['Vegetationskegel der Wurzel', 'root-meristem'],
-    ['Wurzelhaube', 'root-cap'], ['Fruchtknoten', 'ovary'], ['Ovar', 'ovary'], ['germen', 'ovary'],
+    ['Vegetationskegel', 'shoot-apex'], ['Vegetationskegel der Wurzel', 'root-meristem'],
+    ['Wurzelhaube', 'root-cap'], ['Fruchtknoten', 'ovary'], ['Ovar', 'ovary'],
     ['Griffel', 'style'], ['Stylus', 'style'], ['Narbe', 'stigma'], ['Stigma', 'stigma'],
-    ['Testa', 'seed-coat'], ['epispermium', 'seed-coat'], ['episperm', 'seed-coat'],
+    ['Testa', 'seed-coat'], ['episperm', 'seed-coat'],
   ]) assert.equal(top(q), id, q);
   // Vegetationskegel covers shoot and root apical meristems (Spektrum)
   for (const id of ['shoot-apex', 'apical-meristem', 'root-meristem']) assert.ok(ids('Vegetationskegel').includes(id), id);
@@ -194,7 +196,7 @@ test('the seed and seedling terms of Nutzpflanzen ch. 2: found, in place, grasse
   for (const [q, id] of [
     ['Mesokotyl', 'mesocotyl'], ['mésocotyle', 'mesocotyl'], ['mesocotyl', 'mesocotyl'],
     ['Scutellum', 'scutellum'], ['Schildchen', 'scutellum'],
-    ['Koleoptile', 'coleoptile'], ['Coleoptile', 'coleoptile'], ['Keimscheide', 'coleoptile'], ['coléoptile', 'coleoptile'], ['coleoptilum', 'coleoptile'],
+    ['Koleoptile', 'coleoptile'], ['Coleoptile', 'coleoptile'], ['Keimscheide', 'coleoptile'], ['coléoptile', 'coleoptile'],
     ['Koleorhiza', 'coleorhiza'], ['Coleorrhiza', 'coleorhiza'], ['Keimwurzelscheide', 'coleorhiza'], ['coléorhize', 'coleorhiza'], ['coléorrhize', 'coleorhiza'], ['root sheath', 'coleorhiza'],
     ['Kotyledon', 'cotyledon'], ['Hypokotyl', 'hypocotyl'], ['Epikotyl', 'epicotyl'], ['Plumula', 'plumule'],
     ['Funiculus', 'funiculus'], ['Perisperm', 'perisperm'], ['Endosperm', 'endosperm'], ['Mehlkörper', 'endosperm'],
@@ -209,8 +211,8 @@ test('the seed and seedling terms of Nutzpflanzen ch. 2: found, in place, grasse
     assert.ok(e(id).names.de.src.some((s) => s.k === 'g10-lieberei'), id);
     for (const l of ['fr', 'de', 'en']) assert.ok(e(id).names[l].term, `${id}: ${l}`);
   }
-  // no Latin coined: an empty Latin slot says where we looked
-  for (const id of ['mesocotyl', 'hypocotyl', 'epicotyl']) assert.ok(!e(id).names.la.term && e(id).names.la.checked.length >= 4, id);
+  // all three names are given for these grass organs
+  for (const id of ['mesocotyl', 'hypocotyl', 'epicotyl']) for (const l of ['fr', 'de', 'en']) assert.ok(e(id).names[l].term, `${id}: ${l}`);
 });
 
 test('tunica and corpus: under the shoot apex, found in every language, Schmidt 1924 cited', () => {
@@ -218,7 +220,6 @@ test('tunica and corpus: under the shoot apex, found in every language, Schmidt 
   for (const id of ['tunica', 'corpus']) {
     assert.equal(e(id).parent, 'shoot-apex', id);
     assert.ok(e(id).def.src.includes('g12-steeves2006'), id);
-    assert.equal(e(id).names.la.term, null, id);
   }
   for (const [q, id] of [['tunica', 'tunica'], ['Tunika', 'tunica'], ['corpus', 'corpus'], ['Corpus', 'corpus']]) assert.equal(top(q), id, q);
   assert.ok(e('tunica').see.includes('corpus') && e('corpus').see.includes('tunica'));
@@ -253,7 +254,7 @@ test('cataphyll, phyllode and sporophyll among the modified leaves; stamen and c
   for (const [q, id] of [['Niederblatt', 'cataphyll'], ['Kataphylla', 'cataphyll'], ['cataphylle', 'cataphyll'], ['Phyllodium', 'phyllode'], ['Blattstielblatt', 'phyllode'],
     ['phyllode', 'phyllode'], ['Sporophyll', 'sporophyll'], ['Sporenblatt', 'sporophyll'], ['Mikrosporophyll', 'stamen'], ['microsporophyll', 'stamen'],
     ['Megasporophyll', 'carpel'], ['mégasporophylle', 'carpel'], ['Karpell', 'carpel'], ['Stamen', 'stamen'], ['Perianth', 'perianth'], ['Blütenhülle', 'perianth'],
-    ['Tegmente', 'bud-scale'], ['Tegment', 'bud-scale'], ['tegmentum', 'bud-scale'], ['perula', 'bud-scale']]) assert.equal(top(q), id, q);
+    ['Tegmente', 'bud-scale'], ['Tegment', 'bud-scale']]) assert.equal(top(q), id, q);
   // floral leaves link back to the sporophyll, and the sporophyll to them
   for (const id of ['stamen', 'carpel', 'perianth']) {
     assert.ok(e(id).see.includes('sporophyll'), id);
@@ -298,11 +299,10 @@ test('chalaza under the ovule; microphyll and megaphyll as leaf types, Makrophyl
     ['ovaire', 'ovary'], ['Ovar', 'ovary'], ['Fruchtknoten', 'ovary'], ['Pistill', 'pistil'], ['stigmate', 'stigma'], ['Narbe', 'stigma'],
     ['Synergiden', 'synergid'], ['Griffel', 'style'], ['stylus', 'style'], ['nucelle', 'nucellus'], ['Integument', 'integument'],
     ['funicule', 'funiculus'], ['Funiculus', 'funiculus']]) assert.equal(top(q), id, q);
-  for (const [q, id] of [['ovaire infère', 'inferior-ovary'], ['unterständig', 'inferior-ovary'], ['ovarium inferum', 'inferior-ovary'],
-    ['ovaire supère', 'superior-ovary'], ['oberständig', 'superior-ovary'], ['ovarium superum', 'superior-ovary'],
+  for (const [q, id] of [['ovaire infère', 'inferior-ovary'], ['unterständig', 'inferior-ovary'],
+    ['ovaire supère', 'superior-ovary'], ['oberständig', 'superior-ovary'],
     ['Karyopse', 'caryopsis'], ['Achäne', 'achene'], ['akène', 'achene']]) assert.equal(top(q), id, q);
   assert.ok(ids('tégument').includes('integument') && ids('tégument').includes('seed-coat'));
-  assert.equal(e('megaphyll').names.la.term, null);
 });
 
 test('fruit and seed terms: raphe on ovule and seed, caruncle beside the aril, fruit wall layers under the pericarp', () => {
@@ -319,11 +319,11 @@ test('fruit and seed terms: raphe on ovule and seed, caruncle beside the aril, f
   for (const [q, id] of [['caruncula', 'caruncle'], ['caroncule', 'caruncle'], ['Caruncula', 'caruncle'], ['Samenschwiele', 'caruncle'],
     ['caruncle', 'caruncle'], ['seed raphe', 'seed-raphe'],
     // the terms that were already in the tree
-    ['Perikarp', 'pericarp'], ['péricarpe', 'pericarp'], ['pericarpium', 'pericarp'], ['Fruchtwand', 'pericarp'],
-    ['Exokarp', 'exocarp'], ['épicarpe', 'exocarp'], ['exocarpium', 'exocarp'], ['Mesokarp', 'mesocarp'], ['mésocarpe', 'mesocarp'],
-    ['mesocarpium', 'mesocarp'], ['Endokarp', 'endocarp'], ['endocarpe', 'endocarp'], ['endocarpium', 'endocarp'],
+    ['Perikarp', 'pericarp'], ['péricarpe', 'pericarp'], ['Fruchtwand', 'pericarp'],
+    ['Exokarp', 'exocarp'], ['épicarpe', 'exocarp'], ['Mesokarp', 'mesocarp'], ['mésocarpe', 'mesocarp'],
+    ['Endokarp', 'endocarp'], ['endocarpe', 'endocarp'],
     ['Hülse', 'legume'], ['legumen', 'legume'], ['gousse', 'legume'], ['pod', 'legume'], ['arillus', 'aril'], ['arille', 'aril'],
     ['Samenmantel', 'aril'], ['nucellus', 'nucellus'], ['nucelle', 'nucellus'], ['périsperme', 'perisperm'], ['Perisperm', 'perisperm'],
-    ['perispermium', 'perisperm'], ['endosperm', 'endosperm'], ['Endosperm', 'endosperm'], ['albumen', 'endosperm']]) assert.equal(top(q), id, q);
+    ['endosperm', 'endosperm'], ['Endosperm', 'endosperm'], ['albumen', 'endosperm']]) assert.equal(top(q), id, q);
   for (const q of ['raphe', 'raphé', 'Raphe', 'Samennaht', 'rhaphe']) assert.ok(ids(q, 2).includes('raphe') && ids(q, 2).includes('seed-raphe'), q);
 });

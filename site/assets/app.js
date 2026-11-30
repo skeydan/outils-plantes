@@ -10,7 +10,7 @@ import { parseRoute, routeHref, revealAnchor, TAB_IDS, DEFAULT_TAB } from './rou
 
 const TABS = [
   { id: 'anatomy', load: () => import('../anatomy/js/app.js'),
-    label: { en: 'Anatomy', fr: 'Anatomie' }, long: { en: 'Plant anatomy in four languages', fr: 'Anatomie végétale en quatre langues' } },
+    label: { en: 'Anatomy', fr: 'Anatomie' }, long: { en: 'Plant anatomy in three languages', fr: 'Anatomie végétale en trois langues' } },
   { id: 'water', load: () => import('../plant-water/js/app.js'),
     label: { en: 'Water potential', fr: 'Potentiel hydrique' }, long: { en: 'How water moves in plants', fr: 'Comment l’eau circule dans les plantes' } },
   { id: 'seeds', load: () => import('../seeds/js/app.js'),

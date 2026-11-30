@@ -9,9 +9,9 @@ a cited source, listed at the bottom of each tab.
 ## The ten tabs
 
 - **Anatomy** (`#anatomy`, code in `site/anatomy/`): a drill-down tree from
-  the whole plant to organs, tissues, cells and cell parts (297 entries),
-  names in Latin, French, German and English with the source of each name,
-  search in all four (accents, umlauts, one typo forgiven), a link per entry
+  the whole plant to organs, tissues, cells and cell parts (318 entries),
+  names in French, German and English with the source of each name,
+  search in all three (accents, umlauts, one typo forgiven), a link per entry
   (`#anatomy/bordered-pit`), translation-pitfall notes (Tüpfel and its
   family, Protoplast vs Protoplasma, Rinde/Borke/Bast, écorce and liber,
   cortex vs bark, Porus, Aleuron, Trachee, albumen, microphyll and
@@ -20,7 +20,7 @@ a cited source, listed at the bottom of each tab.
   stoma, root tip and section, flower, ovule, seed, drupe, cell, pits,
   conducting cells, ground tissues,
   chloroplast, fruit types, modified stems, thorn/spine/prickle and hairs,
-  anther and pollen, meristems, kinds of roots. Latin is given only when a source gives it.
+  anther and pollen, meristems, kinds of roots.
 - **Water potential** (`#water`, code in `site/plant-water/`):
   Ψ = Ψs + Ψp + Ψg + Ψm with a unit converter and a cell in a sugar
   solution; the compartments of the plant (vacuole, cytoplasm, cell wall,
@@ -193,7 +193,7 @@ put it after its parent or its siblings (children are shown in file order).
 - `id` (kebab-case, also the link `#anatomy/<id>`), `parent` (an existing
   id), `kind` (one of the keys of `KIND` in `site/anatomy/js/app.js`),
   `onto` (Plant or Gene Ontology id, or `null`), `wd` (Wikidata id, optional).
-- `names.la`, `names.fr`, `names.de`, `names.en`, all four always present:
+- `names.fr`, `names.de`, `names.en`, all three always present:
   `{"term": "...", "syn": [...], "src": [{"k": "<source id>", "url": "...",
   "loc": "where in the source"}], "remark": {"en": "...", "fr": "..."}}`.
   `confusable` lists false friends (search finds them; the entry then needs
@@ -217,7 +217,7 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
 ```
 
 - `tests/anatomy.test.mjs`: the tree is valid and fully sourced, notes,
-  drawings and links resolve, search in four languages (Tüpfel / tupfel /
+  drawings and links resolve, search in three languages (Tüpfel / tupfel /
   tuepfel, Borke, écorce, Spaltöffnung...).
 - `tests/plantwater.test.mjs`: surface tension (IAPWS table), van ’t Hoff,
   air potential from humidity, Jurin and Young–Laplace against the cited
@@ -270,7 +270,7 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   bar (ARIA, keyboard, lazy loading, history, language switch keeps the
   route, old addresses, no request to another site); every anatomy entry
   and every taxon opened; every drawing label checked to stay inside its
-  drawing in the four languages; the water calculators and the compartment
+  drawing in the three languages; the water calculators and the compartment
   examples; the microscope (verdicts for each combination, the image is
   drawn, dragging, a photograph that is not sharp enough says so, every
   specimen with every objective); fails on any console error, failed

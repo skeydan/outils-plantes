@@ -1,5 +1,5 @@
-// Plant anatomy in four languages: a drill-down tree with breadcrumbs,
-// search in Latin, French, German and English, a permalink per entry,
+// Plant anatomy in three languages: a drill-down tree with breadcrumbs,
+// search in French, German and English, a permalink per entry,
 // sourced names and definitions, translation pitfalls and drawings.
 import { lang } from '../../assets/site.js';
 import { routeHref } from '../../assets/route.js';
@@ -12,16 +12,15 @@ import { DRAWINGS, drawingFor } from './drawings.js';
 import { LANGS, buildIndex, pathTo, search } from './tree.js';
 
 const STR = {
-  title: { en: 'Plant anatomy in four languages', fr: 'Anatomie végétale en quatre langues' },
+  title: { en: 'Plant anatomy in three languages', fr: 'Anatomie végétale en trois langues' },
   lead: {
-    en: 'From the whole plant down to the cell wall: organs, tissues, cells and their parts, each with its Latin, French, German and English name, a short definition, its place in the tree and where every word comes from. Translation pitfalls are flagged.',
-    fr: 'De la plante entière jusqu’à la paroi cellulaire : organes, tissus, cellules et leurs parties, chacun avec son nom latin, français, allemand et anglais, une courte définition, sa place dans l’arbre et l’origine de chaque mot. Les pièges de traduction sont signalés.',
+    en: 'From the whole plant down to the cell wall: organs, tissues, cells and their parts, each with its French, German and English name, a short definition, its place in the tree and where every word comes from. Translation pitfalls are flagged.',
+    fr: 'De la plante entière jusqu’à la paroi cellulaire : organes, tissus, cellules et leurs parties, chacun avec son nom français, allemand et anglais, une courte définition, sa place dans l’arbre et l’origine de chaque mot. Les pièges de traduction sont signalés.',
   },
 };
 const T = (en, fr) => (lang() === 'fr' ? fr : en);
 
 const LANG_NAME = {
-  la: { en: 'Latin', fr: 'latin' },
   fr: { en: 'French', fr: 'français' },
   de: { en: 'German', fr: 'allemand' },
   en: { en: 'English', fr: 'anglais' },
@@ -61,11 +60,11 @@ const labelLang = () => S.labels ?? lang();
 
 const valid = (id) => (id && index.byId.has(id) ? id : null);
 
-/** The name of an entry in a language, falling back to English, French, German, then Latin
+/** The name of an entry in a language, falling back to English, French, then German
  * (a term that exists only in German, like Sakkoderm, is shown as the German word). */
 function nameOf(id, l = labelLang()) {
   const e = index.byId.get(id);
-  return e.names[l]?.term ?? e.names.en?.term ?? e.names.fr?.term ?? e.names.de?.term ?? e.names.la?.term ?? id;
+  return e.names[l]?.term ?? e.names.en?.term ?? e.names.fr?.term ?? e.names.de?.term ?? id;
 }
 const uiName = (id) => nameOf(id, lang());
 
@@ -75,7 +74,7 @@ function build(main) {
   els.searchIn = h('input', {
     id: 'a-search', type: 'search', autocomplete: 'off', spellcheck: 'false', role: 'combobox',
     'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': 'a-results',
-    placeholder: T('Search in Latin, French, German or English…', 'Chercher en latin, français, allemand ou anglais…'),
+    placeholder: T('Search in French, German or English…', 'Chercher en français, allemand ou anglais…'),
   });
   els.results = h('ul', { id: 'a-results', role: 'listbox', class: 'a-results', hidden: true, 'aria-label': T('Matching entries', 'Entrées trouvées') });
   els.searchMsg = h('p', { class: 'hint', id: 'a-search-msg', 'aria-live': 'polite' });
@@ -99,14 +98,6 @@ function build(main) {
     els.tree);
 
   els.entry = h('article', { class: 'card a-entry', id: 'a-entry', 'aria-live': 'polite', tabindex: '-1' });
-  const depthMax = Math.max(...index.depth.values());
-  const intro = h('section', { class: 'card a-about' },
-    h('h2', { text: T('How to read an entry', 'Comment lire une entrée') }),
-    h('ul', { class: 'a-about-list' },
-      h('li', {}, T('The four names are always shown together, in the order Latin, French, German, English, with synonyms and the sources of each name. When no Latin term could be found in the sources, the slot says so: Latin is never made up.', 'Les quatre noms sont toujours affichés ensemble, dans l’ordre latin, français, allemand, anglais, avec les synonymes et les sources de chaque nom. Quand aucun terme latin n’a été trouvé dans les sources, la case le dit : le latin n’est jamais inventé.')),
-      h('li', {}, T('A yellow box flags a translation pitfall: a word that means something else in another language, or two words that are easily confused.', 'Un encadré jaune signale un piège de traduction : un mot qui veut dire autre chose dans une autre langue, ou deux mots faciles à confondre.')),
-      h('li', {}, T(`The tree has ${ENTRIES.length} entries, up to ${depthMax} levels below the whole plant. It is a tree for browsing: some tissues occur in several organs and are filed once, with “see also” links.`, `L’arbre compte ${ENTRIES.length} entrées, jusqu’à ${depthMax} niveaux sous la plante entière. C’est un arbre pour naviguer : certains tissus existent dans plusieurs organes ; ils sont rangés une fois, avec des liens « voir aussi ».`)),
-      h('li', {}, T('Each entry has its own link (permalink): copy it to send someone straight to the term.', 'Chaque entrée a son propre lien (permalien) : copiez-le pour envoyer quelqu’un directement au terme.'))));
 
   const sources = h('section', { class: 'card wide sources', id: 'a-sources' }, h('h2', { text: 'Sources' }), list(),
     h('p', { class: 'small muted', text: T('Hierarchy and definitions follow the Plant Ontology (CC BY 4.0) and, for parts of cells, the Gene Ontology (CC BY 4.0), paraphrased in our own words. Multilingual labels from Wikidata (CC0) were checked against the glossaries and course pages listed. Drawings are our own.', 'La hiérarchie et les définitions suivent la Plant Ontology (CC BY 4.0) et, pour les parties de la cellule, la Gene Ontology (CC BY 4.0), reformulées avec nos mots. Les noms multilingues de Wikidata (CC0) ont été vérifiés dans les glossaires et pages de cours cités. Les dessins sont les nôtres.') }));
@@ -116,7 +107,7 @@ function build(main) {
     h('p', { class: 'lead muted', text: STR.lead[lang()] }),
     searchBox,
     h('div', { class: 'a-cols' }, els.entry, treeCard),
-    h('div', { class: 'tool-cols' }, intro, sources));
+    h('div', { class: 'tool-cols' }, sources));
 
   wireSearch();
   renderTree();
@@ -227,7 +218,7 @@ function drawingFigure(e) {
 }
 
 /**
- * Labels are names in four languages and some are long: grow the drawing's
+ * Labels are names in three languages and some are long: grow the drawing's
  * view box so that every label stays inside it (needs the SVG in the page).
  */
 function fitDrawing(svg) {
@@ -264,7 +255,7 @@ function renderEntry({ scroll = true } = {}) {
     h('div', { class: 'a-head' },
       h('h2', { id: 'a-title', text: uiName(e.id) }),
       h('span', { class: 'a-kind', text: KIND[e.kind]?.[lang()] ?? e.kind })),
-    h('div', { class: 'a-names', role: 'group', 'aria-label': T('Names in four languages', 'Noms en quatre langues') }, ...LANGS.map((l) => nameRow(e, l))),
+    h('div', { class: 'a-names', role: 'group', 'aria-label': T('Names in three languages', 'Noms en trois langues') }, ...LANGS.map((l) => nameRow(e, l))),
     h('p', { class: 'a-def' }, ...richText(e.def[lang()] ?? e.def.en), ' ', ...srcRefs(e.def.src)),
     ...(e.notes ?? []).map(noteBox),
     drawingFigure(e),

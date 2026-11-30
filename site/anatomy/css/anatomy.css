@@ -28,7 +28,6 @@
 .a-name + .a-name { border-top: 1px solid var(--hairline); }
 .a-name:nth-child(odd) { background: var(--surface-2); }
 .a-term { font-size: 1.12rem; font-weight: 650; }
-.a-name[data-l="la"] .a-term { font-style: italic; }
 .a-term-missing { color: var(--ink-2); font-style: italic; }
 .a-syn { color: var(--ink-2); font-size: 0.9rem; }
 .a-remark { display: block; color: var(--ink-2); font-size: 0.85rem; margin-top: 2px; }

@@ -329,6 +329,28 @@ test('primary vascular tissue: procambium, proto/meta parts, the comparison note
   assert.ok(DRAWINGS['primary-bundle'].for.includes('protophloem'));
 });
 
+test('fenestriform pits: the window-like cross-field pits of pines, without torus or margo', () => {
+  const e = (id) => index.byId.get(id);
+  assert.equal(e('fenestriform-pit').parent, 'pit');
+  for (const l of LANGS) assert.ok(e('fenestriform-pit').names[l].term, `fenestriform-pit: ${l}`);
+  for (const q of ['Fenstertüpfel', 'fenestriform pit', 'window-like pit', 'window pit',
+    'ponctuation fenestrée', 'ponctuation fenestriforme', 'ponctuation fenestroïde', 'oopore fenestriforme']) {
+    assert.equal(top(q), 'fenestriform-pit', q);
+  }
+  // The neighbouring pit terms keep their own searches.
+  assert.equal(top('Hoftüpfel'), 'bordered-pit');
+  assert.equal(top('Tüpfel'), 'pit');
+  // The three terms point at each other.
+  for (const id of ['bordered-pit', 'torus', 'margo']) assert.ok(e(id).see.includes('fenestriform-pit'), id);
+  assert.ok(e('fenestriform-pit').see.includes('torus') && e('fenestriform-pit').see.includes('margo'));
+  assert.ok(e('fenestriform-pit').def.en.includes('Pinus') && e('fenestriform-pit').def.fr.includes('Pinus'));
+  // The dedicated cross-section labels torus, margo and aperture; torus and margo use it.
+  for (const id of ['torus', 'margo']) assert.equal(DRAWINGS['bordered-pit'].for.includes(id), true, id);
+  assert.equal(e('bordered-pit').draw, 'bordered-pit');
+  assert.equal(e('torus').draw, 'bordered-pit');
+  assert.equal(e('margo').draw, 'bordered-pit');
+});
+
 test('fruit and seed terms: raphe on ovule and seed, caruncle beside the aril, fruit wall layers under the pericarp', () => {
   const e = (id) => index.byId.get(id);
   assert.equal(e('raphe').parent, 'ovule');

@@ -729,6 +729,40 @@ function pits(ctx) {
   return c.root;
 }
 
+/** One bordered pit pair in cross-section, large enough to label torus, margo and aperture. */
+function borderedPit(ctx) {
+  const c = canvas(ctx, 560, 430, ctx.T('A bordered pit pair between two tracheids, cross-section', 'Une paire de ponctuations aréolées entre deux trachéides, coupe'));
+  const bx = 280, by = 215, top = 60, bottom = 370;
+  // Pit chamber, drawn first so that the arched secondary walls overlap its edges.
+  c.s('path', { d: `M${bx - 55},${by} Q${bx},${by - 78} ${bx + 55},${by} Q${bx},${by + 78} ${bx - 55},${by} Z`, class: 'dr-pitcav' }, 'pit-chamber');
+  // Two secondary walls arching over the chamber, leaving a narrow aperture near the membrane.
+  for (const s of [-1, 1]) {
+    const d = `M${bx + s * 48},${top} V${by - 64} Q${bx + s * 48},${by - 22} ${bx + s * 10},${by - 13} L${bx + s * 10},${by - 6} Q${bx + s * 61},${by - 13} ${bx + s * 61},${by - 70} V${top} Z M${bx + s * 48},${bottom} V${by + 64} Q${bx + s * 48},${by + 22} ${bx + s * 10},${by + 13} L${bx + s * 10},${by + 6} Q${bx + s * 61},${by + 13} ${bx + s * 61},${by + 70} V${bottom} Z`;
+    c.s('path', { d, class: 'dr-wall2' }, 'bordered-pit');
+  }
+  // The pit membrane, thin above and below the chamber.
+  c.s('rect', { x: bx - 1.5, y: top, width: 3, height: by - 64 - top, class: 'dr-wall' }, 'pit-membrane');
+  c.s('rect', { x: bx - 1.5, y: by + 64, width: 3, height: bottom - (by + 64), class: 'dr-wall' }, 'pit-membrane');
+  // Margo: the thin, porous membrane flanking the torus.
+  for (const s of [-1, 1]) {
+    c.s('path', { d: `M${bx},${by + s * 64} V${by + s * 18}`, class: 'dr-margo-line' }, 'margo');
+    for (let k = 1; k <= 3; k++) {
+      const y = by + s * (18 + k * 12);
+      c.s('path', { d: `M${bx - 8},${y} Q${bx},${y + s * 4} ${bx + 8},${y}`, class: 'dr-margo-line' }, 'margo');
+    }
+  }
+  // Torus: the thickened central disc that can seal the aperture when the pit is aspirated.
+  c.s('rect', { x: bx - 6, y: by - 16, width: 12, height: 32, rx: 6, class: 'dr-torus' }, 'torus');
+  c.label('secondary-wall', 16, 34, { to: [bx - 54, 120] });
+  c.label('pit-chamber', 16, 306, { to: [bx - 14, by + 26] });
+  c.label('pit-membrane', 16, 336, { to: [bx, by - 52] });
+  c.label('torus', 544, 140, { anchor: 'end', to: [bx + 4, by] });
+  c.label('margo', 544, 182, { anchor: 'end', to: [bx, by - 40] });
+  c.label('pit-aperture', 544, 224, { anchor: 'end', to: [bx + 10, by - 9] });
+  c.label('bordered-pit', 544, 302, { anchor: 'end', to: [bx + 54, by - 50] });
+  return c.root;
+}
+
 function conducting(ctx) {
   const c = canvas(ctx, 480, 400, ctx.T('Conducting cells of the xylem and phloem', 'Cellules conductrices du xylème et du phloème'));
   c.text(ctx.T('xylem: dead at maturity', 'xylème : mortes à maturité'), 14, 20, { cls: 'dr-lbl' });
@@ -1575,6 +1609,8 @@ export const DRAWINGS = {
     caption: { en: 'A living plant cell. The protoplast is everything inside the cell wall, plasma membrane included. Sizes are not to scale.', fr: 'Une cellule végétale vivante. Le protoplaste est tout ce qui est à l’intérieur de la paroi, membrane plasmique comprise. Tailles pas à l’échelle.' }, src: ['go', 'openstax'] },
   pits: { render: pits, for: ['pit', 'simple-pit', 'bordered-pit', 'pit-pair', 'pit-membrane', 'pit-aperture', 'torus', 'margo', 'secondary-wall'],
     caption: { en: 'A pit is a gap in the secondary wall; the pit membrane (the two primary walls and the middle lamella) stays. In a bordered pit the secondary wall arches over the pit chamber. In conifers the membrane has a thick torus held by a porous margo; when one side fills with air, the torus seals the aperture.', fr: 'Une ponctuation est une lacune de la paroi secondaire ; la membrane de ponctuation (les deux parois primaires et la lamelle moyenne) demeure. Dans une ponctuation aréolée, la paroi secondaire forme une voûte au-dessus de la chambre. Chez les conifères, la membrane porte un torus épais tenu par une margo poreuse ; quand un côté se remplit d’air, le torus bouche l’ouverture.' }, src: ['g6-iawa1964', 'iawa-sw'] },
+  'bordered-pit': { render: borderedPit, for: ['bordered-pit', 'torus', 'margo', 'pit-chamber'],
+    caption: { en: 'A bordered pit pair between two tracheids, in cross-section. The secondary wall arches over the pit chamber and leaves only a narrow aperture; the pit membrane carries a thickened torus held in place by the porous margo. If one side fills with air, the torus is pressed against the aperture and seals the pit. Not to scale.', fr: 'Une paire de ponctuations aréolées entre deux trachéides, en coupe. La paroi secondaire forme une voûte au-dessus de la chambre et ne laisse qu’une étroite ouverture ; la membrane de ponctuation porte un torus épaissi, tenu par la margo (marge) poreuse. Si un côté se remplit d’air, le torus est plaqué contre l’ouverture et ferme la ponctuation. Pas à l’échelle.' }, src: ['g6-iawa1964', 'iawa-sw', 'g19-wpde-tuepfel'] },
   conducting: { render: conducting, for: ['tracheary', 'tracheid', 'vessel', 'vessel-element', 'perforation-plate', 'xylem-fibre', 'sieve-element', 'sieve-tube-element', 'sieve-plate', 'sieve-tube', 'companion-cell', 'xylem', 'phloem', 'vascular'],
     caption: { en: 'Water travels in dead, lignified cells: tracheids (through their pits) and vessels (through open perforation plates). Sugars travel in living sieve tube elements, joined by sieve plates and supported by companion cells.', fr: 'L’eau circule dans des cellules mortes et lignifiées : trachéides (par leurs ponctuations) et vaisseaux (par des perforations ouvertes). Les sucres circulent dans des tubes criblés vivants, reliés par des cribles et soutenus par des cellules compagnes.' }, src: ['po', 'openstax'] },
   'ground-tissues': { render: groundTissues, for: ['ground', 'parenchyma', 'collenchyma', 'sclerenchyma', 'fibre', 'tissue'],

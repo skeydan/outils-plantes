@@ -3,7 +3,7 @@
 // sourced names and definitions, translation pitfalls and drawings.
 import { lang } from '../../assets/site.js';
 import { routeHref } from '../../assets/route.js';
-import { h, citer } from '../../assets/ui.js';
+import { h, citer, printNode } from '../../assets/ui.js';
 import { renderTree as drawTree, wireSearch as wireSearchBox } from '../../assets/tree-ui.js';
 import { ENTRIES } from './entries.js';
 import { SOURCES } from './sources.js';
@@ -69,6 +69,39 @@ function nameOf(id, l = labelLang()) {
 const uiName = (id) => nameOf(id, lang());
 
 // ---------------------------------------------------------------- page skeleton
+/**
+ * A small comparison table under the tree: the primary vascular tissue made by
+ * the procambium against the secondary tissue made by the cambium. It can be
+ * printed on its own with the shared print UI.
+ */
+function comparisonCard() {
+  const head = T('Primary and secondary vascular tissue at a glance', 'Xylème et phloème primaires et secondaires en un coup d’œil');
+  const rows = [
+    [T('Origin', 'Origine'), T('procambium, a primary meristem', 'procambium, un méristème primaire'), T('vascular cambium, a secondary (lateral) meristem', 'cambium vasculaire, un méristème secondaire (latéral)')],
+    [T('When', 'Quand'), T('primary growth, while the organ lengthens', 'croissance primaire, pendant l’allongement de l’organe'), T('secondary growth, after lengthening', 'croissance secondaire, après l’allongement')],
+    [T('Where', 'Où'), T('inside each bundle: xylem inward, phloem outward', 'dans chaque faisceau : xylème vers l’intérieur, phloème vers l’extérieur'), T('in rings: wood inward, inner bark outward of the cambium', 'en anneaux : bois vers l’intérieur, liber vers l’extérieur du cambium')],
+    [T('Conducting cells', 'Cellules conductrices'), T('protoxylem then metaxylem; protophloem then metaphloem', 'protoxylème puis métaxylème ; protophloème puis métaphloème'), T('wood: tracheids and vessels, fibres, parenchyma; inner bark: sieve tubes and companion cells', 'bois : trachéides et vaisseaux, fibres, parenchyme ; liber : tubes criblés et cellules compagnes')],
+    [T('Later', 'Devenir'), T('stays in place; often stretched or crushed; the primary xylem borders the pith', 'reste en place ; souvent étiré ou écrasé ; le xylème primaire borde la moelle'), T('accumulates in growth rings; old phloem is crushed or isolated in the bark', 's’accumule en cernes ; le vieux liber est écrasé ou isolé dans l’écorce')],
+  ];
+  const table = h('div', { class: 'a-table-wrap' },
+    h('table', { class: 'kv a-compare-table' },
+      h('thead', {}, h('tr', {},
+        h('th', { scope: 'col', text: T('Criterion', 'Critère') }),
+        h('th', { scope: 'col', text: T('Primary (procambium)', 'Primaire (procambium)') }),
+        h('th', { scope: 'col', text: T('Secondary (cambium)', 'Secondaire (cambium)') }))),
+      h('tbody', {}, ...rows.map(([k, a, b]) => h('tr', {},
+        h('th', { scope: 'row', text: k }), h('td', { text: a }), h('td', { text: b }))))));
+  const ids = ['po', 'spektrum', 'g1-jussieu', 'g5-histoveg', 'g17-strasburger', 'openstax', 'g18-evert2006'];
+  return h('section', { class: 'card wide a-compare', id: 'a-compare' },
+    h('div', { class: 'a-compare-head' },
+      h('h2', { text: head }),
+      h('button', { type: 'button', class: 'chip-btn a-print', text: T('Export to PDF', 'Exporter en PDF'),
+        onclick: () => printNode({ title: head, node: table, sources: SOURCES.filter((s) => ids.includes(s.id)) }) })),
+    h('p', { class: 'hint', text: T('The two halves complete one picture: the primary tissue is the first vascular tissue and stays where primary growth laid it down; the secondary tissue is added later by the cambium.', 'Les deux moitiés complètent un même tableau : le tissu primaire est le premier tissu conducteur et reste là où la croissance primaire l’a mis ; le tissu secondaire est ajouté plus tard par le cambium.') }),
+    table,
+    h('p', { class: 'small muted' }, T('Sources: ', 'Sources : '), ...srcRefs(ids)));
+}
+
 const els = {};
 function build(main) {
   els.searchIn = h('input', {
@@ -107,7 +140,7 @@ function build(main) {
     h('p', { class: 'lead muted', text: STR.lead[lang()] }),
     searchBox,
     h('div', { class: 'a-cols' }, els.entry, treeCard),
-    h('div', { class: 'tool-cols' }, sources));
+    h('div', { class: 'tool-cols' }, comparisonCard(), sources));
 
   wireSearch();
   renderTree();

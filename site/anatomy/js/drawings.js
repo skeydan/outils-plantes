@@ -1504,6 +1504,38 @@ function rays(ctx) {
   return c.root;
 }
 
+function primaryBundle(ctx) {
+  const c = canvas(ctx, 620, 450, ctx.T('A primary vascular bundle, cross-section', 'Un faisceau conducteur primaire, coupe transversale'));
+  // Ground tissue and bundle sheath around the bundle.
+  c.s('rect', { x: 52, y: 66, width: 334, height: 308, rx: 20, class: 'dr-ground' }, 'xylem-parenchyma');
+  // The bundle runs from the outer phloem (top) to the inner xylem (bottom).
+  c.s('rect', { x: 80, y: 95, width: 280, height: 45, class: 'dr-protoph' }, 'protophloem');
+  c.s('rect', { x: 80, y: 140, width: 280, height: 60, class: 'dr-phloem' }, 'metaphloem');
+  c.s('rect', { x: 80, y: 200, width: 280, height: 9, class: 'dr-meri' }, 'fascicular-cambium');
+  c.s('rect', { x: 80, y: 209, width: 280, height: 91, class: 'dr-xylem' }, 'metaxylem');
+  c.s('rect', { x: 80, y: 300, width: 280, height: 45, class: 'dr-protox' }, 'protoxylem');
+  // Pith below the bundle (the centre of the stem).
+  c.s('rect', { x: 80, y: 366, width: 280, height: 28, class: 'dr-pith' }, 'pith');
+  // Conducting cells: sieve elements in the phloem, vessels in the xylem.
+  for (let x = 100; x < 350; x += 18) {
+    c.s('circle', { cx: x, cy: 117, r: 4.2, class: 'dr-sieve' });
+    c.s('circle', { cx: x + 7, cy: 168, r: 5, class: 'dr-sieve' });
+  }
+  for (const [x, y] of [[110, 235], [150, 245], [192, 232], [234, 248], [278, 234], [320, 246], [132, 278], [214, 276], [298, 280]]) c.s('circle', { cx: x, cy: y, r: 7, class: 'dr-vessel' }, 'metaxylem');
+  for (let x = 98; x < 350; x += 15) c.s('circle', { cx: x, cy: 322, r: 3.6, class: 'dr-vessel' }, 'protoxylem');
+  // Braces for the two whole tissues, labels for their two parts.
+  c.brace('primary-phloem', 74, 95, 74, 200, -1, { gap: 2 });
+  c.brace('primary-xylem', 74, 209, 74, 345, -1, { gap: 2 });
+  c.label('protophloem', 402, 112, { to: [360, 117] });
+  c.label('metaphloem', 402, 162, { to: [360, 170] });
+  c.label('fascicular-cambium', 402, 205, { to: [360, 204] });
+  c.label('metaxylem', 402, 252, { to: [360, 252] });
+  c.label('protoxylem', 402, 320, { to: [360, 322] });
+  c.label('pith', 402, 380, { to: [360, 380] });
+  c.text(ctx.T('A stem bundle: phloem outward, xylem inward', 'Faisceau de tige : phloème vers l’extérieur, xylème vers l’intérieur'), 20, 428);
+  return c.root;
+}
+
 export const DRAWINGS = {
   plant: { render: plant, for: ['plant', 'stem', 'root', 'node', 'internode', 'bud', 'terminal-bud', 'primary-root', 'lateral-root'],
     caption: { en: 'The organs of a flowering plant: the shoot (stem, leaves, buds, flowers, fruits) and the roots.', fr: 'Les organes d’une plante à fleurs : la partie aérienne (tige, feuilles, bourgeons, fleurs, fruits) et les racines.' }, src: ['po', 'openstax'] },
@@ -1519,6 +1551,8 @@ export const DRAWINGS = {
     caption: { en: 'The phellogen divides outwards into phellem (cork) and inwards into phelloderm, so the cells lie in radial files. In a lenticel the cork cells are loose, leaving air spaces.', fr: 'Le phellogène se divise vers l’extérieur en phellème (liège) et vers l’intérieur en phelloderme : les cellules sont alignées en files radiales. Dans une lenticelle, les cellules sont lâches et laissent passer l’air.' }, src: ['po', 'g1-nickrent'] },
   'stem-primary': { render: stemPrimary, for: ['stem-primary', 'stem-epidermis', 'starch-sheath', 'vascular-bundle', 'primary-xylem', 'primary-phloem', 'fascicular-cambium', 'pith', 'pith-ray', 'protoxylem', 'metaxylem'],
     caption: { en: 'In a young eudicot stem the vascular bundles form a ring, phloem towards the outside and xylem towards the centre.', fr: 'Dans une jeune tige de eudicotylédone, les faisceaux forment un cercle, le phloème vers l’extérieur et le xylème vers le centre.' }, src: ['po', 'openstax'] },
+  'primary-bundle': { render: primaryBundle, for: ['primary-xylem', 'primary-phloem', 'protoxylem', 'metaxylem', 'protophloem', 'metaphloem', 'vascular-bundle'],
+    caption: { en: 'A collateral bundle of a young stem in cross-section, the outside upwards. The primary phloem lies outside the cambium: protophloem first, then metaphloem. The primary xylem lies inside: metaxylem next to the cambium, protoxylem on the pith side (endarch). Not to scale.', fr: 'Un faisceau collatéral de jeune tige en coupe transversale, l’extérieur vers le haut. Le phloème primaire est à l’extérieur du cambium : d’abord le protophloème, puis le métaphloème. Le xylème primaire est à l’intérieur : le métaxylème près du cambium, le protoxylème du côté de la moelle (disposition endarche). Pas à l’échelle.' }, src: ['po', 'spektrum', 'g1-jussieu', 'g5-histoveg', 'g18-evert2006'] },
   'leaf-section': { render: leafSection, for: ['mesophyll', 'palisade', 'spongy', 'intercellular-space', 'leaf-epidermis', 'cuticle', 'substomatal-cavity', 'bundle-sheath', 'leaf-vein', 'midrib'],
     caption: { en: 'Light comes from above: the palisade cells are packed under the upper epidermis, the spongy cells leave air spaces that open to the outside through the stomata of the lower epidermis.', fr: 'La lumière vient d’en haut : les cellules palissadiques sont serrées sous l’épiderme supérieur ; les cellules lacuneuses laissent des espaces d’air qui s’ouvrent vers l’extérieur par les stomates de l’épiderme inférieur.' }, src: ['po', 'openstax'] },
   'leaf-parts': { render: leafParts, for: ['leaf', 'lamina', 'petiole', 'leaf-base', 'stipule', 'axillary-bud', 'leaf-compound', 'leaflet'],

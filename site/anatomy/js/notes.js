@@ -402,6 +402,22 @@ export const NOTES = {
     },
     src: ['spektrum', 'wpde', 'openstax'],
   },
+  'primary-secondary': {
+    title: { en: 'Primary and secondary xylem and phloem: procambium or cambium?', fr: 'Xylème et phloème primaires ou secondaires : procambium ou cambium ?' },
+    body: {
+      en: [
+        'The first vascular tissue a plant makes is primary. The {{procambium}}, one of the three primary meristems left just behind the {{apical-meristem}}, gives the {{primary-xylem}} on the inner side of each {{vascular-bundle}} and the {{primary-phloem}} on its outer side, while the organ is still growing longer. ^po,spektrum,openstax^',
+        'Secondary vascular tissue comes later and from another maker. The {{vascular-cambium}} adds secondary xylem ({{wood}}) inwards and secondary phloem ({{secondary-phloem|bast or liber}}) outwards. It begins as leftover procambium inside the bundles, the {{fascicular-cambium}}, and is completed between them by parenchyma that divides again, the {{interfascicular-cambium}}. So primary and secondary are not two tissues placed side by side: they are two phases and two makers, procambium during primary growth and cambium during secondary growth. ^g17-strasburger,g17-elte,g1-unisciel,g18-evert2006^',
+        'Each primary tissue matures in two steps. {{protoxylem}} and {{protophloem}} come first, while the organ is still elongating, and their narrow cells are often stretched and crushed. {{metaxylem}} and {{metaphloem}} follow with wider conducting cells. In a stem bundle the protoxylem lies on the pith side and the metaxylem towards the phloem (endarch); in a root the order is reversed (exarch). Secondary growth pushes the primary phloem outward and crushes it, while the primary xylem stays as a small core at the edge of the pith. ^po,spektrum,g1-jussieu,g5-histoveg,g18-evert2006^',
+      ],
+      fr: [
+        'Le premier tissu conducteur qu’une plante fabrique est primaire. Le {{procambium}}, l’un des trois méristèmes primaires laissés juste derrière l’{{apical-meristem}}, donne le {{primary-xylem}} du côté interne de chaque {{vascular-bundle}} et le {{primary-phloem}} du côté externe, pendant que l’organe s’allonge encore. ^po,spektrum,openstax^',
+        'Le tissu conducteur secondaire vient plus tard et d’un autre fabricant. Le {{vascular-cambium}} ajoute du xylème secondaire (le {{wood|bois}}) vers l’intérieur et du phloème secondaire (le {{secondary-phloem|liber}}) vers l’extérieur. Il commence comme un reste de procambium dans les faisceaux, le {{fascicular-cambium}}, et se complète entre eux par du parenchyme qui se remet à se diviser, le {{interfascicular-cambium}}. Primaire et secondaire ne sont donc pas deux tissus côte à côte : ce sont deux phases et deux fabricants, le procambium pendant la croissance primaire et le cambium pendant la croissance secondaire. ^g17-strasburger,g17-elte,g1-unisciel,g18-evert2006^',
+        'Chaque tissu primaire mûrit en deux temps. Le {{protoxylem}} et le {{protophloem}} viennent d’abord, pendant l’allongement de l’organe, et leurs cellules étroites sont souvent étirées puis écrasées. Le {{metaxylem}} et le {{metaphloem}} suivent, à cellules conductrices plus larges. Dans un faisceau de tige, le protoxylème regarde la moelle et le métaxylème le phloème (disposition endarche) ; dans une racine, l’ordre s’inverse (exarche). La croissance secondaire repousse le phloème primaire vers l’extérieur et l’écrase, tandis que le xylème primaire demeure en un petit cœur au bord de la moelle. ^po,spektrum,g1-jussieu,g5-histoveg,g18-evert2006^',
+      ],
+    },
+    src: ['po', 'spektrum', 'openstax', 'g17-strasburger', 'g17-elte', 'g1-unisciel', 'g18-evert2006', 'g1-jussieu', 'g5-histoveg'],
+  },
 };
 
 /** Which entries show which notes. */
@@ -434,4 +450,5 @@ export const NOTE_ENTRIES = {
   bast: ['secondary-phloem', 'inner-bark', 'phloem-fibre', 'phloem'],
   'phyll-type-size': ['microphyll', 'megaphyll', 'mesophyll'],
   gewebearten: ['meristem', 'protoderm', 'ground-meristem', 'procambium'],
+  'primary-secondary': ['primary-xylem', 'primary-phloem', 'protoxylem', 'metaxylem', 'protophloem', 'metaphloem', 'xylem', 'phloem', 'wood', 'secondary-phloem', 'procambium', 'cambium', 'vascular-cambium'],
 };

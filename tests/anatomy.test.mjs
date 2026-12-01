@@ -305,6 +305,30 @@ test('chalaza under the ovule; microphyll and megaphyll as leaf types, Makrophyl
   assert.ok(ids('tégument').includes('integument') && ids('tégument').includes('seed-coat'));
 });
 
+test('primary vascular tissue: procambium, proto/meta parts, the comparison note and drawing', () => {
+  const e = (id) => index.byId.get(id);
+  assert.equal(e('primary-xylem').parent, 'vascular-bundle');
+  assert.equal(e('primary-phloem').parent, 'vascular-bundle');
+  for (const id of ['protoxylem', 'metaxylem']) assert.equal(e(id).parent, 'primary-xylem', id);
+  for (const id of ['protophloem', 'metaphloem']) assert.equal(e(id).parent, 'primary-phloem', id);
+  // The four part-entries, the two whole tissues: named in three languages,
+  // carrying the primary-vs-secondary note and the dedicated bundle drawing.
+  for (const id of ['primary-xylem', 'primary-phloem', 'protoxylem', 'metaxylem', 'protophloem', 'metaphloem']) {
+    for (const l of ['fr', 'de', 'en']) assert.ok(e(id).names[l].term, `${id}: ${l}`);
+    assert.ok(e(id).notes.includes('primary-secondary'), id);
+    assert.equal(e(id).draw, 'primary-bundle', id);
+  }
+  for (const id of ['primary-xylem', 'primary-phloem']) assert.ok(e(id).def.fr.includes('procambium'), id);
+  for (const [q, id] of [
+    ['xylème primaire', 'primary-xylem'], ['phloème primaire', 'primary-phloem'],
+    ['Protoxylem', 'protoxylem'], ['Metaxylem', 'metaxylem'],
+    ['protophloème', 'protophloem'], ['métaphloème', 'metaphloem'],
+    ['Protophloem', 'protophloem'], ['Metaphloem', 'metaphloem'],
+  ]) assert.equal(top(q), id, q);
+  assert.ok(NOTES['primary-secondary']);
+  assert.ok(DRAWINGS['primary-bundle'].for.includes('protophloem'));
+});
+
 test('fruit and seed terms: raphe on ovule and seed, caruncle beside the aril, fruit wall layers under the pericarp', () => {
   const e = (id) => index.byId.get(id);
   assert.equal(e('raphe').parent, 'ovule');

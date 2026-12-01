@@ -39,6 +39,18 @@
 .a-flag { display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; border-radius: 50%; background: var(--yellow); color: #10201c; font-weight: 800; font-size: 0.85em; flex: none; }
 .a-prov th { width: 7em; font-weight: 600; color: var(--ink-2); }
 
+/* Comparison table (primary vs secondary vascular tissue) */
+.a-compare-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.a-compare-head h2 { margin: 0; }
+.a-table-wrap { overflow-x: auto; margin-top: 8px; }
+.a-compare-table { min-width: 660px; }
+.a-compare-table thead th { text-align: left; font-weight: 650; }
+.a-compare-table tbody th { white-space: normal; width: 22%; }
+.a-compare .small { margin-top: 8px; }
+@media print {
+  .print-area .a-table-wrap { overflow: visible; }
+}
+
 /* Drawings (our own SVG) */
 .a-fig { margin: 14px 0; }
 .a-fig svg { width: 100%; height: auto; display: block; max-height: 520px; }
@@ -86,6 +98,8 @@
 .dr-pith { fill: color-mix(in oklab, var(--g1) 18%, var(--an-cell)); stroke: var(--an-line); stroke-width: 0.9; }
 .dr-ray { fill: color-mix(in oklab, var(--g1) 45%, var(--an-cell)); stroke: var(--an-line); stroke-width: 0.6; stroke-dasharray: 2 2; }
 .dr-vessel { fill: var(--an-cell); stroke: var(--an-xylem); stroke-width: 1; }
+.dr-protox { fill: color-mix(in oklab, var(--an-xylem) 46%, var(--an-cell)); stroke: var(--an-xylem); stroke-width: 1; stroke-dasharray: 2 2; }
+.dr-protoph { fill: color-mix(in oklab, var(--an-phloem) 46%, var(--an-cell)); stroke: var(--an-phloem); stroke-width: 1; stroke-dasharray: 2 2; }
 .dr-heart { fill: color-mix(in oklab, var(--an-xylem) 42%, var(--an-cell)); }
 .dr-late { fill: color-mix(in oklab, var(--an-xylem) 55%, var(--an-cell)); stroke: none; }
 .dr-cork-line { fill: none; stroke: var(--an-cork); stroke-width: 1.4; }

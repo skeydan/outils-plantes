@@ -1,6 +1,9 @@
 // Germination data. Every species entry is written from the cited sources;
 // the PDF this tab started from is treated as untrusted data and corrected in
 // CORRECTIONS below. Bilingual text is {en, fr}; the language helper picks one.
+// Dormancy-breaking recommendations and ecology live in recommendations.js and
+// are merged into each species below, so a species record is complete here.
+import { RECOMMENDATIONS } from './recommendations.js';
 
 export const DORMANCY = [
   {
@@ -183,7 +186,7 @@ export const TREATMENTS = [
   },
 ];
 
-export const SPECIES = [
+const SPECIES_BASE = [
   {
     id: 'acacia-baileyana', name: 'Acacia baileyana', author: 'F.Muell.', family: 'Fabaceae',
     common: { fr: ['mimosa de Bailey'], en: ['Bailey’s wattle'], de: ['Bailey-Akazie'] },
@@ -611,6 +614,13 @@ export const SPECIES = [
   },
 ];
 
+/** Each species record plus its dormancy-breaking recommendation and ecology. */
+export const SPECIES = SPECIES_BASE.map((s) => {
+  const extra = RECOMMENDATIONS[s.id];
+  if (!extra) throw new Error(`missing recommendation for ${s.id}`);
+  return { ...s, ecology: extra.ecology, recommendation: extra.recommendation };
+});
+
 export const STEPS = [
   {
     title: { en: 'Look at the dispersal unit', fr: 'Regarder l’unité de dispersion' },
@@ -807,5 +817,13 @@ export const CORRECTIONS = [
       fr: 'Le PDF applique un trempage de 72 h à 30 °C, de la lumière rouge à 660 nm et de la fumée liquide à des espèces qui n’en ont pas besoin. Faire tremper des graines récalcitrantes pendant des jours est nocif ; la lumière rouge et la fumée sont des signaux spécifiques, pas des clés générales. Les traitements de cet onglet sont rattachés aux espèces pour lesquelles il existe des données.',
     },
     src: ['luro2023', 'wpsm'],
+  },
+  {
+    title: { en: 'The 3 % H₂O₂ “disinfection” citation does not resolve', fr: 'La citation du bain de H₂O₂ à 3 % ne se résout pas' },
+    body: {
+      en: 'The treatment table gives a 5-minute dip in 3 % hydrogen peroxide as a disinfection step and cites Blom et al. (1992), DOI 10.1094/Phyto-82-1085, which Crossref does not return. Even taken as nursery practice, a disinfectant is not a dormancy treatment: it does not replace fresh seed for citrus. The recommendation above does not rely on it.',
+      fr: 'Le tableau des traitements donne un bain de 5 minutes dans du peroxyde d’hydrogène à 3 % comme désinfection et cite Blom et al. (1992), DOI 10.1094/Phyto-82-1085, que Crossref ne renvoie pas. Même pris comme pratique de pépinière, un désinfectant n’est pas un traitement de dormance : il ne remplace pas la graine fraîche chez les agrumes. La recommandation ci-dessus ne s’appuie pas dessus.',
+    },
+    src: ['luro2023'],
   },
 ];

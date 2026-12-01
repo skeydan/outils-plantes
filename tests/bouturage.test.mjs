@@ -59,7 +59,7 @@ test('species: fourteen complete bilingual records with a cut and a layer', () =
     assert.ok(['easy', 'moderate', 'difficult'].includes(s.difficulty), `${s.id} difficulty`);
     assert.ok(s.cut.types.length, `${s.id} has cut types`);
     for (const id of s.cut.types) assert.ok(CUT_IDS.has(id), `${s.id} cut type ${id}`);
-    assert.ok(hasBoth(s.cut.when) && hasBoth(s.cut.hormone) && hasBoth(s.cut.rooting) && hasBoth(s.cut.protocol), `${s.id} cut bilingual`);
+    assert.ok(hasBoth(s.cut.when) && hasBoth(s.cut.substrate) && hasBoth(s.cut.hormone) && hasBoth(s.cut.rooting) && hasBoth(s.cut.protocol), `${s.id} cut bilingual`);
     assert.ok(s.layer && s.layer.type, `${s.id} has a layer decision`);
     if (s.layer.type === 'none') {
       assert.ok(hasBoth(s.layer.why), `${s.id} explains why no layering`);

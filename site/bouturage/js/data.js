@@ -167,6 +167,7 @@ export const SPECIES = [
     difficulty: 'moderate',
     cut: {
       types: ['semi', 'soft'],
+      substrate: { en: 'Drained mix: peat–perlite or peat–sand; base at 20–25 °C.', fr: 'Mélange drainant : tourbe-perlite ou tourbe-sable ; base à 20–25 °C.' },
       when: { en: 'Late spring to summer, on hardened current-year shoots.', fr: 'Fin printemps à l’été, sur pousses de l’année durcies.' },
       hormone: { en: 'IBA 0.1–0.3 % (1 000–3 000 ppm), useful.', fr: 'AIB 0,1–0,3 % (1 000–3 000 ppm), utile.' },
       rooting: { en: '4–6 weeks with bottom heat and mist.', fr: '4–6 semaines avec chaleur de fond et brumisation.' },
@@ -204,6 +205,7 @@ export const SPECIES = [
     difficulty: 'difficult',
     cut: {
       types: ['semi', 'hard'],
+      substrate: { en: 'Peat–perlite 50/50, kept humid, indirect light.', fr: 'Tourbe-perlite 50/50, maintenu humide, lumière indirecte.' },
       when: { en: 'Early June for semi-hardwood; hardwood in the dormant season.', fr: 'Début juin pour la semi-aoûtée ; bois dormant en hiver.' },
       hormone: { en: 'Auxin is not the limiting factor: in one trial, IBA and growth-promoting bacteria had no significant effect.', fr: 'L’auxine n’est pas le facteur limitant : dans un essai, l’AIB et des bactéries favorisantes n’ont pas eu d’effet significatif.' },
       rooting: { en: '6–12 weeks, low and irregular.', fr: '6–12 semaines, faible et irrégulier.' },
@@ -217,8 +219,8 @@ export const SPECIES = [
       type: 'air',
       when: { en: 'Spring to summer, on a vigorous shoot.', fr: 'Printemps à l’été, sur une pousse vigoureuse.' },
       protocol: {
-        en: 'The technique is the same as for Citrus, but successes are anecdotal and irregular. For a reliable plant, sow then graft.',
-        fr: 'La technique est celle des agrumes, mais les réussites sont anecdotiques et irrégulières. Pour un plant fiable, semer puis greffer.',
+        en: 'The technique is the same as for Citrus, tried on a sucker, but successes are anecdotal and irregular. For a reliable plant, sow then graft.',
+        fr: 'La technique est celle des agrumes, tentée sur un rejet, mais les réussites sont anecdotiques et irrégulières. Pour un plant fiable, semer puis greffer.',
       },
       src: ['rhs-airlayer'],
     },
@@ -227,8 +229,8 @@ export const SPECIES = [
       fr: 'D’abord semer, puis greffer : bien plus fiable que bouture ou marcotte. Le porte-greffe juvénile garde aussi la bonne capacité d’enracinement que le bois adulte perd.',
     },
     note: {
-      en: 'The PDF said that IBA and “promoting bacteria” do not improve rooting. That is true of one 2019 trial, but the decisive factor is juvenility, not the product.',
-      fr: 'Le PDF affirmait que l’AIB et des « bactéries favorisantes » n’améliorent pas l’enracinement. C’est vrai dans un essai de 2019, mais le facteur décisif est la juvénilité, pas le produit.',
+      en: 'The PDF said that IBA and “promoting bacteria” do not improve rooting. That is true of one 2019 trial, but the decisive factor is juvenility, not the product. The course notes add that ‘Flying Dragon’ follows the same protocol and is potted on 4–6 weeks after rooting; no trial source verified that timing, so treat it as garden practice.',
+      fr: 'Le PDF affirmait que l’AIB et des « bactéries favorisantes » n’améliorent pas l’enracinement. C’est vrai dans un essai de 2019, mais le facteur décisif est la juvénilité, pas le produit. Les notes de cours ajoutent que ‘Flying Dragon’ suit le même protocole et se rempote 4–6 semaines après l’enracinement ; aucune source d’essai n’a vérifié ce délai, à traiter comme une pratique de jardin.',
     },
     sources: ['bhusal2003', 'cinar2019', 'andrade2003', 'rhs-airlayer'],
   },
@@ -241,12 +243,13 @@ export const SPECIES = [
     difficulty: 'moderate',
     cut: {
       types: ['semi'],
+      substrate: { en: 'Open, drained mix (peat–perlite), high air humidity.', fr: 'Mélange ouvert et drainant (tourbe-perlite), forte humidité de l’air.' },
       when: { en: 'Spring to early summer, on young material.', fr: 'Printemps au début de l’été, sur matériel jeune.' },
       hormone: { en: 'Useful but not indispensable on juvenile cuttings.', fr: 'Utile mais non indispensable sur boutures juvéniles.' },
       rooting: { en: '5–9 days in the best trials; 6–8 weeks in ordinary nursery conditions.', fr: '5–9 jours dans les meilleurs essais ; 6–8 semaines en conditions de pépinière ordinaires.' },
       protocol: {
-        en: 'Use only juvenile material: cuttings from seedlings a few months old, or from trees under about five years. Take 15–20 cm of the current-year shoot, remove the lower two-thirds of leaves, cut below a node, and root under high humidity at 25–30 °C in bright indirect light. Cuttings from old trees fail; an inhibitor accumulates with age.',
-        fr: 'N’utiliser que du matériel juvénile : boutures de semis de quelques mois, ou d’arbres de moins de cinq ans environ. Prélever 15–20 cm de pousse de l’année, retirer les feuilles des deux tiers inférieurs, couper sous un nœud et raciner sous forte humidité à 25–30 °C, à lumière vive indirecte. Les boutures d’arbres âgés échouent ; un inhibiteur s’accumule avec l’âge.',
+        en: 'Use only juvenile material: cuttings from seedlings a few months old, or from trees under about five years. Take 15–20 cm of the current-year shoot, without flowers or capsules, remove the lower two-thirds of leaves, cut below a node, and root under high humidity at 25–30 °C in bright indirect light. Cuttings from old trees fail; an inhibitor accumulates with age.',
+        fr: 'N’utiliser que du matériel juvénile : boutures de semis de quelques mois, ou d’arbres de moins de cinq ans environ. Prélever 15–20 cm de pousse de l’année, sans fleurs ni capsules, retirer les feuilles des deux tiers inférieurs, couper sous un nœud et raciner sous forte humidité à 25–30 °C, à lumière vive indirecte. Les boutures d’arbres âgés échouent ; un inhibiteur s’accumule avec l’âge.',
       },
       src: ['davidson1974', 'rhs-semi'],
     },
@@ -271,13 +274,14 @@ export const SPECIES = [
     difficulty: 'easy',
     sex: true,
     cut: {
-      types: ['hard', 'semi'],
+      types: ['hard', 'semi', 'root'],
+      substrate: { en: 'Well-drained, gritty medium (peat–perlite or sand); frames outdoors.', fr: 'Substrat drainant et granuleux (tourbe-perlite ou sable) ; châssis en extérieur.' },
       when: { en: 'Hardwood in late winter (planted in March); semi-hardwood in early summer.', fr: 'Aoûtée en fin d’hiver (plantée en mars) ; semi-aoûtée au début de l’été.' },
       hormone: { en: 'IBA 500–1 000 ppm helps; 1 000 ppm was best in a cultivar trial, 2 000 ppm reduced rooting. Hormone is not indispensable.', fr: 'AIB 500–1 000 ppm aide ; 1 000 ppm était le meilleur dans un essai variétal, 2 000 ppm réduisaient l’enracinement. L’hormone n’est pas indispensable.' },
       rooting: { en: '4–8 weeks.', fr: '4–8 semaines.' },
       protocol: {
-        en: 'Take 15–20 cm of one-year wood in dormancy, or 15 cm semi-hardwood shoots in early summer. Plant one third to one half buried; semi-hardwood needs mist and bottom heat. Cuttings preserve the sex of the mother plant, which seed cannot do.',
-        fr: 'Prélever 15–20 cm de bois de l’année en repos, ou 15 cm de pousses semi-aoûtées au début de l’été. Enterrer d’un tiers à la moitié ; la semi-aoûtée demande brumisation et chaleur de fond. Les boutures conservent le sexe du pied mère, ce que le semis ne permet pas.',
+        en: 'Take 15–20 cm of one-year wood in dormancy, or 15 cm semi-hardwood shoots in early summer. Plant one third to one half buried; semi-hardwood needs mist and bottom heat. Rooted suckers and root cuttings are faster still, and cuttings preserve the sex of the mother plant, which seed cannot do.',
+        fr: 'Prélever 15–20 cm de bois de l’année en repos, ou 15 cm de pousses semi-aoûtées au début de l’été. Enterrer d’un tiers à la moitié ; la semi-aoûtée demande brumisation et chaleur de fond. Les drageons racinés et les boutures de racines sont encore plus rapides, et les boutures conservent le sexe du pied mère, ce que le semis ne permet pas.',
       },
       src: ['gunes2020', 'li-seabuckthorn', 'rhs-hardwood'],
     },
@@ -302,12 +306,13 @@ export const SPECIES = [
     difficulty: 'easy',
     cut: {
       types: ['semi'],
+      substrate: { en: 'Half washed sand, half peat (or peat–perlite).', fr: 'Moitié sable lavé, moitié tourbe (ou tourbe-perlite).' },
       when: { en: 'August–September, on current-year shoots that are beginning to harden, after fruit set.', fr: 'Août–septembre, sur pousses de l’année qui commencent à durcir, après la nouaison.' },
       hormone: { en: 'IBA 0.2–0.3 % (2 000–3 000 ppm) as a quick dip or talc.', fr: 'AIB 0,2–0,3 % (2 000–3 000 ppm) en trempage rapide ou talc.' },
       rooting: { en: 'About 45 days to 3 months, depending on cultivar and heat.', fr: 'Environ 45 jours à 3 mois, selon le cultivar et la chaleur.' },
       protocol: {
-        en: 'Take 15–20 cm semi-hardwood cuttings, remove all but 2–3 upper leaves, cut the base in a bevel below a node, dip in IBA, and root in half washed sand, half peat (or peat–perlite) at about 21 °C bottom heat, under mist and shade. Rooting varies from 20 to 90 % with cultivar.',
-        fr: 'Prélever des boutures semi-aoûtées de 15–20 cm, ne garder que 2–3 feuilles au sommet, tailler la base en biseau sous un nœud, tremper dans l’AIB et raciner dans moitié sable lavé, moitié tourbe (ou tourbe-perlite) à environ 21 °C de fond, sous brumisation et ombrage. L’enracinement varie de 20 à 90 % selon le cultivar.',
+        en: 'Take 15–20 cm semi-hardwood cuttings, remove all but 2–3 upper leaves, cut the base in a bevel below a node, dip in IBA, and root in half washed sand, half peat (or peat–perlite) at about 21 °C bottom heat, under mist and shade. Rooting varies from 20 to 90 % with cultivar. Stop the heat as soon as roots appear; the course notes report a small first crop about four years after rooting — garden experience, not a trial figure.',
+        fr: 'Prélever des boutures semi-aoûtées de 15–20 cm, ne garder que 2–3 feuilles au sommet, tailler la base en biseau sous un nœud, tremper dans l’AIB et raciner dans moitié sable lavé, moitié tourbe (ou tourbe-perlite) à environ 21 °C de fond, sous brumisation et ombrage. L’enracinement varie de 20 à 90 % selon le cultivar. Arrêter le chauffage dès l’apparition des racines ; les notes de cours rapportent une petite première récolte environ quatre ans après l’enracinement — expérience de jardin, pas un chiffre d’essai.',
       },
       src: ['florida-olive', 'swan-olive', 'rhs-olive'],
     },
@@ -336,6 +341,7 @@ export const SPECIES = [
     difficulty: 'difficult',
     cut: {
       types: ['hard'],
+      substrate: { en: 'Sterile peat–perlite 1:1 under a clear cover.', fr: 'Tourbe-perlite stérile 1:1 sous couverture transparente.' },
       when: { en: 'Late autumn to winter, after the first frosts and outside thaw periods; or semi-hardwood in summer for some species.', fr: 'Fin automne à l’hiver, après les premières gelées et hors périodes de dégel ; ou semi-aoûtée en été pour certaines espèces.' },
       hormone: { en: 'Essential in practice: IBA 4 000–8 000 ppm, or a commercial rooting powder for conifers.', fr: 'Indispensable en pratique : AIB 4 000–8 000 ppm, ou une poudre commerciale pour conifères.' },
       rooting: { en: 'Several months to a year.', fr: 'Plusieurs mois à un an.' },
@@ -352,8 +358,8 @@ export const SPECIES = [
     },
     graft: null,
     note: {
-      en: 'The PDF called P. mugo and P. strobus “easier”. Even those need juvenile wood and several months; “easy” is relative. The cold-storage result quoted for pines comes from P. halepensis, not from P. sylvestris.',
-      fr: 'Le PDF qualifiait P. mugo et P. strobus de « plus faciles ». Même eux demandent du bois juvénile et plusieurs mois ; « facile » est relatif. Le résultat de stockage au froid cité pour les pins vient de P. halepensis, pas de P. sylvestris.',
+      en: 'The PDF called P. mugo and P. strobus “easier”. Even those need juvenile wood and several months; “easy” is relative. The course notes try P. mugo from semi-hardwood and P. strobus from hardwood, and both remain slow. The cold-storage result quoted for pines comes from P. halepensis, not from P. sylvestris.',
+      fr: 'Le PDF qualifiait P. mugo et P. strobus de « plus faciles ». Même eux demandent du bois juvénile et plusieurs mois ; « facile » est relatif. Les notes de cours essaient P. mugo en semi-aoûtée et P. strobus en aoûtée, et les deux restent lents. Le résultat de stockage au froid cité pour les pins vient de P. halepensis, pas de P. sylvestris.',
     },
     sources: ['ncsu-cuttings', 'riov2020'],
   },
@@ -366,6 +372,7 @@ export const SPECIES = [
     difficulty: 'easy',
     cut: {
       types: ['root', 'hard', 'soft'],
+      substrate: { en: 'Light, drained medium; root cuttings horizontal 2–5 cm deep.', fr: 'Substrat léger et drainé ; boutures de racines horizontales à 2–5 cm de profondeur.' },
       when: { en: 'Suckers and root cuttings in dormancy; stem cuttings in spring or early summer, but they root poorly.', fr: 'Drageons et boutures de racines en repos ; boutures de tige au printemps ou au début de l’été, mais elles racinent mal.' },
       hormone: { en: 'Not necessary for suckers or root cuttings.', fr: 'Pas nécessaire pour les drageons ni les boutures de racines.' },
       rooting: { en: 'Root cuttings: shoots in spring. Stem cuttings: slow and irregular.', fr: 'Boutures de racines : pousses au printemps. Boutures de tige : lentes et irrégulières.' },
@@ -400,6 +407,7 @@ export const SPECIES = [
     difficulty: 'easy',
     cut: {
       types: ['hard', 'root'],
+      substrate: { en: 'Drained medium (peat–perlite or sandy compost) in a frame.', fr: 'Substrat drainé (tourbe-perlite ou terreau sablé) sous châssis.' },
       when: { en: 'Hardwood cane cuttings in late winter; root cuttings in late winter.', fr: 'Boutures de canne aoûtées en fin d’hiver ; boutures de racines en fin d’hiver.' },
       hormone: { en: 'Useful but not essential; 0.1–0.3 % IBA is common.', fr: 'Utile mais non essentiel ; 0,1–0,3 % d’AIB est courant.' },
       rooting: { en: '4–8 weeks for cane cuttings under cover; root cuttings shoot in spring.', fr: '4–8 semaines pour les boutures de canne sous abri ; les boutures de racines poussent au printemps.' },
@@ -413,8 +421,8 @@ export const SPECIES = [
       type: 'tip',
       when: { en: 'Late summer, when the canes arch to the ground.', fr: 'Fin d’été, quand les cannes s’arquent vers le sol.' },
       protocol: {
-        en: 'Bury the tip of a healthy cane 7–10 cm deep, peg it, and keep the soil moist. Roots form in autumn–winter; cut the cane behind the new plant in spring and replant it. Blackberries often do this without help.',
-        fr: 'Enterrer la pointe d’une canne saine à 7–10 cm, la fixer et garder le sol humide. Les racines se forment en automne-hiver ; couper la canne derrière le nouveau pied au printemps et le replanter. Les ronces le font souvent sans aide.',
+        en: 'Bury the tip of a healthy cane 7–10 cm deep; removing a few leaves at the tip helps. Peg it and keep the soil moist. Roots form in autumn–winter; cut the cane behind the new plant in spring and replant it. Blackberries often do this without help.',
+        fr: 'Enterrer la pointe d’une canne saine à 7–10 cm ; retirer quelques feuilles à la pointe aide. La fixer et garder le sol humide. Les racines se forment en automne-hiver ; couper la canne derrière le nouveau pied au printemps et le replanter. Les ronces le font souvent sans aide.',
       },
       src: ['rhs-layering', 'rhs-blackberries'],
     },
@@ -434,6 +442,7 @@ export const SPECIES = [
     difficulty: 'easy',
     cut: {
       types: ['hard'],
+      substrate: { en: 'Fresh, drained garden soil or a frame; two-thirds buried.', fr: 'Terre de jardin fraîche et drainante ou châssis ; aux deux tiers enterrés.' },
       when: { en: 'Late autumn to winter, on dormant wood.', fr: 'Fin automne à l’hiver, sur bois dormant.' },
       hormone: { en: 'Not necessary.', fr: 'Pas nécessaire.' },
       rooting: { en: 'Roots in spring; plant out the following autumn.', fr: 'Racines au printemps ; plantation à l’automne suivant.' },
@@ -447,15 +456,15 @@ export const SPECIES = [
       type: 'mound',
       when: { en: 'Late winter to spring, on a plant cut back for the purpose.', fr: 'Fin d’hiver au printemps, sur un pied rabattu pour cela.' },
       protocol: {
-        en: 'In winter, cut the mother plant back to about 30 cm. In spring, mound soil or compost over the new shoots as they grow, keeping their tips out. In autumn, uncover the base: each shoot has its own roots. Cut them off and replant.',
-        fr: 'En hiver, rabattre le pied mère à environ 30 cm. Au printemps, buter de terre ou de compost les nouvelles pousses à mesure qu’elles grandissent, en laissant les sommités dehors. À l’automne, découvrir la base : chaque pousse a ses propres racines. Les détacher et les replanter.',
+        en: 'In winter, cut the mother plant back to about 30 cm. In spring, mound soil or compost over the new shoots as they grow, keeping their tips out. In autumn, uncover the base: each shoot has its own roots. Cut them off and replant. Simple layering also works: bury a low branch over 10–15 cm in autumn and separate it the following year.',
+        fr: 'En hiver, rabattre le pied mère à environ 30 cm. Au printemps, buter de terre ou de compost les nouvelles pousses à mesure qu’elles grandissent, en laissant les sommités dehors. À l’automne, découvrir la base : chaque pousse a ses propres racines. Les détacher et les replanter. Le marcottage simple marche aussi : enterrer une branche basse sur 10–15 cm en automne et la séparer l’année suivante.',
       },
       src: ['rhs-layering', 'sare-ribes'],
     },
     graft: null,
     note: {
-      en: 'One of the easiest woody plants to propagate. The main risk is taking short, thin wood: 20–30 cm and at least three buds give the cutting enough reserves.',
-      fr: 'L’un des ligneux les plus faciles à multiplier. Le principal risque est de prélever du bois court et mince : 20–30 cm et au moins trois bourgeons donnent assez de réserves.',
+      en: 'One of the easiest woody plants to propagate. The main risk is taking short, thin wood: 20–30 cm and at least three buds give the cutting enough reserves. Semi-hardwood cuttings in early summer also root under cover.',
+      fr: 'L’un des ligneux les plus faciles à multiplier. Le principal risque est de prélever du bois court et mince : 20–30 cm et au moins trois bourgeons donnent assez de réserves. Les boutures semi-aoûtées du début de l’été racinent aussi sous abri.',
     },
     sources: ['uaf-ribes', 'sare-ribes', 'rhs-redcurrants', 'rhs-layering'],
   },
@@ -468,6 +477,7 @@ export const SPECIES = [
     difficulty: 'moderate',
     cut: {
       types: ['hard'],
+      substrate: { en: 'Ordinary drained garden soil or a frame; two-thirds buried.', fr: 'Terre de jardin drainante ordinaire ou châssis ; aux deux tiers enterrés.' },
       when: { en: 'Late autumn to winter, on dormant wood.', fr: 'Fin automne à l’hiver, sur bois dormant.' },
       hormone: { en: 'Not necessary.', fr: 'Pas nécessaire.' },
       rooting: { en: 'Roots in spring; pot on the following autumn. Less generous than redcurrant.', fr: 'Racines au printemps ; rempotage à l’automne suivant. Moins généreux que le groseillier rouge.' },
@@ -502,12 +512,13 @@ export const SPECIES = [
     difficulty: 'easy',
     cut: {
       types: ['segment'],
+      substrate: { en: 'Very drained mix (coarse sand, perlite, compost); plant 5–10 cm deep.', fr: 'Mélange très drainant (sable grossier, perlite, compost) ; planter à 5–10 cm.' },
       when: { en: 'Warm season, preferably spring to summer.', fr: 'Saison chaude, de préférence printemps à été.' },
       hormone: { en: 'Optional; auxin trials give mixed results.', fr: 'Optionnelle ; les essais d’auxine donnent des résultats mitigés.' },
       rooting: { en: '2–6 weeks after callus; first fruit in 1–2 years from a cutting.', fr: '2–6 semaines après callus ; première récolte 1–2 ans après une bouture.' },
       protocol: {
-        en: 'Take a 30–40 cm stem segment (one trial recommends 40 ± 5 cm; others find 30 cm optimal), cut the base at a slant, and let it cure in dry shade for 5–7 days until a callus forms. Plant upright 5–10 cm deep in a very drained mix, water sparingly at first. Long segments give the best early growth.',
-        fr: 'Prélever un segment de tige de 30–40 cm (un essai recommande 40 ± 5 cm ; d’autres trouvent 30 cm optimal), tailler la base en biais et laisser cicatriser à l’ombre sèche 5–7 jours jusqu’à formation d’un cal. Planter debout à 5–10 cm de profondeur dans un mélange très drainant, arroser peu au début. Les segments longs donnent la meilleure croissance initiale.',
+        en: 'Take a 15–40 cm stem segment; long segments of 35–40 cm give the best early growth (one trial recommends 40 ± 5 cm, others find 30 cm optimal). Cut the base at a slant and let it cure in dry shade for 5–8 days until a callus forms. Plant upright 5–10 cm deep in a very drained mix, water sparingly at first.',
+        fr: 'Prélever un segment de tige de 15–40 cm ; les segments longs de 35–40 cm donnent la meilleure croissance initiale (un essai recommande 40 ± 5 cm, d’autres trouvent 30 cm optimal). Tailler la base en biais et laisser cicatriser à l’ombre sèche 5–8 jours jusqu’à formation d’un cal. Planter debout à 5–10 cm de profondeur dans un mélange très drainant, arroser peu au début.',
       },
       src: ['kakade2019', 'ctahr-pitaya', 'auxin-pitaya2025'],
     },
@@ -518,8 +529,8 @@ export const SPECIES = [
     },
     graft: null,
     note: {
-      en: 'The PDF cited a 2026 Scientific Reports paper with a DOI that does not resolve. The segment-length advice is supported by Kakade et al. (2019), and the 5–7-day callus by the CTAHR pitaya guide.',
-      fr: 'Le PDF citait un article de Scientific Reports de 2026 dont le DOI ne se résout pas. La longueur des segments est étayée par Kakade et al. (2019), et le cal de 5–7 jours par le guide pitaya du CTAHR.',
+      en: 'The PDF cited a 2026 Scientific Reports paper with a DOI that does not resolve. The segment-length advice is supported by Kakade et al. (2019). The callus period is given as 5–7 days by the CTAHR pitaya guide and 7–8 days in the course notes; the tab keeps the wider 5–8-day range.',
+      fr: 'Le PDF citait un article de Scientific Reports de 2026 dont le DOI ne se résout pas. La longueur des segments est étayée par Kakade et al. (2019). Le cal est donné pour 5–7 jours par le guide pitaya du CTAHR et 7–8 jours dans les notes de cours ; l’onglet retient la plage plus large de 5–8 jours.',
     },
     sources: ['kakade2019', 'ctahr-pitaya', 'auxin-pitaya2025'],
   },
@@ -532,6 +543,7 @@ export const SPECIES = [
     difficulty: 'difficult',
     cut: {
       types: ['semi'],
+      substrate: { en: 'Drained peat–perlite under mist; moist peat in the air layer.', fr: 'Tourbe-perlite drainante sous brumisation ; tourbe humide pour le marcottage aérien.' },
       when: { en: 'Summer, on current-year shoots, under mist.', fr: 'Été, sur pousses de l’année, sous brumisation.' },
       hormone: { en: 'IBA useful, but mature material remains recalcitrant.', fr: 'AIB utile, mais le matériel adulte reste récalcitrant.' },
       rooting: { en: 'Variable, often disappointing; grafting dominates.', fr: 'Variable, souvent décevant ; la greffe domine.' },
@@ -569,6 +581,7 @@ export const SPECIES = [
     difficulty: 'moderate',
     cut: {
       types: ['semi', 'hard', 'root'],
+      substrate: { en: 'Peat–perlite under mist (semi-hardwood); sandy compost in a cold frame (hardwood).', fr: 'Tourbe-perlite sous brumisation (semi-aoûtée) ; terreau sablé en châssis froid (aoûtée).' },
       when: { en: 'Semi-hardwood late May–June; hardwood in winter; suckers in dormancy.', fr: 'Semi-aoûtée fin mai–juin ; aoûtée en hiver ; drageons en repos.' },
       hormone: { en: 'Semi-hardwood: standard auxin. Hardwood: 3 000–5 000 ppm IBA (K-IBA) quick dip.', fr: 'Semi-aoûtée : auxine standard. Aoûtée : 3 000–5 000 ppm d’AIB (K-IBA) en trempage rapide.' },
       rooting: { en: 'Semi-hardwood 6–10 weeks; hardwood 4–6 months, 20–91 % depending on clone.', fr: 'Semi-aoûtée 6–10 semaines ; aoûtée 4–6 mois, 20–91 % selon le clone.' },
@@ -603,12 +616,13 @@ export const SPECIES = [
     sex: true,
     cut: {
       types: ['soft', 'semi', 'hard'],
+      substrate: { en: 'Perlite–vermiculite 1:1, or peat–perlite, under intermittent mist.', fr: 'Perlite-vermiculite 1:1, ou tourbe-perlite, sous brumisation intermittente.' },
       when: { en: 'Herbaceous June–July (or late April–May depending on region); semi-hardwood in summer; hardwood from winter pruning.', fr: 'Herbacée juin–juillet (ou fin avril–mai selon la région) ; semi-aoûtée en été ; aoûtée issue de la taille d’hiver.' },
       hormone: { en: 'IBA liquid quick dip: 500–6 000 ppm tested; 4 000–6 000 ppm is common, and 6 000 ppm performed best in one extension trial. Avoid excess.', fr: 'Trempage rapide d’AIB liquide : 500–6 000 ppm testés ; 4 000–6 000 ppm est courant, et 6 000 ppm a donné le meilleur résultat dans un essai de vulgarisation. Éviter l’excès.' },
       rooting: { en: '4–8 weeks under mist.', fr: '4–8 semaines sous brumisation.' },
       protocol: {
-        en: 'Take 10–15 cm herbaceous cuttings in June–July, cut just below a leaf node, keep one leaf reduced by half. Dip 5 seconds in IBA, plant in perlite–vermiculite 1:1 or peat–perlite, and root under intermittent mist (5 s every 5 min in daylight), 50 % shade, 21–23 °C. Herbaceous cuttings root more evenly than hardened ones.',
-        fr: 'Prélever des boutures herbacées de 10–15 cm en juin–juillet, couper juste sous un nœud feuillé, garder une feuille réduite de moitié. Tremper 5 secondes dans l’AIB, planter dans perlite-vermiculite 1:1 ou tourbe-perlite, et raciner sous brumisation intermittente (5 s toutes les 5 min le jour), 50 % d’ombrage, 21–23 °C. Les boutures herbacées racinent plus régulièrement que les aoûtées.',
+        en: 'Take 10–15 cm herbaceous cuttings in June–July, cut just below a leaf node, keep one leaf reduced by half. Dip 5 seconds in IBA, plant in perlite–vermiculite 1:1 or peat–perlite, and root under intermittent mist (5 s every 5 min in daylight), 50 % shade, 21–23 °C. Herbaceous cuttings root more evenly than hardened ones. Pot on after rooting and plant out when the vine reaches about 1 m.',
+        fr: 'Prélever des boutures herbacées de 10–15 cm en juin–juillet, couper juste sous un nœud feuillé, garder une feuille réduite de moitié. Tremper 5 secondes dans l’AIB, planter dans perlite-vermiculite 1:1 ou tourbe-perlite, et raciner sous brumisation intermittente (5 s toutes les 5 min le jour), 50 % d’ombrage, 21–23 °C. Les boutures herbacées racinent plus régulièrement que les aoûtées. Rempoter après enracinement et planter en place quand la liane atteint environ 1 m.',
       },
       src: ['alabama-kiwi', 'ucanr-kiwi', 'ishs-kiwi', 'osu-kiwi'],
     },

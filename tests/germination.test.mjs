@@ -70,12 +70,31 @@ test('species: unique ids, complete bilingual records, known dormancy and treatm
   }
 });
 
+test('each species has a sourced ecology paragraph and a full dormancy-breaking recommendation', () => {
+  for (const s of SPECIES) {
+    assert.ok(hasBoth(s.ecology?.text), `${s.id} ecology bilingual`);
+    assert.ok(s.ecology.sources?.length, `${s.id} ecology is sourced`);
+    for (const id of s.ecology.sources) assert.ok(SOURCE_IDS.has(id), `${s.id} ecology cites ${id}`);
+    const r = s.recommendation;
+    assert.ok(r, `${s.id} has a recommendation`);
+    for (const k of ['treatment', 'temperature', 'duration', 'light', 'note']) {
+      assert.ok(hasBoth(r[k]), `${s.id} recommendation ${k} bilingual`);
+    }
+    assert.ok(r.sources?.length, `${s.id} recommendation is sourced`);
+    for (const id of r.sources) assert.ok(SOURCE_IDS.has(id), `${s.id} recommendation cites ${id}`);
+  }
+});
+
 test('every source is cited somewhere', () => {
   const used = new Set();
   const add = (ids) => (ids ?? []).forEach((id) => used.add(id));
   DORMANCY.forEach((d) => add(d.src));
   TREATMENTS.forEach((t) => add(t.src));
-  SPECIES.forEach((s) => add(s.sources));
+  SPECIES.forEach((s) => {
+    add(s.sources);
+    add(s.ecology?.sources);
+    add(s.recommendation?.sources);
+  });
   CONFUSIONS.forEach((c) => add(c.src));
   CORRECTIONS.forEach((c) => add(c.src));
   assert.deepEqual([...SOURCE_IDS].filter((id) => !used.has(id)), [], 'uncited sources');

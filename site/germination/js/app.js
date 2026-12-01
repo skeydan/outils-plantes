@@ -5,7 +5,7 @@
 import { lang } from '../../assets/site.js';
 import { routeHref } from '../../assets/route.js';
 import { taxonomyId } from '../../assets/species-links.js';
-import { h, citer } from '../../assets/ui.js';
+import { h, citer, printNode } from '../../assets/ui.js';
 import { DORMANCY, TREATMENTS, SPECIES, STEPS, CONFUSIONS, CORRECTIONS } from './data.js';
 import { SOURCES } from './sources.js';
 import { seedAnatomy, epiHypo, timeline } from './draw.js';
@@ -75,8 +75,37 @@ const STR = {
   dormancyLabel: { en: 'Dormancy', fr: 'Dormance' },
   names: { en: 'Names', fr: 'Noms' },
   seed: { en: 'The seed', fr: 'La graine' },
+  ecology: { en: 'Ecology', fr: 'Écologie' },
+  recommendation: { en: 'Breaking dormancy: the recommendation', fr: 'Lever la dormance : la recommandation' },
+  treatment: { en: 'Treatment', fr: 'Traitement' },
+  recoTemp: { en: 'Temperature', fr: 'Température' },
+  recoDuration: { en: 'Duration', fr: 'Durée' },
+  recoLight: { en: 'Light', fr: 'Lumière' },
+  recoNote: { en: 'Where sources diverge', fr: 'Là où les sources divergent' },
   protocol: { en: 'Protocol', fr: 'Protocole' },
   sowing: { en: 'Sowing', fr: 'Semis' },
+  view: { en: 'View', fr: 'Affichage' },
+  viewCards: { en: 'Cards', fr: 'Fiches' },
+  viewTable: { en: 'Table', fr: 'Tableau' },
+  tableLead: {
+    en: 'Compare the species side by side. Click a column title to sort, use the search and dormancy filter above, and click a name to open its card.',
+    fr: 'Comparer les espèces côte à côte. Cliquer sur un titre de colonne pour trier, utiliser la recherche et le filtre de dormance ci-dessus, et cliquer sur un nom pour ouvrir sa fiche.',
+  },
+  tableCaption: { en: 'Dormancy-breaking recommendations by species', fr: 'Recommandations de levée de dormance par espèce' },
+  colSpecies: { en: 'Species', fr: 'Espèce' },
+  colDormancy: { en: 'Dormancy', fr: 'Dormance' },
+  colTreatment: { en: 'Treatment', fr: 'Traitement' },
+  colTemp: { en: 'Temperature', fr: 'Température' },
+  colDuration: { en: 'Duration', fr: 'Durée' },
+  colLight: { en: 'Light', fr: 'Lumière' },
+  colSources: { en: 'Sources', fr: 'Sources' },
+  openCard: { en: 'Open the card', fr: 'Ouvrir la fiche' },
+  print: { en: 'Export to PDF', fr: 'Exporter en PDF' },
+  printThis: { en: 'Export this card to PDF', fr: 'Exporter cette fiche en PDF' },
+  printHint: {
+    en: 'Opens the print dialog; choose “Save as PDF” to keep a clean sheet with the sources.',
+    fr: 'Ouvre la boîte d’impression ; choisir « Enregistrer en PDF » pour obtenir une feuille propre avec les sources.',
+  },
   temp: { en: 'Temperature', fr: 'Température' },
   depth: { en: 'Depth', fr: 'Profondeur' },
   light: { en: 'Light', fr: 'Lumière' },
@@ -128,6 +157,7 @@ const HAY = new Map(SPECIES.map((s) => {
     ...Object.values(s.common).flat(),
     L(d.name), L(d.short),
     ...s.treatments.map((id) => `${L(TREAT.get(id).name)} ${L(TREAT.get(id).short)}`),
+    L(s.recommendation.treatment), L(s.recommendation.note),
   ];
   return [s.id, norm(words.join(' '))];
 }));
@@ -217,10 +247,23 @@ function namesLine(s) {
     group('de', 'DE', s.common.de));
 }
 
+function recommendationBlock(s) {
+  const r = s.recommendation;
+  return h('div', { class: 'gm-reco' },
+    h('h3', { text: L(STR.recommendation) }),
+    h('dl', { class: 'gm-reco-list' },
+      h('div', {}, h('dt', { text: L(STR.treatment) }), h('dd', { text: L(r.treatment) })),
+      h('div', {}, h('dt', { text: L(STR.recoTemp) }), h('dd', { text: L(r.temperature) })),
+      h('div', {}, h('dt', { text: L(STR.recoDuration) }), h('dd', { text: L(r.duration) })),
+      h('div', {}, h('dt', { text: L(STR.recoLight) }), h('dd', { text: L(r.light) }))),
+    h('p', { class: 'gm-reco-note' }, h('strong', { text: L(STR.recoNote) }), ' ', L(r.note)),
+    h('p', { class: 'gm-src' }, ...srcRefs(r.sources)));
+}
+
 function speciesCard(s) {
   const d = DORM.get(s.dormancy);
   const taxId = taxonomyId('germination', s.id);
-  return h('details', { class: 'card gm-sp', id: `sp-${s.id}`, 'data-dorm': s.dormancy },
+  const card = h('details', { class: 'card gm-sp', id: `sp-${s.id}`, 'data-dorm': s.dormancy },
     h('summary', { class: 'gm-sp-sum' },
       h('span', { class: 'gm-sp-title' }, sci(s, { author: true }),
         h('span', { class: 'gm-sp-common', text: common(s) })),
@@ -232,16 +275,30 @@ function speciesCard(s) {
         h('strong', { text: L(STR.dormancyLabel) }), ' ', L(d.name), ' ', ...srcRefs(['bask2004']),
         taxId ? [' · ', h('a', { class: 'gm-chip gm-sp-tax', href: routeHref('taxonomy', taxId) }, L(STR.inTaxo))] : null),
       h('p', {}, h('strong', { text: L(STR.seed) }), ' ', L(s.seed)),
+      h('p', {}, h('strong', { text: L(STR.ecology) }), ' ', L(s.ecology.text), ' ', ...srcRefs(s.ecology.sources)),
+      recommendationBlock(s),
       h('h3', { text: L(STR.protocol) }),
       h('p', { text: L(s.protocol) }),
       h('h3', { text: L(STR.sowing) }),
       sowingTable(s),
       h('p', { class: 'gm-note' }, h('strong', { text: L(STR.watch) }), ' ', L(s.note)),
-      h('p', { class: 'gm-src' }, ...srcRefs(s.sources))));
+      h('p', { class: 'gm-src' }, ...srcRefs(s.sources)),
+      h('div', { class: 'gm-actions' },
+        h('button', {
+          type: 'button', class: 'gm-print',
+          onclick: () => printNode({
+            title: `${s.name} — ${common(s)}`,
+            subtitle: `${L(d.name)} · ${s.family}`,
+            node: card,
+            sources: SOURCES,
+          }),
+        }, L(STR.printThis)),
+        h('span', { class: 'gm-print-hint', text: L(STR.printHint) }))));
+  return card;
 }
 
 function speciesSection() {
-  const state = { q: '', dorm: 'all' };
+  const state = { q: '', dorm: 'all', view: 'cards', sort: { key: 'name', dir: 1 } };
   const box = h('div', { class: 'gm-sp-list' });
   const count = h('p', { class: 'hint gm-count', 'aria-live': 'polite' });
 
@@ -253,11 +310,89 @@ function speciesSection() {
   select.append(h('option', { value: 'all', text: L(STR.all) }));
   for (const d of DORMANCY) select.append(h('option', { value: d.id, text: `${d.abbr} — ${L(d.name)}` }));
 
-  function paint() {
+  const viewCards = h('button', {
+    type: 'button', class: 'gm-view-btn', 'aria-pressed': 'true',
+    onclick: () => setView('cards'),
+  }, L(STR.viewCards));
+  const viewTable = h('button', {
+    type: 'button', class: 'gm-view-btn', 'aria-pressed': 'false',
+    onclick: () => setView('table'),
+  }, L(STR.viewTable));
+  const viewGroup = h('div', { class: 'gm-view', role: 'group', 'aria-label': L(STR.view) }, viewCards, viewTable);
+
+  const printBtn = h('button', {
+    type: 'button', class: 'gm-print',
+    onclick: () => printNode({ title: L(STR.title), node: box, sources: SOURCES }),
+  }, L(STR.print));
+
+  function setView(view) {
+    state.view = view;
+    viewCards.setAttribute('aria-pressed', String(view === 'cards'));
+    viewTable.setAttribute('aria-pressed', String(view === 'table'));
+    paint();
+  }
+
+  function filtered() {
     const q = norm(state.q.trim());
-    const items = SPECIES.filter((s) => (state.dorm === 'all' || s.dormancy === state.dorm)
+    return SPECIES.filter((s) => (state.dorm === 'all' || s.dormancy === state.dorm)
       && (!q || HAY.get(s.id).includes(q)));
-    box.replaceChildren(...(items.length ? items.map(speciesCard) : [h('p', { class: 'card gm-empty', text: L(STR.empty) })]));
+  }
+
+  function tableFor(items) {
+    const cols = [
+      {
+        id: 'name', label: L(STR.colSpecies), sort: (s) => s.name,
+        cell: (s) => h('a', { class: 'gm-tlink', href: routeHref('germination', s.id), title: L(STR.openCard) }, sci(s)),
+      },
+      {
+        id: 'dorm', label: L(STR.colDormancy), sort: (s) => L(DORM.get(s.dormancy).name),
+        cell: (s) => [badge(s.dormancy), ' ', L(DORM.get(s.dormancy).name)],
+      },
+      { id: 'treatment', label: L(STR.colTreatment), sort: (s) => L(s.recommendation.treatment), cell: (s) => L(s.recommendation.treatment) },
+      { id: 'temp', label: L(STR.colTemp), sort: (s) => L(s.recommendation.temperature), cell: (s) => L(s.recommendation.temperature) },
+      { id: 'duration', label: L(STR.colDuration), sort: (s) => L(s.recommendation.duration), cell: (s) => L(s.recommendation.duration) },
+      { id: 'light', label: L(STR.colLight), sort: (s) => L(s.recommendation.light), cell: (s) => L(s.recommendation.light) },
+      { id: 'sources', label: L(STR.colSources), sort: null, cell: (s) => srcRefs(s.recommendation.sources) },
+    ];
+    const dir = state.sort.dir;
+    const sorted = [...items].sort((a, b) => {
+      const col = cols.find((c) => c.id === state.sort.key);
+      if (!col?.sort) return 0;
+      return String(col.sort(a)).localeCompare(String(col.sort(b)), lang()) * dir;
+    });
+    const head = h('tr', {}, ...cols.map((c) => {
+      const on = state.sort.key === c.id;
+      return h('th', { scope: 'col', 'aria-sort': on ? (dir > 0 ? 'ascending' : 'descending') : null },
+        c.sort
+          ? h('button', {
+            type: 'button', class: 'gm-sort', 'data-col': c.id,
+            onclick: () => {
+              state.sort = { key: c.id, dir: on && dir > 0 ? -1 : 1 };
+              paint();
+              box.querySelector(`.gm-sort[data-col="${c.id}"]`)?.focus();
+            },
+          }, c.label, on ? (dir > 0 ? ' ▲' : ' ▼') : '')
+          : c.label);
+    }));
+    const body = sorted.map((s) => h('tr', {},
+      ...cols.map((c, i) => {
+        const cell = c.cell(s);
+        const kids = Array.isArray(cell) ? cell : [cell];
+        return i === 0 ? h('th', { scope: 'row' }, ...kids) : h('td', {}, ...kids);
+      })));
+    return h('div', { class: 'gm-table-scroll' },
+      h('table', { class: 'gm-table' },
+        h('caption', { class: 'visually-hidden', text: L(STR.tableCaption) }),
+        h('thead', {}, head),
+        h('tbody', {}, ...body)));
+  }
+
+  function paint() {
+    const items = filtered();
+    box.className = state.view === 'table' ? 'gm-table-box' : 'gm-sp-list';
+    box.replaceChildren(...(items.length
+      ? (state.view === 'table' ? [tableFor(items)] : items.map(speciesCard))
+      : [h('p', { class: 'card gm-empty', text: L(STR.empty) })]));
     count.textContent = `${items.length} / ${SPECIES.length} ${L(STR.count)}`;
   }
   input.addEventListener('input', () => { state.q = input.value; paint(); });
@@ -271,13 +406,16 @@ function speciesSection() {
       h('div', { class: 'card gm-controls' },
         h('div', { class: 'gm-field' }, h('label', { for: 'gm-search', text: L(STR.search) }), input),
         h('div', { class: 'gm-field gm-field-select' }, h('label', { for: 'gm-filter', text: L(STR.filter) }), select),
+        h('div', { class: 'gm-field gm-field-select' }, h('span', { class: 'gm-field-label', text: L(STR.view) }), viewGroup),
         count),
+      h('div', { class: 'gm-toolbar' }, printBtn, h('span', { class: 'gm-print-hint', text: L(STR.printHint) })),
       box),
     focus(id) {
       const s = SP.get(id);
       if (!s) return;
-      if (state.q || state.dorm !== 'all') {
-        state.q = ''; state.dorm = 'all'; input.value = ''; select.value = 'all'; paint();
+      if (state.q || state.dorm !== 'all' || state.view !== 'cards') {
+        state.q = ''; state.dorm = 'all'; input.value = ''; select.value = 'all';
+        setView('cards');
       }
       const el = document.getElementById(`sp-${s.id}`);
       if (!el) return;

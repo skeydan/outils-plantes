@@ -26,4 +26,25 @@ export const SOURCES = [
   { id: 'cabi-euc', text: 'CABI (2019). Eucalyptus deglupta (rainbow gum). CABI Compendium.', url: 'https://doi.org/10.1079/cabicompendium.22622' },
   { id: 'cabi-poncirus', text: 'CABI (2019). Poncirus trifoliata (trifoliate orange). CABI Compendium.', url: 'https://doi.org/10.1079/cabicompendium.42355' },
   { id: 'cabi-nyctanthes', text: 'CABI (2019). Nyctanthes arbor-tristis (tree of sadness). CABI Compendium.', url: 'https://doi.org/10.1079/cabicompendium.36755' },
+
+  // Seed merchants and growers: practice, not trial evidence. Kept because the
+  // course notes used them and because their figures show where laboratory
+  // protocols and garden practice diverge. Verified on the page on 2026-12-01.
+  { id: 'sdp-olea', text: 'Semences du Puy. Olea europaea (olivier), fiche de semis.', url: 'https://www.semencesdupuy.com/olea/1754-olea-europea.html' },
+  { id: 'sdp-hippophae', text: 'Semences du Puy. Hippophae rhamnoides (argousier), fiche de semis.', url: 'https://www.semencesdupuy.com/hippophae/1457-hippophae-rhamnoides.html' },
+  { id: 'sdp-prunus', text: 'Semences du Puy. Prunus cerasifera (prunier myrobolan), fiche de semis.', url: 'https://www.semencesdupuy.com/prunus/1878-prunus-myrobolana.html' },
+  { id: 'sdp-pistacia', text: 'Semences du Puy. Pistacia vera (pistachier), fiche de semis.', url: 'https://www.semencesdupuy.com/pistacia/1816-pistacia-vera.html' },
+  { id: 'sdp-poncirus', text: 'Semences du Puy. Poncirus trifoliata (poncire trifolié), fiche de semis.', url: 'https://www.semencesdupuy.com/poncirus/1847-poncirus-trifoliata.html' },
+  { id: 'sdp-eucalyptus', text: 'Semences du Puy. Eucalyptus deglupta (eucalyptus arc-en-ciel), fiche de semis.', url: 'https://www.semencesdupuy.com/eucalyptus/3714-eucalyptus-deglupta.html' },
+  { id: 'sdp-rubus-fruticosus', text: 'Semences du Puy. Rubus fruticosus (ronce), fiche de semis.', url: 'https://www.semencesdupuy.com/rubus/325-rubus-fruticosus.html' },
+  { id: 'sdp-rubus-idaeus', text: 'Semences du Puy. Rubus idaeus (framboisier), fiche de semis.', url: 'https://www.semencesdupuy.com/rubus/3113-rubus-idaeus.html' },
+  { id: 'hf-schisandra', text: 'High Falls Gardens (2022). Schisandra chinensis, grower fact sheet (PDF).', url: 'https://highfallsgardens.net/build/wp-content/uploads/2025/08/FS_Schisandra_2022.pdf' },
+  { id: 'maghdouri2021', text: 'Maghdouri, M., Ghasemnezhad, M., Rabiei, B., Golmohammadi, M. & Atak, A. (2021). Optimizing seed germination and seedling growth in different kiwifruit genotypes. Horticulturae 7(9): 314.', url: 'https://doi.org/10.3390/horticulturae7090314' },
+
+  // Floras and natural-history databases used for the ecology paragraphs.
+  { id: 'worldwidewattle', text: 'World Wide Wattle. Acacia baileyana F.Muell., species gallery.', url: 'https://worldwidewattle.com/speciesgallery/baileyana.php' },
+  { id: 'efloras', text: 'Flora of China (eFloras). Accounts of Actinidia, Poncirus, Schisandra and other Asian genera.', url: 'https://www.efloras.org/' },
+  { id: 'prosea', text: 'PROSEA. Citrus sinensis (PROSEA) account, PlantUse.', url: 'https://plantuse.plantnet.org/en/index.php?title=Citrus_sinensis_(PROSEA)' },
+  { id: 'ts-online', text: 'Trees and Shrubs Online. Accounts of Olea, Pistacia and Prunus.', url: 'https://www.treesandshrubsonline.org/' },
+  { id: 'gymnosperm-db', text: 'Gymnosperm Database. Pinus sylvestris L.', url: 'https://www.conifers.org/pi/Pinus_sylvestris.php' },
 ];

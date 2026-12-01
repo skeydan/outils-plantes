@@ -6,7 +6,7 @@
 import { lang } from '../../assets/site.js';
 import { routeHref } from '../../assets/route.js';
 import { taxonomyId } from '../../assets/species-links.js';
-import { h, citer } from '../../assets/ui.js';
+import { h, citer, printNode } from '../../assets/ui.js';
 import { CUT_TYPES, FACTORS, LAYERS, SPECIES, STEPS, CONFUSIONS, CORRECTIONS } from './data.js';
 import { SOURCES } from './sources.js';
 import { cuttingAnatomy, cutTypes, layeringMethods } from './draw.js';
@@ -90,8 +90,31 @@ const STR = {
   layering: { en: 'Layering', fr: 'Marcottage' },
   type: { en: 'Type', fr: 'Type' },
   hormone: { en: 'Auxin', fr: 'Auxine' },
+  substrate: { en: 'Substrate', fr: 'Substrat' },
   rooting: { en: 'Rooting time', fr: 'Délai d’enracinement' },
   protocol: { en: 'Protocol', fr: 'Protocole' },
+  view: { en: 'View', fr: 'Affichage' },
+  viewCards: { en: 'Cards', fr: 'Fiches' },
+  viewTable: { en: 'Table', fr: 'Tableau' },
+  tableLead: {
+    en: 'Compare the species side by side. Click a column title to sort, use the search and difficulty filter above, and click a name to open its card.',
+    fr: 'Comparer les espèces côte à côte. Cliquer sur un titre de colonne pour trier, utiliser la recherche et le filtre de difficulté ci-dessus, et cliquer sur un nom pour ouvrir sa fiche.',
+  },
+  tableCaption: { en: 'Cutting and layering protocols by species', fr: 'Protocoles de bouturage et de marcottage par espèce' },
+  colSpecies: { en: 'Species', fr: 'Espèce' },
+  colCutType: { en: 'Cutting type', fr: 'Type de bouture' },
+  colWhen: { en: 'Best period', fr: 'Meilleure période' },
+  colSubstrate: { en: 'Substrate', fr: 'Substrat' },
+  colRooting: { en: 'Rooting', fr: 'Enracinement' },
+  colLayering: { en: 'Layering', fr: 'Marcottage' },
+  colSources: { en: 'Sources', fr: 'Sources' },
+  openCard: { en: 'Open the card', fr: 'Ouvrir la fiche' },
+  print: { en: 'Export to PDF', fr: 'Exporter en PDF' },
+  printThis: { en: 'Export this card to PDF', fr: 'Exporter cette fiche en PDF' },
+  printHint: {
+    en: 'Opens the print dialog; choose “Save as PDF” to keep a clean sheet with the sources.',
+    fr: 'Ouvre la boîte d’impression ; choisir « Enregistrer en PDF » pour obtenir une feuille propre avec les sources.',
+  },
   graft: { en: 'Grafting alternative', fr: 'Alternative : la greffe' },
   watch: { en: 'Watch out', fr: 'Attention' },
   dioecious: { en: 'dioecious: keep the sex', fr: 'dioïque : conserver le sexe' },
@@ -135,7 +158,8 @@ const HAY = new Map(SPECIES.map((s) => {
     s.name, s.author, s.family, ...Object.values(s.common).flat(),
     ...s.cut.types.map((id) => `${L(CUT.get(id).name)} ${L(CUT.get(id).short)}`),
     L(LAY.get(s.layer.type)?.name ?? DIFF[s.difficulty]),
-    L(DIFF[s.difficulty]), s.cut.protocol, s.cut.hormone,
+    L(DIFF[s.difficulty]), L(s.cut.when), L(s.cut.substrate), L(s.cut.rooting),
+    s.cut.protocol, s.cut.hormone,
   ];
   return [s.id, norm(words.join(' '))];
 }));
@@ -229,6 +253,7 @@ function cutBlock(s) {
       h('table', { class: 'kv bt-kv' }, h('tbody', {},
         h('tr', {}, h('th', { scope: 'row', text: L(STR.type) }), h('td', { text: types })),
         h('tr', {}, h('th', { scope: 'row', text: L(STR.when) }), h('td', { text: L(s.cut.when) })),
+        h('tr', {}, h('th', { scope: 'row', text: L(STR.substrate) }), h('td', { text: L(s.cut.substrate) })),
         h('tr', {}, h('th', { scope: 'row', text: L(STR.hormone) }), h('td', { text: L(s.cut.hormone) })),
         h('tr', {}, h('th', { scope: 'row', text: L(STR.rooting) }), h('td', { text: L(s.cut.rooting) }))))),
     h('p', {}, h('strong', { text: L(STR.protocol) }), ' ', L(s.cut.protocol)));
@@ -252,7 +277,7 @@ function layerBlock(s) {
 
 function speciesCard(s) {
   const taxId = taxonomyId('bouturage', s.id);
-  return h('details', { class: 'card bt-sp', id: `sp-${s.id}`, 'data-diff': s.difficulty },
+  const card = h('details', { class: 'card bt-sp', id: `sp-${s.id}`, 'data-diff': s.difficulty },
     h('summary', { class: 'bt-sp-sum' },
       h('span', { class: 'bt-sp-title' }, sci(s, { author: true }),
         h('span', { class: 'bt-sp-common', text: common(s) })),
@@ -270,11 +295,23 @@ function speciesCard(s) {
         h('h3', { text: L(STR.graft) }),
         h('p', { text: L(s.graft) })) : null,
       h('p', { class: 'bt-note' }, h('strong', { text: L(STR.watch) }), ' ', L(s.note)),
-      h('p', { class: 'bt-src' }, ...srcRefs(s.sources))));
+      h('p', { class: 'bt-src' }, ...srcRefs(s.sources)),
+      h('div', { class: 'bt-actions' },
+        h('button', {
+          type: 'button', class: 'bt-print',
+          onclick: () => printNode({
+            title: `${s.name} — ${common(s)}`,
+            subtitle: `${L(DIFF[s.difficulty])} · ${s.family}`,
+            node: card,
+            sources: SOURCES,
+          }),
+        }, L(STR.printThis)),
+        h('span', { class: 'bt-print-hint', text: L(STR.printHint) }))));
+  return card;
 }
 
 function speciesSection() {
-  const state = { q: '', diff: 'all' };
+  const state = { q: '', diff: 'all', view: 'cards', sort: { key: 'name', dir: 1 } };
   const box = h('div', { class: 'bt-sp-list' });
   const count = h('p', { class: 'hint bt-count', 'aria-live': 'polite' });
 
@@ -286,11 +323,95 @@ function speciesSection() {
   select.append(h('option', { value: 'all', text: L(STR.all) }));
   for (const id of Object.keys(DIFF)) select.append(h('option', { value: id, text: L(DIFF[id]) }));
 
-  function paint() {
+  const viewCards = h('button', {
+    type: 'button', class: 'bt-view-btn', 'aria-pressed': 'true',
+    onclick: () => setView('cards'),
+  }, L(STR.viewCards));
+  const viewTable = h('button', {
+    type: 'button', class: 'bt-view-btn', 'aria-pressed': 'false',
+    onclick: () => setView('table'),
+  }, L(STR.viewTable));
+  const viewGroup = h('div', { class: 'bt-view', role: 'group', 'aria-label': L(STR.view) }, viewCards, viewTable);
+
+  const printBtn = h('button', {
+    type: 'button', class: 'bt-print',
+    onclick: () => printNode({ title: L(STR.title), node: box, sources: SOURCES }),
+  }, L(STR.print));
+
+  function setView(view) {
+    state.view = view;
+    viewCards.setAttribute('aria-pressed', String(view === 'cards'));
+    viewTable.setAttribute('aria-pressed', String(view === 'table'));
+    paint();
+  }
+
+  function filtered() {
     const q = norm(state.q.trim());
-    const items = SPECIES.filter((s) => (state.diff === 'all' || s.difficulty === state.diff)
+    return SPECIES.filter((s) => (state.diff === 'all' || s.difficulty === state.diff)
       && (!q || HAY.get(s.id).includes(q)));
-    box.replaceChildren(...(items.length ? items.map(speciesCard) : [h('p', { class: 'card bt-empty', text: L(STR.empty) })]));
+  }
+
+  function layerLabel(l) {
+    if (!l || l.type === 'none') return `${L(STR.noLayer)}${l?.why ? ` — ${L(l.why)}` : ''}`;
+    const m = LAY.get(l.type);
+    return `${L(m.name)}${l.when ? ` — ${L(l.when)}` : ''}`;
+  }
+
+  function tableFor(items) {
+    const cols = [
+      {
+        id: 'name', label: L(STR.colSpecies), sort: (s) => s.name,
+        cell: (s) => h('a', { class: 'bt-tlink', href: routeHref('bouturage', s.id), title: L(STR.openCard) }, sci(s)),
+      },
+      {
+        id: 'cuttype', label: L(STR.colCutType), sort: (s) => s.cut.types.map((id) => L(CUT.get(id).name)).join(', '),
+        cell: (s) => s.cut.types.map((id) => L(CUT.get(id).name)).join(', '),
+      },
+      { id: 'when', label: L(STR.colWhen), sort: (s) => L(s.cut.when), cell: (s) => L(s.cut.when) },
+      { id: 'substrate', label: L(STR.colSubstrate), sort: (s) => L(s.cut.substrate), cell: (s) => L(s.cut.substrate) },
+      { id: 'rooting', label: L(STR.colRooting), sort: (s) => L(s.cut.rooting), cell: (s) => L(s.cut.rooting) },
+      { id: 'layering', label: L(STR.colLayering), sort: (s) => layerLabel(s.layer), cell: (s) => layerLabel(s.layer) },
+      { id: 'sources', label: L(STR.colSources), sort: null, cell: (s) => srcRefs(s.cut.src) },
+    ];
+    const dir = state.sort.dir;
+    const sorted = [...items].sort((a, b) => {
+      const col = cols.find((c) => c.id === state.sort.key);
+      if (!col?.sort) return 0;
+      return String(col.sort(a)).localeCompare(String(col.sort(b)), lang()) * dir;
+    });
+    const head = h('tr', {}, ...cols.map((c) => {
+      const on = state.sort.key === c.id;
+      return h('th', { scope: 'col', 'aria-sort': on ? (dir > 0 ? 'ascending' : 'descending') : null },
+        c.sort
+          ? h('button', {
+            type: 'button', class: 'bt-sort', 'data-col': c.id,
+            onclick: () => {
+              state.sort = { key: c.id, dir: on && dir > 0 ? -1 : 1 };
+              paint();
+              box.querySelector(`.bt-sort[data-col="${c.id}"]`)?.focus();
+            },
+          }, c.label, on ? (dir > 0 ? ' ▲' : ' ▼') : '')
+          : c.label);
+    }));
+    const body = sorted.map((s) => h('tr', {},
+      ...cols.map((c, i) => {
+        const cell = c.cell(s);
+        const kids = Array.isArray(cell) ? cell : [cell];
+        return i === 0 ? h('th', { scope: 'row' }, ...kids) : h('td', {}, ...kids);
+      })));
+    return h('div', { class: 'bt-table-scroll' },
+      h('table', { class: 'bt-table' },
+        h('caption', { class: 'visually-hidden', text: L(STR.tableCaption) }),
+        h('thead', {}, head),
+        h('tbody', {}, ...body)));
+  }
+
+  function paint() {
+    const items = filtered();
+    box.className = state.view === 'table' ? 'bt-table-box' : 'bt-sp-list';
+    box.replaceChildren(...(items.length
+      ? (state.view === 'table' ? [tableFor(items)] : items.map(speciesCard))
+      : [h('p', { class: 'card bt-empty', text: L(STR.empty) })]));
     count.textContent = `${items.length} / ${SPECIES.length} ${L(STR.count)}`;
   }
   input.addEventListener('input', () => { state.q = input.value; paint(); });
@@ -304,13 +425,16 @@ function speciesSection() {
       h('div', { class: 'card bt-controls' },
         h('div', { class: 'bt-field' }, h('label', { for: 'bt-search', text: L(STR.search) }), input),
         h('div', { class: 'bt-field bt-field-select' }, h('label', { for: 'bt-filter', text: L(STR.filter) }), select),
+        h('div', { class: 'bt-field bt-field-select' }, h('span', { class: 'bt-field-label', text: L(STR.view) }), viewGroup),
         count),
+      h('div', { class: 'bt-toolbar' }, printBtn, h('span', { class: 'bt-print-hint', text: L(STR.printHint) })),
       box),
     focus(id) {
       const s = SP.get(id);
       if (!s) return;
-      if (state.q || state.diff !== 'all') {
-        state.q = ''; state.diff = 'all'; input.value = ''; select.value = 'all'; paint();
+      if (state.q || state.diff !== 'all' || state.view !== 'cards') {
+        state.q = ''; state.diff = 'all'; input.value = ''; select.value = 'all';
+        setView('cards');
       }
       const el = document.getElementById(`sp-${s.id}`);
       if (!el) return;

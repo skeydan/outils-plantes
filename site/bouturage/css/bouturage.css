@@ -195,6 +195,75 @@
 .bt-sources { margin-top: 3rem; border-top: 1px solid var(--hairline); padding-top: 1rem; }
 .bt-sources li, .bt-sources a { overflow-wrap: anywhere; }
 
+/* ---------------------------------------------------------------- print, view, table */
+.bt-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .55rem;
+  margin-top: 1rem; padding-top: .85rem; border-top: 1px dashed var(--hairline);
+}
+.bt-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0 0 1rem; }
+.bt-print {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font: inherit; font-size: .86rem; font-weight: 650;
+  padding: .5rem .9rem; min-height: 42px;
+  border: 1px solid var(--green); border-radius: 9px;
+  background: var(--surface); color: var(--green-ink); cursor: pointer;
+}
+.bt-print::before {
+  content: 'PDF'; font-size: .6rem; font-weight: 800; letter-spacing: .06em;
+  padding: .12em .3em; border: 1px solid currentColor; border-radius: 3px;
+}
+.bt-print:hover { background: color-mix(in oklab, var(--green) 9%, var(--surface)); }
+.bt-print:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.bt-print-hint { font-size: .78rem; color: var(--ink-2); max-width: 34rem; }
+
+.bt-field-label { font-size: .82rem; font-weight: 650; color: var(--ink-2); }
+.bt-view {
+  display: inline-flex; gap: 2px; padding: 3px;
+  border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2);
+}
+.bt-view-btn {
+  font: inherit; font-size: .85rem; font-weight: 600;
+  padding: .35rem .8rem; border: 0; border-radius: 6px;
+  background: transparent; color: var(--ink-2); cursor: pointer;
+}
+.bt-view-btn:hover { color: var(--green-ink); }
+.bt-view-btn[aria-pressed="true"] {
+  background: var(--surface); color: var(--green-ink); box-shadow: var(--shadow);
+}
+.bt-view-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+
+.bt-table-scroll {
+  overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); box-shadow: var(--shadow);
+  -webkit-overflow-scrolling: touch;
+}
+.bt-table { border-collapse: collapse; width: 100%; min-width: 68rem; font-size: .86rem; }
+.bt-table thead th {
+  position: sticky; top: 0; z-index: 1;
+  padding: 0; border-bottom: 1px solid var(--border); background: var(--surface-2);
+  text-align: left; font-weight: 700; white-space: nowrap;
+}
+.bt-sort {
+  width: 100%; font: inherit; font-size: .8rem; font-weight: 700;
+  padding: .65rem .7rem; border: 0; background: transparent;
+  color: var(--ink); text-align: left; cursor: pointer;
+}
+.bt-sort:hover { color: var(--green-ink); }
+.bt-sort:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+.bt-table tbody th, .bt-table tbody td {
+  padding: .6rem .7rem; border-bottom: 1px solid var(--hairline);
+  text-align: left; vertical-align: top;
+}
+.bt-table tbody tr:last-child th, .bt-table tbody tr:last-child td { border-bottom: 0; }
+.bt-table tbody tr:nth-child(even) { background: color-mix(in oklab, var(--surface-2) 55%, var(--surface)); }
+.bt-table tbody tr:hover { background: var(--cyan-wash); }
+.bt-table :is(thead th, tbody th, tbody td):nth-child(1) { min-width: 11rem; }
+.bt-table :is(thead th, tbody th, tbody td):nth-child(3),
+.bt-table :is(thead th, tbody th, tbody td):nth-child(4) { min-width: 14rem; }
+.bt-tlink { color: var(--green-ink); font-weight: 600; text-decoration: none; }
+.bt-tlink:hover { text-decoration: underline; }
+.bt-table .src { white-space: nowrap; }
+
 /* ---------------------------------------------------------------- small screens */
 @media (max-width: 700px) {
   .bt-stats { gap: .4rem; }
@@ -206,4 +275,6 @@
   .bt-sp-badges { grid-column: 2; justify-content: flex-start; }
   .bt-sp-body { padding: 4px 13px 14px; }
   .bt-kv th { width: 8em; }
+  .bt-toolbar { align-items: stretch; }
+  .bt-toolbar .bt-print { width: 100%; justify-content: center; }
 }

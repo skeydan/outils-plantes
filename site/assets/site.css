@@ -234,3 +234,37 @@ h1 { background: linear-gradient(90deg, var(--green-ink), var(--cyan-strong)); -
 details.more { margin-top: 12px; border-top: 1px solid var(--hairline); padding-top: 10px; }
 details.more > summary { cursor: pointer; font-weight: 650; color: var(--green-ink); }
 .field-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--ink-2); margin-bottom: 3px; }
+
+/* ---------------------------------------------------------------- print to PDF */
+/* printNode() clones the target into .print-area and sets body.is-printing. */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body.is-printing > :not(.print-area) { display: none !important; }
+  body.is-printing .print-area { display: block; }
+  .print-area { color: #000; background: #fff; font-size: 10.5pt; }
+  .print-area h1, .print-area h2, .print-area h3, .print-area h4,
+  .print-area strong, .print-area dt, .print-area .gm-reco h3 { color: #000; }
+  .print-head { border-bottom: 1.5pt solid #000; padding-bottom: 4mm; margin-bottom: 5mm; }
+  .print-head h1 { margin: 0 0 1.5mm; font-size: 17pt; }
+  .print-sub { margin: 0; font-size: 10.5pt; color: #333; }
+  .print-area .card, .print-area .gm-reco {
+    background: #fff; border: 1px solid #999; box-shadow: none;
+  }
+  .print-area details > summary { list-style: none; }
+  .print-area .gm-sp, .print-area .bt-sp, .print-area .gm-reco { break-inside: avoid; }
+  .print-area .gm-table-scroll, .print-area .bt-table-scroll {
+    overflow: visible; border: 0; border-radius: 0; box-shadow: none;
+  }
+  .print-area .gm-table, .print-area .bt-table { min-width: 0; font-size: 8pt; }
+  .print-area table thead th { position: static; background: #eee; }
+  .print-area .gm-table thead th, .print-area .gm-table tbody th,
+  .print-area .gm-table tbody td, .print-area .bt-table thead th,
+  .print-area .bt-table tbody th, .print-area .bt-table tbody td { border: 1px solid #999; }
+  .print-area a { color: #000; text-decoration: underline; }
+  .print-area .gm-src, .print-area .bt-src { color: #333; }
+  .print-sources { margin-top: 6mm; padding-top: 3mm; border-top: 1pt solid #000; font-size: 8.5pt; }
+  .print-sources h2 { font-size: 11pt; margin: 0 0 2mm; }
+  .print-sources li { margin-bottom: 1.5mm; overflow-wrap: anywhere; }
+}
+
+.print-area { display: none; }

@@ -1377,11 +1377,144 @@ function placentationDrawing(ctx) {
   return c.root;
 }
 
+function secondaryTypes(ctx) {
+  const c = canvas(ctx, 780, 450, ctx.T('Three kinds of secondary growth, cross-sections', 'Trois types de croissance secondaire, coupes transversales'));
+  const cy = 185, R = 92;
+
+  // Aristolochia type: broad rays keep the bundles apart.
+  {
+    const cx = 130;
+    c.s('rect', { x: 12, y: 42, width: 236, height: 300, rx: 8, class: 'dr-inset' }, 'aristolochia-type');
+    c.s('circle', { cx, cy, r: R + 10, class: 'dr-ground' }, 'cortex');
+    c.s('circle', { cx, cy, r: R, class: 'dr-ray' }, 'pith-ray');
+    c.s('circle', { cx, cy, r: R * 0.34, class: 'dr-pith' }, 'pith');
+    for (const a of [-90, -18, 54, 126, 198]) {
+      c.s('path', { d: sector(cx, cy, R * 0.78, R, a - 11, a + 11), class: 'dr-phloem' }, 'secondary-phloem');
+      c.s('path', { d: sector(cx, cy, R * 0.74, R * 0.78, a - 11, a + 11), class: 'dr-meri' }, 'fascicular-cambium');
+      c.s('path', { d: sector(cx, cy, R * 0.36, R * 0.74, a - 9, a + 9), class: 'dr-xylem' }, 'wood');
+      for (const [rr, da] of [[R * 0.62, -3], [R * 0.62, 3], [R * 0.5, 0]]) {
+        const [x, y] = polar(cx, cy, rr, a + da);
+        c.s('circle', { cx: x, cy: y, r: 3.2, class: 'dr-vessel' });
+      }
+    }
+    c.label('aristolochia-type', cx, 30, { anchor: 'middle', cls: 'dr-brace-lbl' });
+    c.label('fascicular-cambium', cx, 366, { anchor: 'middle', cls: 'dr-lbl-sm', to: polar(cx, cy, R * 0.76, -18) });
+    c.label('interfascicular-cambium', cx, 390, { anchor: 'middle', cls: 'dr-lbl-sm', to: polar(cx, cy, R * 0.94, 18) });
+    c.label('pith-ray', cx, 414, { anchor: 'middle', cls: 'dr-lbl-sm', to: polar(cx, cy, R * 0.58, 18) });
+  }
+
+  // Ricinus type: a nearly closed cylinder, remains of primary bundles inside, narrow rays.
+  {
+    const cx = 390;
+    c.s('rect', { x: 272, y: 42, width: 236, height: 300, rx: 8, class: 'dr-inset' }, 'ricinus-type');
+    c.s('circle', { cx, cy, r: R + 10, class: 'dr-ground' }, 'cortex');
+    c.s('circle', { cx, cy, r: R, class: 'dr-phloem' }, 'secondary-phloem');
+    c.s('circle', { cx, cy, r: R * 0.80, class: 'dr-meri' }, 'vascular-cambium');
+    c.s('circle', { cx, cy, r: R * 0.76, class: 'dr-xylem' }, 'wood');
+    c.s('circle', { cx, cy, r: R * 0.13, class: 'dr-pith' }, 'pith');
+    for (let k = 0; k < 12; k++) c.s('path', { d: sector(cx, cy, R * 0.15, R * 0.98, k * 30 - 1, k * 30 + 1), class: 'dr-ray' }, 'pith-ray');
+    for (const a of [-90, -18, 54, 126, 198]) {
+      const [x, y] = polar(cx, cy, R * 0.72, a);
+      c.s('circle', { cx: x, cy: y, r: 4.5, class: 'dr-late' }, 'primary-xylem');
+    }
+    c.label('ricinus-type', cx, 30, { anchor: 'middle', cls: 'dr-brace-lbl' });
+    c.label('wood', cx, 366, { anchor: 'middle', cls: 'dr-lbl-sm', to: polar(cx, cy, R * 0.5, 90) });
+    c.label('secondary-phloem', cx, 390, { anchor: 'middle', cls: 'dr-lbl-sm', to: polar(cx, cy, R * 0.92, -90) });
+  }
+
+  // Tilia type: the primary cylinder is already closed; uniform concentric rings.
+  {
+    const cx = 650;
+    c.s('rect', { x: 532, y: 42, width: 236, height: 300, rx: 8, class: 'dr-inset' }, 'tilia-type');
+    c.s('circle', { cx, cy, r: R + 10, class: 'dr-ground' }, 'cortex');
+    c.s('circle', { cx, cy, r: R, class: 'dr-phloem' }, 'secondary-phloem');
+    c.s('circle', { cx, cy, r: R * 0.88, class: 'dr-meri' }, 'vascular-cambium');
+    c.s('circle', { cx, cy, r: R * 0.84, class: 'dr-xylem' }, 'wood');
+    c.s('circle', { cx, cy, r: R * 0.14, class: 'dr-pith' }, 'pith');
+    for (let k = 0; k < 12; k++) c.s('path', { d: sector(cx, cy, R * 0.16, R * 0.98, k * 30 - 1, k * 30 + 1), class: 'dr-ray' }, 'pith-ray');
+    c.label('tilia-type', cx, 30, { anchor: 'middle', cls: 'dr-brace-lbl' });
+    c.label('wood', cx, 366, { anchor: 'middle', cls: 'dr-lbl-sm', to: polar(cx, cy, R * 0.55, 90) });
+    c.label('secondary-phloem', cx, 390, { anchor: 'middle', cls: 'dr-lbl-sm', to: polar(cx, cy, R * 0.94, -90) });
+  }
+  return c.root;
+}
+
+function cambiumRing(ctx) {
+  const c = canvas(ctx, 560, 430, ctx.T('Fascicular and interfascicular cambium, cross-section', 'Cambium fasciculaire et interfasciculaire, coupe transversale'));
+  const cx = 200, cy = 210, R = 160;
+  c.s('circle', { cx, cy, r: R, class: 'dr-ground' }, 'cortex');
+  c.s('circle', { cx, cy, r: R - 8, class: 'dr-ray' }, 'pith-ray');
+  c.s('circle', { cx, cy, r: R * 0.34, class: 'dr-pith' }, 'pith');
+  for (const a of [-35, 35]) {
+    c.s('path', { d: sector(cx, cy, R * 0.74, R * 0.95, a - 13, a + 13), class: 'dr-phloem' }, 'secondary-phloem');
+    c.s('path', { d: sector(cx, cy, R * 0.70, R * 0.74, a - 13, a + 13), class: 'dr-meri' }, 'fascicular-cambium');
+    c.s('path', { d: sector(cx, cy, R * 0.36, R * 0.70, a - 11, a + 11), class: 'dr-xylem' }, 'wood');
+    for (const [rr, da] of [[R * 0.58, -4], [R * 0.58, 4], [R * 0.46, 0]]) {
+      const [x, y] = polar(cx, cy, rr, a + da);
+      c.s('circle', { cx: x, cy: y, r: 3.6, class: 'dr-vessel' });
+    }
+  }
+  // The cambium is continuous: fascicular arcs in the bundles, an interfascicular arc in the ray.
+  c.s('path', { d: sector(cx, cy, R * 0.70, R * 0.74, -22, 22), class: 'dr-meri' }, 'interfascicular-cambium');
+  c.label('vascular-cambium', 335, 60, { to: polar(cx, cy, R * 0.72, 35) });
+  c.label('fascicular-cambium', 335, 105, { to: polar(cx, cy, R * 0.72, -35) });
+  c.label('interfascicular-cambium', 335, 150, { to: polar(cx, cy, R * 0.72, 0) });
+  c.label('pith-ray', 335, 195, { to: polar(cx, cy, R * 0.55, 18) });
+  c.label('wood', 335, 240, { to: polar(cx, cy, R * 0.52, -35) });
+  c.label('secondary-phloem', 335, 285, { to: polar(cx, cy, R * 0.86, -35) });
+  c.text(ctx.T('Two bundles in a stem, not to scale', 'Deux faisceaux d’une tige, pas à l’échelle'), 20, 410);
+  return c.root;
+}
+
+function rays(ctx) {
+  const c = canvas(ctx, 620, 440, ctx.T('A ray from the pith to the phloem, radial strip', 'Un rayon de la moelle au phloème, bande radiale'));
+  const y = 150, h = 120;
+  c.text(ctx.T('Radial strip: pith on the left, outside on the right', 'Bande radiale : moelle à gauche, extérieur à droite'), 20, 26);
+  c.s('rect', { x: 30, y, width: 75, height: h, class: 'dr-pith' }, 'pith');
+  c.s('rect', { x: 105, y, width: 240, height: h, class: 'dr-xylem' }, 'wood');
+  c.s('rect', { x: 345, y, width: 8, height: h, class: 'dr-meri' }, 'vascular-cambium');
+  c.s('rect', { x: 353, y, width: 117, height: h, class: 'dr-phloem' }, 'secondary-phloem');
+  c.s('rect', { x: 470, y, width: 75, height: h, class: 'dr-ground' }, 'cortex');
+  c.s('rect', { x: 545, y, width: 30, height: h, class: 'dr-cork' }, 'phellem');
+  c.s('rect', { x: 575, y, width: 5, height: h, class: 'dr-meri' }, 'phellogen');
+  for (let x = 122; x < 335; x += 18) {
+    c.s('circle', { cx: x, cy: y + 18, r: 4, class: 'dr-vessel' });
+    c.s('circle', { cx: x + 9, cy: y + 44, r: 4, class: 'dr-vessel' });
+    c.s('circle', { cx: x, cy: y + 72, r: 4, class: 'dr-vessel' });
+    c.s('circle', { cx: x + 7, cy: y + 98, r: 4, class: 'dr-vessel' });
+  }
+  for (let x = 366; x < 465; x += 16) {
+    c.s('circle', { cx: x, cy: y + 20, r: 5, class: 'dr-sieve' });
+    c.s('circle', { cx: x, cy: y + 50, r: 5, class: 'dr-sieve' });
+    c.s('circle', { cx: x, cy: y + 80, r: 5, class: 'dr-sieve' });
+    c.s('circle', { cx: x, cy: y + 104, r: 5, class: 'dr-sieve' });
+  }
+  // The ray: one ribbon, shown in three parts.
+  c.s('rect', { x: 65, y: 195, width: 40, height: 20, class: 'dr-ray' }, 'pith-ray');
+  c.s('rect', { x: 105, y: 195, width: 240, height: 20, class: 'dr-ray' }, 'wood-ray');
+  c.s('rect', { x: 353, y: 195, width: 117, height: 20, class: 'dr-ray' }, 'bast-ray');
+  c.s('rect', { x: 470, y: 195, width: 75, height: 20, class: 'dr-ray' }, 'pith-ray');
+  c.s('rect', { x: 343, y: 193, width: 12, height: 24, class: 'dr-cell' }, 'ray-initial');
+  c.brace('pith-ray', 65, 128, 545, 128, -1, { gap: 2 });
+  c.brace('wood-ray', 105, 292, 345, 292, 1, { gap: 2 });
+  c.brace('bast-ray', 353, 292, 470, 292, 1, { gap: 2 });
+  c.label('ray-initial', 500, 130, { to: [349, 194] });
+  c.label('wood', 150, 360, { anchor: 'middle', to: [180, 235] });
+  c.label('secondary-phloem', 410, 360, { anchor: 'middle', to: [410, 235] });
+  return c.root;
+}
+
 export const DRAWINGS = {
   plant: { render: plant, for: ['plant', 'stem', 'root', 'node', 'internode', 'bud', 'terminal-bud', 'primary-root', 'lateral-root'],
     caption: { en: 'The organs of a flowering plant: the shoot (stem, leaves, buds, flowers, fruits) and the roots.', fr: 'Les organes d’une plante à fleurs : la partie aérienne (tige, feuilles, bourgeons, fleurs, fruits) et les racines.' }, src: ['po', 'openstax'] },
   'bark-strips': { render: barkStrips, for: ['secondary-growth', 'bark', 'inner-bark', 'rhytidome', 'secondary-phloem', 'wood', 'vascular-cambium', 'sapwood', 'heartwood', 'growth-ring', 'earlywood', 'latewood', 'wood-ray', 'cortex'],
     caption: { en: 'Two radial strips, the centre of the stem on the left. In the young stem the cortex is still there, between the phloem and the first periderm; in the old trunk it has been shed, and everything outside the vascular cambium is bark.', fr: 'Deux bandes radiales, le centre de la tige à gauche. Dans la jeune tige, le cortex est encore là, entre le phloème et le premier périderme ; dans le vieux tronc il a disparu, et tout ce qui est à l’extérieur du cambium est l’écorce.' }, src: ['po', 'openstax', 'g1-shtein2023'] },
+  'secondary-types': { render: secondaryTypes, for: ['aristolochia-type', 'ricinus-type', 'tilia-type', 'secondary-growth', 'fascicular-cambium', 'interfascicular-cambium', 'pith-ray'],
+    caption: { en: 'Three textbook kinds of secondary growth. Left (Aristolochia type): the fascicular cambium makes wood and bast inside the bundles, while the interfascicular cambium makes only broad rays, so the bundles stay separate in a flexible, rope-like axis. Middle (Ricinus type): the whole cambium ring makes wood and bast, leaving a nearly closed cylinder crossed by narrow rays. Right (Tilia type): the primary cylinder is already closed, so the rings are continuous from the start. Not to scale.', fr: 'Trois types classiques de croissance secondaire. À gauche (type Aristolochia) : le cambium fasciculaire produit bois et liber dans les faisceaux, tandis que le cambium interfasciculaire ne forme que de larges rayons ; les faisceaux restent séparés dans un axe flexible, en corde. Au milieu (type Ricinus) : tout l’anneau cambial produit bois et liber, laissant un cylindre presque fermé traversé par d’étroits rayons. À droite (type Tilia) : le cylindre primaire est déjà fermé, les anneaux sont continus dès le départ. Pas à l’échelle.' }, src: ['g17-spektrum-dickenwachstum', 'g17-strasburger', 'g17-elte', 'g13-hoppe'] },
+  'cambium-ring': { render: cambiumRing, for: ['fascicular-cambium', 'interfascicular-cambium', 'vascular-cambium', 'vascular-bundle', 'pith-ray', 'wood', 'secondary-phloem'],
+    caption: { en: 'In each bundle the fascicular cambium lies between primary xylem and primary phloem. Across the pith ray between two bundles, parenchyma cells start dividing again and form the interfascicular cambium, which joins the bundle arcs into a closed ring.', fr: 'Dans chaque faisceau, le cambium fasciculaire se trouve entre xylème et phloème primaires. En travers du rayon médullaire entre deux faisceaux, des cellules de parenchyme se remettent à se diviser et forment le cambium interfasciculaire, qui relie les arcs des faisceaux en un anneau fermé.' }, src: ['g17-strasburger', 'g17-spektrum-dickenwachstum', 'g1-bonline'] },
+  rays: { render: rays, for: ['pith-ray', 'wood-ray', 'bast-ray', 'ray-initial', 'wood', 'secondary-phloem', 'vascular-cambium'],
+    caption: { en: 'A ray is a ribbon of living parenchyma running radially. The whole ribbon from pith to cortex is the medullary ray (Markstrahl); its part inside the cambium is the wood ray (Holzstrahl), its part outside is the phloem ray (Baststrahl). Ray initials in the cambium make the new ray cells.', fr: 'Un rayon est un ruban de parenchyme vivant disposé radialement. Le ruban entier, de la moelle au cortex, est le rayon médullaire (Markstrahl) ; sa partie interne au cambium est le rayon ligneux (Holzstrahl), sa partie externe le rayon libérien (Baststrahl). Les initiales de rayon du cambium fabriquent les nouvelles cellules du rayon.' }, src: ['g17-wpde-holzstrahl', 'g17-strasburger', 'g17-gdt-rayon', 'spektrum'] },
   periderm: { render: periderm, for: ['periderm', 'phellem', 'phellogen', 'phelloderm', 'lenticel'],
     caption: { en: 'The phellogen divides outwards into phellem (cork) and inwards into phelloderm, so the cells lie in radial files. In a lenticel the cork cells are loose, leaving air spaces.', fr: 'Le phellogène se divise vers l’extérieur en phellème (liège) et vers l’intérieur en phelloderme : les cellules sont alignées en files radiales. Dans une lenticelle, les cellules sont lâches et laissent passer l’air.' }, src: ['po', 'g1-nickrent'] },
   'stem-primary': { render: stemPrimary, for: ['stem-primary', 'stem-epidermis', 'starch-sheath', 'vascular-bundle', 'primary-xylem', 'primary-phloem', 'fascicular-cambium', 'pith', 'pith-ray', 'protoxylem', 'metaxylem'],

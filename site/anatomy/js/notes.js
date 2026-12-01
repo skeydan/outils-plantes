@@ -216,13 +216,13 @@ export const NOTES = {
     title: { en: 'Medullary ray: pith ray or wood ray?', fr: 'Rayon médullaire : de la moelle ou du bois ?' },
     body: {
       en: [
-        'The Plant Ontology uses “medullary ray” for the {{pith-ray}}, the primary tissue between the vascular bundles, but English usage often applies it to the rays in wood. German separates [[de:Markstrahl]] (primary, from cortex to pith) from [[de:Holzstrahl]] (the {{wood-ray}}, ending in the wood); French [[fr:rayon médullaire]] from [[fr:rayon ligneux]]. ^po,spektrum,iate,wpde^',
+        'The Plant Ontology uses “medullary ray” for the {{pith-ray}}, the primary tissue between the vascular bundles, but English usage often applies it to the rays in wood. German separates [[de:Markstrahl]] (the primary ray from pith to cortex) from its two parts: the [[de:Holzstrahl]] ({{wood-ray}}) inside the wood and the [[de:Baststrahl]] ({{bast-ray}}) outside the cambium in the bast. French has [[fr:rayon médullaire]] for the whole ray, [[fr:rayon ligneux]] and [[fr:rayon libérien]] for its two parts. Strasburger notes that the old term “secondary medullary ray” for wood rays is misleading, because these rays do not reach the pith. ^po,spektrum,iate,wpde,g17-wpde-holzstrahl,g17-strasburger,g17-gdt-rayon^',
       ],
       fr: [
-        'La Plant Ontology emploie « medullary ray » pour le {{pith-ray}}, le tissu primaire entre les faisceaux, mais l’usage anglais l’applique souvent aux rayons du bois. L’allemand distingue [[de:Markstrahl]] (primaire, du cortex à la moelle) et [[de:Holzstrahl]] ({{wood-ray}}, qui se termine dans le bois) ; le français [[fr:rayon médullaire]] et [[fr:rayon ligneux]]. ^po,spektrum,iate,wpde^',
+        'La Plant Ontology emploie « medullary ray » pour le {{pith-ray}}, le tissu primaire entre les faisceaux, mais l’usage anglais l’applique souvent aux rayons du bois. L’allemand distingue le [[de:Markstrahl]] (le rayon primaire, de la moelle au cortex) de ses deux parties : le [[de:Holzstrahl]] ({{wood-ray}}), dans le bois, et le [[de:Baststrahl]] ({{bast-ray}}), hors du cambium, dans le liber. Le français dit [[fr:rayon médullaire]] pour le rayon entier, [[fr:rayon ligneux]] et [[fr:rayon libérien]] pour ses deux parties. Strasburger signale que l’ancien terme « rayon médullaire secondaire », appliqué aux rayons du bois, est trompeur : ces rayons n’atteignent pas la moelle. ^po,spektrum,iate,wpde,g17-wpde-holzstrahl,g17-strasburger,g17-gdt-rayon^',
       ],
     },
-    src: ['po', 'spektrum', 'iate'],
+    src: ['po', 'spektrum', 'iate', 'g17-wpde-holzstrahl', 'g17-strasburger', 'g17-gdt-rayon'],
   },
   porus: {
     title: { en: 'Porus: three different openings', fr: 'Porus : trois ouvertures différentes' },
@@ -425,7 +425,7 @@ export const NOTE_ENTRIES = {
   bluetenboden: ['receptacle', 'hypanthium', 'accessory-fruit'],
   'stoma-ostiole': ['stoma', 'stomatal-pore'],
   'membrane-wall': ['cell-wall', 'plasma-membrane', 'pit-membrane'],
-  'medullary-ray': ['pith-ray', 'wood-ray'],
+  'medullary-ray': ['pith-ray', 'wood-ray', 'bast-ray'],
   porus: ['pit', 'pit-aperture', 'stomatal-pore', 'pollen-pore'],
   aleuron: ['aleurone-layer'],
   hypophyse: ['hypophysis'],

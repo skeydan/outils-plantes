@@ -799,6 +799,58 @@ function conducting(ctx) {
   return c.root;
 }
 
+/** Why a growth ring is visible: a conifer (tracheids only) and a ring-porous hardwood (wide earlywood vessels). */
+function annualRings(ctx) {
+  const c = canvas(ctx, 560, 360, ctx.T(
+    'Why a growth ring is visible: a conifer and a ring-porous hardwood',
+    'Pourquoi un cerne est visible : un conifère et un feuillu à zone poreuse'));
+
+  const PX = 14, PW = 16, EW = 76, LW = 44, RX = [30, 150];
+
+  // Panel A — conifer (pine): tracheids only, no vessels
+  const yA = 38, H = 80;
+  c.text(ctx.T('conifer (pine)', 'conifère (pin)'), 14, 14, { cls: 'dr-lbl' });
+  c.s('rect', { x: PX, y: yA, width: PW, height: H, class: 'dr-pith' }, 'pith');
+  for (const rx of RX) {
+    const e0 = rx, l0 = rx + EW, l1 = l0 + LW;
+    c.s('rect', { x: e0, y: yA, width: EW, height: H, class: 'dr-xylem' }, 'earlywood');
+    for (let gx = e0 + 8; gx < l0 - 3; gx += 16)
+      for (let gy = yA + 9; gy < yA + H - 2; gy += 15)
+        c.s('rect', { x: gx, y: gy, width: 11, height: 11, rx: 2, class: 'dr-thin' }, 'tracheid');
+    c.s('rect', { x: l0, y: yA, width: LW, height: H, class: 'dr-late' }, 'latewood');
+    for (let gx = l0 + 7; gx < l1 - 2; gx += 11)
+      for (let gy = yA + 11; gy < yA + H - 2; gy += 16)
+        c.s('rect', { x: gx, y: gy, width: 5, height: 5, class: 'dr-cell' });
+  }
+  c.brace('growth-ring', RX[0], yA + H + 10, RX[0] + EW + LW, yA + H + 10, 1, { gap: 0 });
+  c.label('tracheid', 310, yA + 8, { to: [RX[1] + 14, yA + 16] });
+  c.label('earlywood', 310, yA + 34, { to: [RX[0] + 30, yA + 3] });
+  c.label('latewood', 310, yA + 60, { to: [RX[0] + EW + 20, yA + 3] });
+
+  // Panel B — ring-porous hardwood (oak)
+  const yB = 198, H2 = 80;
+  c.text(ctx.T('ring-porous oak', 'chêne à zone poreuse'), 14, 174, { cls: 'dr-lbl' });
+  c.s('rect', { x: PX, y: yB, width: PW, height: H2, class: 'dr-pith' }, 'pith');
+  for (const rx of RX) {
+    const e0 = rx, l0 = rx + EW, l1 = l0 + LW;
+    c.s('rect', { x: e0, y: yB, width: EW, height: H2, class: 'dr-xylem' }, 'earlywood');
+    for (const [vx, r] of [[e0 + 15, 9], [e0 + 37, 11], [e0 + 59, 9]])
+      c.s('circle', { cx: vx, cy: yB + H2 / 2, r, class: 'dr-vessel' }, 'vessel');
+    c.s('rect', { x: l0, y: yB, width: LW, height: H2, class: 'dr-late' }, 'latewood');
+    for (const [vx, vy, r] of [[l0 + 13, yB + 20, 4], [l0 + 28, yB + H2 / 2, 4], [l0 + 15, yB + 64, 4]])
+      c.s('circle', { cx: vx, cy: vy, r, class: 'dr-vessel' }, 'vessel');
+    for (let gx = l0 + 6; gx < l1 - 2; gx += 9)
+      for (let gy = yB + 9; gy < yB + H2 - 2; gy += 13)
+        c.s('rect', { x: gx, y: gy, width: 4, height: 4, class: 'dr-fibre' });
+  }
+  c.brace('growth-ring', RX[0], yB + H2 + 10, RX[0] + EW + LW, yB + H2 + 10, 1, { gap: 0 });
+  c.label('vessel', 310, yB + 8, { to: [RX[1] + 37, yB + H2 / 2] });
+  c.label('earlywood', 310, yB + 34, { to: [RX[0] + 8, yB + 3] });
+  c.label('latewood', 310, yB + 60, { to: [RX[0] + EW + 20, yB + 3] });
+
+  return c.root;
+}
+
 function groundTissues(ctx) {
   const c = canvas(ctx, 480, 230, ctx.T('Three ground tissues in cross-section', 'Trois tissus fondamentaux en coupe transversale'));
   const hex = (x, y, r) => `M${[0, 60, 120, 180, 240, 300].map((a) => polar(x, y, r, a + 30).join(',')).join(' L')} Z`;
@@ -1573,6 +1625,8 @@ function primaryBundle(ctx) {
 export const DRAWINGS = {
   plant: { render: plant, for: ['plant', 'stem', 'root', 'node', 'internode', 'bud', 'terminal-bud', 'primary-root', 'lateral-root'],
     caption: { en: 'The organs of a flowering plant: the shoot (stem, leaves, buds, flowers, fruits) and the roots.', fr: 'Les organes d’une plante à fleurs : la partie aérienne (tige, feuilles, bourgeons, fleurs, fruits) et les racines.' }, src: ['po', 'openstax'] },
+  'annual-rings': { render: annualRings, for: ['growth-ring', 'earlywood', 'latewood'],
+    caption: { en: 'Why a growth ring is visible, two ways. Conifer (pine): the wood has only tracheids; each ring is a pale band of wide, thin-walled earlywood tracheids followed by a dark band of narrow, thick-walled latewood tracheids, and the abrupt change between the two draws the ring. Ring-porous hardwood (oak): the earlywood carries a band of wide vessels (pores), so each ring opens with a row of big pores. Not to scale.', fr: 'Pourquoi un cerne est visible, de deux façons. Conifère (pin) : le bois n’a que des trachéides ; chaque cerne est une bande claire de trachéides larges à paroi mince (bois initial) suivie d’une bande sombre de trachéides étroites à paroi épaisse (bois final), et le passage net entre les deux dessine le cerne. Feuillu à zone initiale poreuse (chêne) : le bois initial porte une bande de larges vaisseaux (pores), si bien que chaque cerne commence par une rangée de gros pores. Pas à l’échelle.' }, src: ['iawa-hw', 'iawa-sw', 'g17-strasburger'] },
   'bark-strips': { render: barkStrips, for: ['secondary-growth', 'bark', 'inner-bark', 'rhytidome', 'secondary-phloem', 'wood', 'vascular-cambium', 'sapwood', 'heartwood', 'growth-ring', 'earlywood', 'latewood', 'wood-ray', 'cortex'],
     caption: { en: 'Two radial strips, the centre of the stem on the left. In the young stem the cortex is still there, between the phloem and the first periderm; in the old trunk it has been shed, and everything outside the vascular cambium is bark.', fr: 'Deux bandes radiales, le centre de la tige à gauche. Dans la jeune tige, le cortex est encore là, entre le phloème et le premier périderme ; dans le vieux tronc il a disparu, et tout ce qui est à l’extérieur du cambium est l’écorce.' }, src: ['po', 'openstax', 'g1-shtein2023'] },
   'secondary-types': { render: secondaryTypes, for: ['aristolochia-type', 'ricinus-type', 'tilia-type', 'secondary-growth', 'fascicular-cambium', 'interfascicular-cambium', 'pith-ray'],

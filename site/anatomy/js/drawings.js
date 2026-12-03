@@ -23,6 +23,9 @@ function sector(cx, cy, ri, ro, a1, a2) {
 }
 const polar = (cx, cy, r, a) => [r1(cx + r * Math.cos((a * Math.PI) / 180)), r1(cy + r * Math.sin((a * Math.PI) / 180))];
 
+/** Plain text in the label language (de, fr or en), not the page language. */
+const L3 = (ctx, en, fr, de) => (ctx.lang === 'de' ? de : ctx.lang === 'fr' ? fr : en);
+
 /** A wavy line (for jigsaw epidermal cells). */
 function wavy(x1, y1, x2, y2, amp = 4, waves = 2) {
   const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
@@ -257,7 +260,7 @@ function barkStrips(ctx) {
 function periderm(ctx) {
   const c = canvas(ctx, 540, 290, ctx.T('Periderm with a lenticel, cross-section', 'Périderme avec une lenticelle, coupe transversale'));
   const x0 = 190, x1 = 440, cw = 25;
-  c.text(ctx.T('outside', 'extérieur'), x0, 20);
+  c.text(L3(ctx, 'outside', 'extérieur', 'außen'), x0, 20);
   // Phellem: radial files of flat dead cells; the lenticel interrupts them.
   const lx0 = 340, lx1 = 415;
   for (let row = 0; row < 6; row++) for (let x = x0; x < x1; x += cw) {
@@ -278,7 +281,10 @@ function periderm(ctx) {
   }
   // Below: cortex (or secondary phloem in older stems).
   for (let x = x0 + 12; x < x1; x += 30) for (const [y, dx] of [[176, 0], [204, 15], [232, 0]]) if (x + dx < x1 - 8) c.s('circle', { cx: x + dx, cy: y, r: 13, class: 'dr-ground' }, 'cortex');
-  c.text(ctx.T('inside', 'intérieur'), x0, 272);
+  c.text(L3(ctx, 'inside', 'intérieur', 'innen'), x0, 272);
+  c.text(L3(ctx, 'dead cork', 'liège mort', 'totes Korkgewebe'), x0 + 4, 34, { cls: 'dr-lbl-sm' });
+  c.text(L3(ctx, 'living', 'vivant', 'lebend'), x0 + 4, 158, { cls: 'dr-lbl-sm' });
+  c.text(L3(ctx, 'air spaces', 'méats', 'Interzellularen'), lm + 26, 18, { cls: 'dr-lbl-sm' });
   c.label('phellem', 178, 78, { anchor: 'end', to: [x0 + 4, 74] });
   c.label('phellogen', 178, 112, { anchor: 'end', to: [x0 + 4, 116] });
   c.label('phelloderm', 178, 146, { anchor: 'end', to: [x0 + 4, 138] });
@@ -1622,6 +1628,134 @@ function primaryBundle(ctx) {
   return c.root;
 }
 
+/** The three common bark patterns: scales, rings and strips. */
+function barkTypes(ctx) {
+  const c = canvas(ctx, 660, 330, ctx.T('Three patterns of bark (rhytidome)', 'Trois motifs d’écorce (rhytidome)'));
+  const y0 = 46, h = 200, w = 180, xs = [16, 240, 464];
+  for (const x of xs) {
+    c.s('rect', { x, y: y0 + h - 26, width: w, height: 26, class: 'dr-xylem' });
+    c.s('path', { d: `M${x},${y0 + h - 26} H${x + w}`, class: 'dr-line' });
+  }
+  c.text(L3(ctx, 'outside', 'extérieur', 'außen'), 16, 32, { cls: 'dr-lbl-sm' });
+
+  // Schuppenborke: curved shells overlapping like scales.
+  const x1 = xs[0];
+  for (let r = 0; r < 4; r++) {
+    const off = r % 2 ? 22 : 0;
+    for (let k = 0; k < 4; k++) {
+      const x = x1 + 7 + k * 45 + off;
+      if (x > x1 + w - 32) continue;
+      c.s('path', { d: `M${x},${y0 + 8 + r * 42} q22,-15 44,0 q-5,22 -22,30 q-17,-8 -22,-30 Z`, class: r % 2 ? 'dr-cork' : 'dr-dead' }, 'scaly-bark');
+    }
+  }
+
+  // Ringelborke: complete concentric bands.
+  const x2 = xs[1];
+  for (let r = 0; r < 5; r++) {
+    c.s('rect', { x: x2 + 4, y: y0 + 7 + r * 38, width: w - 8, height: 32, class: r % 2 ? 'dr-cork' : 'dr-dead' }, 'ring-bark');
+    c.s('path', { d: `M${x2 + 4},${y0 + 7 + r * 38} H${x2 + w - 4}`, class: 'dr-thin' });
+  }
+
+  // Streifenborke: longitudinal strips, with the old ring layers still visible inside them.
+  const x3 = xs[2];
+  for (let k = 0; k < 4; k++) {
+    const x = x3 + 6 + k * 44;
+    c.s('rect', { x, y: y0 + 7, width: 38, height: h - 36, class: k % 2 ? 'dr-cork' : 'dr-dead' }, 'strip-bark');
+    for (let yy = y0 + 20; yy < y0 + h - 32; yy += 18) c.s('path', { d: `M${x},${yy} H${x + 38}`, class: 'dr-thin' });
+  }
+
+  c.label('scaly-bark', xs[0] + w / 2, 286, { anchor: 'middle', to: [xs[0] + w / 2, y0 + 6] });
+  c.label('ring-bark', xs[1] + w / 2, 286, { anchor: 'middle', to: [xs[1] + w / 2, y0 + 6] });
+  c.label('strip-bark', xs[2] + w / 2, 286, { anchor: 'middle', to: [xs[2] + w / 2, y0 + 6] });
+  return c.root;
+}
+
+/** Tyloses ballooning from parenchyma cells into a vessel. */
+function tylosisDrawing(ctx) {
+  const c = canvas(ctx, 560, 340, ctx.T('Tyloses blocking a vessel', 'Thylles obstruant un vaisseau'));
+  // Vessel walls and lumen, longitudinal section.
+  c.s('rect', { x: 204, y: 40, width: 8, height: 260, class: 'dr-xylem' }, 'vessel');
+  c.s('rect', { x: 348, y: 40, width: 8, height: 260, class: 'dr-xylem' }, 'vessel');
+  c.s('rect', { x: 212, y: 40, width: 136, height: 260, class: 'dr-air' }, 'vessel');
+  // Living xylem parenchyma on both sides.
+  for (const [x0, x1] of [[116, 204], [356, 444]]) {
+    for (let y = 48; y < 296; y += 62) {
+      c.s('rect', { x: x0, y, width: x1 - x0 - 4, height: 56, rx: 6, class: 'dr-cell' }, 'xylem-parenchyma');
+      c.s('ellipse', { cx: (x0 + x1 - 4) / 2, cy: y + 28, rx: 7, ry: 10, class: 'dr-nucleus' });
+    }
+  }
+  // Pits in both vessel walls.
+  for (const y of [88, 150, 212, 274]) {
+    c.s('ellipse', { cx: 210, cy: y, rx: 5, ry: 8, class: 'dr-pitface' }, 'pit');
+    c.s('ellipse', { cx: 350, cy: y, rx: 5, ry: 8, class: 'dr-pitface' }, 'pit');
+  }
+  // Tyloses: a neck through the pit and a balloon in the lumen. One is sclerotic.
+  const balloons = [
+    [212, 88, 238, 88, 26, 20, 'dr-cell'],
+    [348, 150, 322, 150, 26, 20, 'dr-wall'],
+    [212, 212, 242, 212, 30, 24, 'dr-cell'],
+    [348, 274, 318, 274, 30, 24, 'dr-cell'],
+  ];
+  for (const [x0, y0, x, y, rx, ry, cls] of balloons) {
+    c.s('rect', { x: Math.min(x0, x), y: y0 - 4, width: Math.abs(x - x0), height: 8, class: cls }, 'tylosis');
+    c.s('ellipse', { cx: x, cy: y, rx, ry, class: cls }, 'tylosis');
+  }
+  c.label('vessel', 280, 24, { anchor: 'middle', to: [280, 60] });
+  c.label('xylem-parenchyma', 96, 310, { anchor: 'end', to: [130, 250] });
+  c.label('tylosis', 470, 215, { anchor: 'start', to: [300, 212] });
+  c.label('pit', 470, 90, { anchor: 'start', to: [352, 88] });
+  c.text(L3(ctx, 'vessel lumen, longitudinal section', 'lumière du vaisseau, coupe longitudinale', 'Gefäßlumen, Längsschnitt'), 20, 326);
+  return c.root;
+}
+
+/** A simple radial strip of a woody stem, outside on the right. */
+function stemZones(ctx) {
+  const c = canvas(ctx, 660, 380, ctx.T('Layers of a woody stem, schematic', 'Couches d’une tige ligneuse, schéma'));
+  const y = 110, h = 100;
+  const X = {
+    pith: [24, 66], wood: [66, 310], cambium: [310, 316], bast: [316, 392],
+    cortex: [392, 452], phelloderm: [452, 462], phellogen: [462, 466],
+    phellem: [466, 486], borke: [486, 636],
+  };
+  // Pith and wood.
+  c.s('rect', { x: X.pith[0], y, width: X.pith[1] - X.pith[0], height: h, class: 'dr-pith' }, 'pith');
+  c.s('rect', { x: X.wood[0], y, width: X.wood[1] - X.wood[0], height: h, class: 'dr-xylem' }, 'wood');
+  for (let x = 80; x < 300; x += 22) for (const yy of [y + 18, y + 50, y + 82]) c.s('circle', { cx: x, cy: yy, r: 3.4, class: 'dr-vessel' });
+  // Cambium, bast (dead fibres on its outer side), cortex.
+  c.s('rect', { x: X.cambium[0], y, width: 6, height: h, class: 'dr-meri' }, 'vascular-cambium');
+  c.s('rect', { x: X.bast[0], y, width: X.bast[1] - X.bast[0], height: h, class: 'dr-phloem' }, 'secondary-phloem');
+  c.s('rect', { x: X.bast[1] - 22, y, width: 22, height: h, class: 'dr-fibre' }, 'secondary-phloem');
+  c.s('rect', { x: X.cortex[0], y, width: X.cortex[1] - X.cortex[0], height: h, class: 'dr-ground' }, 'cortex');
+  for (let x = X.cortex[0] + 8; x < X.cortex[1] - 4; x += 14) for (const yy of [y + 20, y + 55, y + 85]) c.s('circle', { cx: x, cy: yy, r: 4.6, class: 'dr-thin' });
+  // Periderm layers and the dead rhytidome.
+  c.s('rect', { x: X.phelloderm[0], y, width: 10, height: h, class: 'dr-cell' }, 'phelloderm');
+  c.s('rect', { x: X.phellogen[0], y, width: 4, height: h, class: 'dr-meri' }, 'phellogen');
+  c.s('rect', { x: X.phellem[0], y, width: 20, height: h, class: 'dr-cork' }, 'phellem');
+  c.s('rect', { x: X.borke[0], y, width: X.borke[1] - X.borke[0], height: h, class: 'dr-dead' }, 'rhytidome');
+  for (const x of [512, 546, 580, 614]) c.s('path', { d: `M${x},${y} L${x - 6},${y + 30} L${x + 4},${y + 64} L${x - 3},${y + h}`, class: 'dr-cork-line' });
+  c.text(L3(ctx, 'centre', 'centre', 'Mitte'), 24, y - 8);
+  c.text(L3(ctx, 'outside', 'extérieur', 'außen'), 596, y - 54);
+
+  // Labels and dead/living status.
+  c.label('vascular-cambium', X.cambium[0] + 3, y - 20, { anchor: 'middle', to: [313, y] });
+  c.text(L3(ctx, 'living meristem', 'méristème vivant', 'lebendes Meristem'), X.cambium[0] + 3, y - 6, { anchor: 'middle', cls: 'dr-lbl-sm' });
+  c.brace('periderm', X.phelloderm[0], y - 6, X.phellem[1], y - 6, -1, { gap: 0 });
+  c.text(L3(ctx, 'cork dead, inside living', 'liège mort, intérieur vivant', 'Kork tot, innen lebend'), 469, y - 42, { anchor: 'middle', cls: 'dr-lbl-sm' });
+  c.brace('rhytidome', X.borke[0], y - 6, X.borke[1], y - 6, -1, { gap: 0 });
+  c.text(L3(ctx, 'dead', 'mort', 'tot'), 561, y - 42, { anchor: 'middle', cls: 'dr-lbl-sm' });
+
+  c.brace('pith', X.pith[0], y + h + 6, X.pith[1], y + h + 6, 1, { gap: 0 });
+  c.text(L3(ctx, 'living when young', 'vivant au départ', 'jung lebend'), 20, y + h + 34, { anchor: 'start', cls: 'dr-lbl-sm' });
+  c.brace('wood', X.wood[0], y + h + 6, X.wood[1], y + h + 6, 1, { gap: 0 });
+  c.text(L3(ctx, 'mostly dead', 'surtout mort', 'überwiegend tot'), 188, y + h + 34, { anchor: 'middle', cls: 'dr-lbl-sm' });
+  c.brace('secondary-phloem', X.bast[0], y + h + 6, X.bast[1], y + h + 6, 1, { gap: 0 });
+  c.text(L3(ctx, 'living near cambium', 'vivant près du cambium', 'lebend nahe dem Kambium'), 354, y + h + 34, { anchor: 'middle', cls: 'dr-lbl-sm' });
+  c.brace('cortex', X.cortex[0], y + h + 52, X.cortex[1], y + h + 52, 1, { gap: 0 });
+  c.s('path', { d: `M422,${y + h + 46} V${y + h}`, class: 'dr-lead' });
+  c.text(L3(ctx, 'living', 'vivant', 'lebend'), 422, y + h + 80, { anchor: 'middle', cls: 'dr-lbl-sm' });
+  return c.root;
+}
+
 export const DRAWINGS = {
   plant: { render: plant, for: ['plant', 'stem', 'root', 'node', 'internode', 'bud', 'terminal-bud', 'primary-root', 'lateral-root'],
     caption: { en: 'The organs of a flowering plant: the shoot (stem, leaves, buds, flowers, fruits) and the roots.', fr: 'Les organes d’une plante à fleurs : la partie aérienne (tige, feuilles, bourgeons, fleurs, fruits) et les racines.' }, src: ['po', 'openstax'] },
@@ -1635,8 +1769,14 @@ export const DRAWINGS = {
     caption: { en: 'In each bundle the fascicular cambium lies between primary xylem and primary phloem. Across the pith ray between two bundles, parenchyma cells start dividing again and form the interfascicular cambium, which joins the bundle arcs into a closed ring.', fr: 'Dans chaque faisceau, le cambium fasciculaire se trouve entre xylème et phloème primaires. En travers du rayon médullaire entre deux faisceaux, des cellules de parenchyme se remettent à se diviser et forment le cambium interfasciculaire, qui relie les arcs des faisceaux en un anneau fermé.' }, src: ['g17-strasburger', 'g17-spektrum-dickenwachstum', 'g1-bonline'] },
   rays: { render: rays, for: ['pith-ray', 'wood-ray', 'bast-ray', 'ray-initial', 'wood', 'secondary-phloem', 'vascular-cambium'],
     caption: { en: 'A ray is a ribbon of living parenchyma running radially. The whole ribbon from pith to cortex is the medullary ray (Markstrahl); its part inside the cambium is the wood ray (Holzstrahl), its part outside is the phloem ray (Baststrahl). Ray initials in the cambium make the new ray cells.', fr: 'Un rayon est un ruban de parenchyme vivant disposé radialement. Le ruban entier, de la moelle au cortex, est le rayon médullaire (Markstrahl) ; sa partie interne au cambium est le rayon ligneux (Holzstrahl), sa partie externe le rayon libérien (Baststrahl). Les initiales de rayon du cambium fabriquent les nouvelles cellules du rayon.' }, src: ['g17-wpde-holzstrahl', 'g17-strasburger', 'g17-gdt-rayon', 'spektrum'] },
-  periderm: { render: periderm, for: ['periderm', 'phellem', 'phellogen', 'phelloderm', 'lenticel'],
-    caption: { en: 'The phellogen divides outwards into phellem (cork) and inwards into phelloderm, so the cells lie in radial files. In a lenticel the cork cells are loose, leaving air spaces.', fr: 'Le phellogène se divise vers l’extérieur en phellème (liège) et vers l’intérieur en phelloderme : les cellules sont alignées en files radiales. Dans une lenticelle, les cellules sont lâches et laissent passer l’air.' }, src: ['po', 'g1-nickrent'] },
+  periderm: { render: periderm, for: ['periderm', 'phellem', 'phellogen', 'phelloderm', 'lenticel', 'outer-periderm', 'inner-periderm'],
+    caption: { en: 'The phellogen divides outwards into phellem (cork, dead once suberised) and inwards into phelloderm (living), so the cells lie in radial files. In a lenticel the cork cells are loose, leaving air spaces.', fr: 'Le phellogène se divise vers l’extérieur en phellème (liège, mort une fois subérisé) et vers l’intérieur en phelloderme (vivant) : les cellules sont alignées en files radiales. Dans une lenticelle, les cellules sont lâches et laissent passer l’air.' }, src: ['po', 'g1-nickrent'] },
+  'bark-types': { render: barkTypes, for: ['scaly-bark', 'ring-bark', 'strip-bark'],
+    caption: { en: 'How successive periderms are arranged decides the pattern of the rhytidome: curved, overlapping shells cut out scales (scaly bark), complete rings separate in sheets (ring bark), and rings broken by longitudinal parenchyma split into long strips (strip bark). Schematic, not to scale.', fr: 'La disposition des péridermes successifs décide du motif du rhytidome : des coques courbes qui se recouvrent découpent des écailles (écorce écailleuse), des anneaux complets se détachent en feuillets (écorce annelée), et des anneaux interrompus par du parenchyme longitudinal se fendent en longues lanières (écorce à lanières). Schématique, pas à l’échelle.' }, src: ['g13-hoppe', 'spektrum', 'wpfr', 'g1-nickrent'] },
+  tylosis: { render: tylosisDrawing, for: ['tylosis'],
+    caption: { en: 'A tylosis is a living parenchyma cell that grows through a pit into a vessel and balloons out, sometimes blocking the lumen. The walls may stay thin or become thick and lignified (sclerotic tylosis, with a thickened wall). Schematic longitudinal section.', fr: 'Un thylle est une cellule vivante de parenchyme qui pousse à travers une ponctuation dans un vaisseau et s’y gonfle en ballon, parfois jusqu’à boucher la lumière. La paroi peut rester mince ou devenir épaisse et lignifiée (thylle scléreux, à paroi épaissie). Coupe longitudinale schématique.' }, src: ['iawa-hw', 'g13-hoppe', 'spektrum'] },
+  'stem-zones': { render: stemZones, for: ['secondary-growth'],
+    caption: { en: 'A woody stem from the centre (left) to the outside (right): pith, wood, vascular cambium, bast (secondary phloem), cortex, periderm and the dead rhytidome. Only the cambium, the phellogen, the phelloderm and parts of the cortex, bast, wood and pith are alive; the rest is dead. Schematic radial strip, not to scale.', fr: 'Une tige ligneuse du centre (à gauche) vers l’extérieur (à droite) : moelle, bois, cambium, liber (phloème secondaire), cortex, périderme et rhytidome mort. Seuls le cambium, le phellogène, le phelloderme et une partie du cortex, du liber, du bois et de la moelle sont vivants ; le reste est mort. Bande radiale schématique, pas à l’échelle.' }, src: ['po', 'g13-hoppe', 'g1-nickrent', 'openstax'] },
   'stem-primary': { render: stemPrimary, for: ['stem-primary', 'stem-epidermis', 'starch-sheath', 'vascular-bundle', 'primary-xylem', 'primary-phloem', 'fascicular-cambium', 'pith', 'pith-ray', 'protoxylem', 'metaxylem'],
     caption: { en: 'In a young eudicot stem the vascular bundles form a ring, phloem towards the outside and xylem towards the centre.', fr: 'Dans une jeune tige de eudicotylédone, les faisceaux forment un cercle, le phloème vers l’extérieur et le xylème vers le centre.' }, src: ['po', 'openstax'] },
   'primary-bundle': { render: primaryBundle, for: ['primary-xylem', 'primary-phloem', 'protoxylem', 'metaxylem', 'protophloem', 'metaphloem', 'vascular-bundle'],

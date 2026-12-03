@@ -418,6 +418,48 @@ export const NOTES = {
     },
     src: ['po', 'spektrum', 'openstax', 'g17-strasburger', 'g17-elte', 'g1-unisciel', 'g18-evert2006', 'g1-jussieu', 'g5-histoveg'],
   },
+  'periderm-types': {
+    title: { en: 'Oberflächenperiderm, Tiefenperiderm: naming the periderms', fr: 'Oberflächenperiderm, Tiefenperiderm : nommer les péridermes' },
+    body: {
+      en: [
+        'The first periderm is not the same as the periderms that follow it. German textbooks call the first the [[de:Initialperiderm]] or [[de:Oberflächenperiderm]], and the later, deeper ones [[de:Tiefenperiderm]] or [[de:Folgeperiderm]]. The compounds [[de:Innenperiderm]] and [[de:Außenperiderm]] are descriptive and do occur, but they are not the standard textbook pair. English uses initial and sequent periderm, or the older superficial and deep-seated periderm. ^wpde,g13-hoppe,g20-botgaz1888^',
+        'Only the youngest periderm stays alive; everything outside it is cut off and dies, becoming the {{rhytidome}} or Borke. A tree that keeps its first periderm active has smooth bark and no true Borke (beech, hornbeam); a tree that makes deeper periderms builds scale or ring bark. ^wpde,g13-hoppe^',
+      ],
+      fr: [
+        'Le premier périderme n’est pas la même chose que ceux qui le suivent. Les manuels allemands appellent le premier [[de:Initialperiderm]] ou [[de:Oberflächenperiderm]], et les suivants, plus profonds, [[de:Tiefenperiderm]] ou [[de:Folgeperiderm]]. Les composés [[de:Innenperiderm]] et [[de:Außenperiderm]] sont descriptifs et existent, mais ce n’est pas le couple standard des manuels. L’anglais dit initial et sequent periderm, ou, plus anciennement, superficial et deep-seated periderm. ^wpde,g13-hoppe,g20-botgaz1888^',
+        'Seul le périderme le plus jeune reste vivant ; tout ce qui est à l’extérieur est isolé et meurt, devenant le {{rhytidome}} ou Borke. Un arbre qui garde son premier périderme actif a une écorce lisse et pas de vraie Borke (hêtre, charme) ; un arbre qui forme des péridermes plus profonds construit une écorce écailleuse ou annelée. ^wpde,g13-hoppe^',
+      ],
+    },
+    src: ['wpde', 'g13-hoppe', 'g20-botgaz1888'],
+  },
+  'borke-types': {
+    title: { en: 'Schuppen-, Ringel- and Streifenborke: three bark patterns', fr: 'Schuppen-, Ringel- et Streifenborke : trois motifs d’écorce' },
+    body: {
+      en: [
+        'German names the three common bark patterns by the geometry of the successive periderms: [[de:Schuppenborke]] (curved, overlapping shells that cut out scales or plates), [[de:Ringelborke]] (complete rings around the axis) and [[de:Streifenborke]] (rings interrupted by longitudinal parenchyma, so the bark splits into strips). ^g13-hoppe,spektrum^',
+        'The labels do not translate one to one. English [[en:ring bark]] is often shown with Vitis and Clematis, which German classes as Streifenborke; German Ringelborke is the fully ring-shaped birch type. French uses rhytidome écailleux, annulaire and à lanières. Read the examples, not just the label. ^g1-nickrent,g13-hoppe,wpfr^',
+      ],
+      fr: [
+        'L’allemand nomme les trois motifs courants d’après la géométrie des péridermes successifs : [[de:Schuppenborke]] (coques courbes qui se recouvrent et découpent des écailles ou des plaques), [[de:Ringelborke]] (anneaux complets autour de l’axe) et [[de:Streifenborke]] (anneaux interrompus par du parenchyme longitudinal, si bien que l’écorce se fend en lanières). ^g13-hoppe,spektrum^',
+        'Les étiquettes ne se traduisent pas une à une. L’anglais [[en:ring bark]] s’illustre souvent par Vitis et Clematis, que l’allemand range dans Streifenborke ; le Ringelborke allemand est le type à anneaux complets du bouleau. Le français dit rhytidome écailleux, annulaire et à lanières. Lisez les exemples, pas seulement l’étiquette. ^g1-nickrent,g13-hoppe,wpfr^',
+      ],
+    },
+    src: ['g13-hoppe', 'spektrum', 'wpfr', 'g1-nickrent'],
+  },
+  'thylle-tylose': {
+    title: { en: 'Thylle, tylosis: a French false friend', fr: 'Thylle, tylosis : un faux ami français' },
+    body: {
+      en: [
+        'French [[fr:thylle]] (also spelt [[fr:tylle]]) is the outgrowth; [[fr:thyllose]] is the disease characterised by thylles. Do not translate English tylosis by French [[fr:tylose]]: in French a tylose is a foot corn. ^cnrtl^',
+        'German says [[de:Thylle]] (plural [[de:Thyllen]]), English tylosis (plural tyloses). A tylosis grows from a living ray or axial parenchyma cell through a pit into a vessel; its wall may stay thin or become thick and lignified (sclerotic tyloses). ^spektrum,g13-hoppe,iawa-hw^',
+      ],
+      fr: [
+        'Le [[fr:thylle]] (aussi orthographié [[fr:tylle]]) est l’excroissance ; la [[fr:thyllose]] est la maladie caractérisée par des thylles. Ne traduisez pas l’anglais tylosis par [[fr:tylose]] : en français, une tylose est un cor au pied. ^cnrtl^',
+        'L’allemand dit [[de:Thylle]] (pluriel [[de:Thyllen]]), l’anglais tylosis (pluriel tyloses). Un thylle pousse depuis une cellule vivante de parenchyme rayonnant ou axial, à travers une ponctuation, dans un vaisseau ; sa paroi peut rester mince ou devenir épaisse et lignifiée (thylles scléreux). ^spektrum,g13-hoppe,iawa-hw^',
+      ],
+    },
+    src: ['cnrtl', 'spektrum', 'g13-hoppe', 'iawa-hw'],
+  },
 };
 
 /** Which entries show which notes. */
@@ -451,4 +493,7 @@ export const NOTE_ENTRIES = {
   'phyll-type-size': ['microphyll', 'megaphyll', 'mesophyll'],
   gewebearten: ['meristem', 'protoderm', 'ground-meristem', 'procambium'],
   'primary-secondary': ['primary-xylem', 'primary-phloem', 'protoxylem', 'metaxylem', 'protophloem', 'metaphloem', 'xylem', 'phloem', 'wood', 'secondary-phloem', 'procambium', 'cambium', 'vascular-cambium'],
+  'periderm-types': ['outer-periderm', 'inner-periderm', 'periderm'],
+  'borke-types': ['scaly-bark', 'ring-bark', 'strip-bark', 'rhytidome'],
+  'thylle-tylose': ['tylosis'],
 };

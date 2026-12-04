@@ -242,7 +242,7 @@ test('leaf zones: Oberblatt over petiole and blade, Unterblatt over the leaf bas
   assert.equal(e('rachis').parent, 'leaf-compound');
   for (const [q, id] of [['Oberblatt', 'upper-leaf'], ['Unterblatt', 'lower-leaf'], ['upper leaf zone', 'upper-leaf'], ['hypophyll', 'lower-leaf'],
     ['Blattstiel', 'petiole'], ['Petiolus', 'petiole'], ['Blattspreite', 'lamina'], ['Lamina', 'lamina'], ['Blattscheide', 'leaf-sheath'],
-    ['Stipel', 'stipule'], ['Nebenblatt', 'stipule'], ['Ligula', 'ligule'], ['Blatthäutchen', 'ligule'], ['ligule', 'ligule'],
+    ['Stipel', 'stipel'], ['Nebenblatt', 'stipule'], ['Ligula', 'ligule'], ['Blatthäutchen', 'ligule'], ['ligule', 'ligule'],
     ['Rhachis', 'rachis'], ['Blattspindel', 'rachis'], ['rachis', 'rachis']]) assert.equal(top(q), id, q);
   // French texts never show the English fallback name of the zones
   for (const x of ENTRIES) assert.ok(!/\{\{(upper|lower)-leaf\}\}/.test(x.def.fr), `${x.id}: French link to a zone needs its own text`);

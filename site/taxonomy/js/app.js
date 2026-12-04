@@ -58,10 +58,12 @@ const RANK = {
   tribe: { en: 'tribe', fr: 'tribu' },
   genus: { en: 'genus', fr: 'genre' },
   species: { en: 'species', fr: 'espèce' },
+  subspecies: { en: 'subspecies', fr: 'sous-espèce' },
   variety: { en: 'variety', fr: 'variété' },
+  hybrid: { en: 'hybrid', fr: 'hybride' },
   cultivar: { en: 'cultivar', fr: 'cultivar' },
 };
-const LATIN_RANKS = new Set(['subfamily', 'genus', 'species', 'variety']);
+const LATIN_RANKS = new Set(['subfamily', 'genus', 'species', 'subspecies', 'variety', 'hybrid']);
 const CULTIVAR_RE = /^(.*?)\s+((?:'[^']*')|(?:‘[^’]*’))$/;
 
 const SYMMETRY = {
@@ -107,22 +109,34 @@ function cultivarName(e) {
   return h('span', {}, italic(p.binomial), ' ', h('span', { class: 'taxo-cultivar' }, p.epithet));
 }
 
+/** True for ranks whose names are botanical Latin; a hybrid under a cultivar epithet is not one. */
+const isLatinName = (e) => LATIN_RANKS.has(e.rank) && !/['‘]/.test(e.name);
+const isHybridCultivar = (e) => e.rank === 'hybrid' && /['‘]/.test(e.name);
+
+/** A hybrid recorded under a cultivar epithet: genus italic, epithet roman. */
+function hybridCultivarName(e) {
+  const m = String(e.name ?? '').match(CULTIVAR_RE);
+  if (!m) return h('span', { class: 'taxo-cultivar' }, e.name);
+  return h('span', {}, italic(m[1]), ' ', h('span', { class: 'taxo-cultivar' }, m[2]));
+}
+
 /** A tree label: rank styling, and a split name for cultivars. */
 function nameNode(e) {
   if (e.rank === 'cultivar') return cultivarName(e);
-  const sp = h('span', { class: LATIN_RANKS.has(e.rank) ? 'taxo-lat' : 'taxo-rank' });
+  if (isHybridCultivar(e)) return hybridCultivarName(e);
+  const sp = h('span', { class: isLatinName(e) ? 'taxo-lat' : 'taxo-rank' });
   sp.textContent = e.name;
   return sp;
 }
 
 /** The detail heading: Latin names italic, cultivar epithets roman. */
-const detailName = (e) => (e.rank === 'cultivar' ? cultivarName(e) : italic(e.name));
+const detailName = (e) => (e.rank === 'cultivar' ? cultivarName(e) : (isHybridCultivar(e) ? hybridCultivarName(e) : italic(e.name)));
 
 /** A name inside a list or a breadcrumb: plain outside the Latin ranks. */
-const nameInline = (e) => (e.rank === 'cultivar' ? cultivarName(e) : (LATIN_RANKS.has(e.rank) ? italic(e.name) : e.name));
+const nameInline = (e) => (e.rank === 'cultivar' ? cultivarName(e) : (isLatinName(e) ? italic(e.name) : e.name));
 
 /** A search result keeps the old all-italic look, except for cultivars. */
-const searchName = (e) => (e.rank === 'cultivar' ? cultivarName(e) : italic(e.name));
+const searchName = (e) => (e.rank === 'cultivar' ? cultivarName(e) : (isHybridCultivar(e) ? hybridCultivarName(e) : italic(e.name)));
 
 const label = (id) => nameNode(index.byId.get(id));
 
@@ -210,7 +224,7 @@ function taxonDetail(e) {
   const parent = e.parent === null ? null : index.byId.get(e.parent);
   return h('div', {},
     h('p', { class: 'taxo-rankline' }, L(RANK[e.rank])),
-    (e.rank === 'variety' || e.rank === 'cultivar') && parent ? h('p', { class: 'taxo-rankline' },
+    (e.rank === 'subspecies' || e.rank === 'variety' || e.rank === 'cultivar') && parent ? h('p', { class: 'taxo-rankline' },
       T('Flower and fruit: see ', 'Fleur et fruit : voir '), h('a', { href: href(parent.id), 'data-id': parent.id }, nameInline(parent))) : null,
     kids.length ? h('ul', { class: 'taxo-children' }, ...kids.map((id) => h('li', {},
       h('a', { href: href(id), 'data-id': id }, nameInline(index.byId.get(id)))))) : null,

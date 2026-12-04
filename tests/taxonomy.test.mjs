@@ -10,7 +10,7 @@ import { keysOf, cultivarParts, countBelow } from '../site/taxonomy/js/app.js';
 const index = buildIndex(TAXA, keysOf);
 const top = (q) => search(index, q)[0]?.id;
 const WHORLS = ['sepals', 'petals', 'stamens', 'carpels'];
-const RANKS = ['order', 'family', 'subfamily', 'tribe', 'genus', 'species', 'variety', 'cultivar'];
+const RANKS = ['order', 'family', 'subfamily', 'tribe', 'genus', 'species', 'subspecies', 'variety', 'hybrid', 'cultivar'];
 
 test('the tree is valid: unique ids, parents exist, no cycles', () => {
   const byId = new Map(TAXA.map((e) => [e.id, e]));
@@ -35,9 +35,38 @@ test('cultivar is a distinct infraspecific rank, with a roman epithet', () => {
     assert.ok(p.binomial && p.epithet.startsWith("'") && p.epithet.endsWith("'"), `${e.id} cultivar epithet`);
     assert.equal(`${p.binomial} ${p.epithet}`, e.name, `${e.id} name reassembles`);
   }
-  // The botanical variety rank stays available, but no true variety is listed yet.
-  assert.equal(TAXA.filter((e) => e.rank === 'variety').length, 0);
+  // The botanical variety rank is used by the two kiwifruit varieties.
+  assert.deepEqual(TAXA.filter((e) => e.rank === 'variety').map((e) => e.id).sort(), [
+    'actinidia-chinensis-var-chinensis', 'actinidia-chinensis-var-deliciosa',
+  ]);
   assert.equal(cultivarParts(index.byId.get('prunus-dulcis')), null);
+});
+
+test('the infraspecific taxa of the propagation tabs sit under their species or genus', () => {
+  const expected = {
+    'hippophae-rhamnoides-subsp-carpatica': ['subspecies', 'hippophae-rhamnoides'],
+    'hippophae-rhamnoides-subsp-caucasica': ['subspecies', 'hippophae-rhamnoides'],
+    'hippophae-rhamnoides-subsp-mongolica': ['subspecies', 'hippophae-rhamnoides'],
+    'hippophae-rhamnoides-subsp-rhamnoides': ['subspecies', 'hippophae-rhamnoides'],
+    'hippophae-rhamnoides-subsp-turkestanica': ['subspecies', 'hippophae-rhamnoides'],
+    'hippophae-rhamnoides-subsp-wolongensis': ['subspecies', 'hippophae-rhamnoides'],
+    'hippophae-rhamnoides-subsp-yunnanensis': ['subspecies', 'hippophae-rhamnoides'],
+    'rubus-idaeus-subsp-idaeus': ['subspecies', 'rubus-idaeus'],
+    'rubus-idaeus-subsp-strigosus': ['subspecies', 'rubus-idaeus'],
+    'actinidia-chinensis-var-chinensis': ['variety', 'actinidia-chinensis'],
+    'actinidia-chinensis-var-deliciosa': ['variety', 'actinidia-chinensis'],
+    'ribes-nidigrolaria': ['hybrid', 'ribes'],
+    'rubus-loganobaccus': ['hybrid', 'rubus'],
+    'rubus-boysen': ['hybrid', 'rubus'],
+    'eucalyptus-alpina': ['hybrid', 'eucalyptus'],
+  };
+  for (const [id, [rank, parent]] of Object.entries(expected)) {
+    const e = index.byId.get(id);
+    assert.ok(e, `${id} is present`);
+    assert.equal(e.rank, rank, `${id} rank`);
+    assert.equal(e.parent, parent, `${id} parent`);
+    assert.ok(e.names_src?.length, `${id} has a name source`);
+  }
 });
 
 test('every name, text and flower fact is sourced; every source is cited and linked', () => {
@@ -173,14 +202,14 @@ test('counts below each node match the displayed numbers', () => {
   const count = (id) => descendantCount(index, id, (e) => e.rank === 'species');
   assert.equal(count('poales'), 1);
   assert.equal(count('caryophyllales'), 7);
-  assert.equal(count('lamiales'), 3);
+  assert.equal(count('lamiales'), 4);
   assert.equal(count('rosales'), 12);
   assert.equal(count('ericales'), 3);
   assert.equal(count('saxifragales'), 3);
   assert.equal(count('fagales'), 1);
   assert.equal(count('fabales'), 1);
   assert.equal(count('sapindales'), 3);
-  assert.equal(count('myrtales'), 1);
+  assert.equal(count('myrtales'), 5);
   assert.equal(count('pinales'), 1);
   assert.equal(count('austrobaileyales'), 1);
   assert.equal(count('juglandaceae'), 1);
@@ -204,7 +233,7 @@ test('counts below each node match the displayed numbers', () => {
   assert.equal(count('actinidiaceae'), 3);
   assert.equal(count('rutaceae'), 2);
   assert.equal(count('anacardiaceae'), 1);
-  assert.equal(count('myrtaceae'), 1);
+  assert.equal(count('myrtaceae'), 5);
   assert.equal(count('oleaceae'), 2);
   assert.equal(count('pinaceae'), 1);
   assert.equal(count('schisandraceae'), 1);

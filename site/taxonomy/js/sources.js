@@ -189,5 +189,17 @@ export const SOURCES = [
   "short": "Photo : CC BY-SA 4.0, Kenraiz",
   "text": "Photo of a white horehound plant in flower, CC BY-SA 4.0, Krzysztof Ziarnek (Kenraiz), Wikimedia Commons (reduced in size for the web).",
   "url": "https://commons.wikimedia.org/wiki/File:Marrubium_vulgare_kz16.jpg"
+ },
+ {
+  "id": "apc",
+  "short": "APC, Australian Plant Census",
+  "text": "Australian Plant Census (APC), Council of Heads of Australasian Herbaria, record for Eucalyptus × alpina Lindl. (APC version 51209290). Used for the accepted hybrid status, the author, the Victorian distribution and the note that it is regarded as an intermediate between E. baxteri and E. serraensis or E. verrucata (Euclid), or between E. serraensis and E. verrucata (Victorian Census 2003).",
+  "url": "https://id.biodiversity.org.au/tree/51209290/51231012"
+ },
+ {
+  "id": "osu-berries",
+  "short": "OSU Extension EM 9180",
+  "text": "Bouska C., Dixon E., Strik B. (2018, reviewed 2025). Growing berries on the Oregon Coast: Raspberries and blackberries. Oregon State University Extension, EM 9180. Used for the name and hybrid status of Rubus 'Boysen'.",
+  "url": "https://extension.oregonstate.edu/catalog/em-9180-growing-berries-oregon-coast-raspberries-blackberries"
  }
 ];

@@ -209,7 +209,7 @@ test('counts below each node match the displayed numbers', () => {
   assert.equal(count('fagales'), 1);
   assert.equal(count('fabales'), 1);
   assert.equal(count('sapindales'), 3);
-  assert.equal(count('myrtales'), 5);
+  assert.equal(count('myrtales'), 6);
   assert.equal(count('pinales'), 1);
   assert.equal(count('austrobaileyales'), 1);
   assert.equal(count('juglandaceae'), 1);
@@ -233,7 +233,7 @@ test('counts below each node match the displayed numbers', () => {
   assert.equal(count('actinidiaceae'), 3);
   assert.equal(count('rutaceae'), 2);
   assert.equal(count('anacardiaceae'), 1);
-  assert.equal(count('myrtaceae'), 5);
+  assert.equal(count('myrtaceae'), 6);
   assert.equal(count('oleaceae'), 2);
   assert.equal(count('pinaceae'), 1);
   assert.equal(count('schisandraceae'), 1);

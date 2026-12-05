@@ -47,4 +47,9 @@ export const SOURCES = [
   { id: 'prosea', text: 'PROSEA. Citrus sinensis (PROSEA) account, PlantUse.', url: 'https://plantuse.plantnet.org/en/index.php?title=Citrus_sinensis_(PROSEA)' },
   { id: 'ts-online', text: 'Trees and Shrubs Online. Accounts of Olea, Pistacia and Prunus.', url: 'https://www.treesandshrubsonline.org/' },
   { id: 'gymnosperm-db', text: 'Gymnosperm Database. Pinus sylvestris L.', url: 'https://www.conifers.org/pi/Pinus_sylvestris.php' },
+  { id: 'euclid', text: 'EUCLID. Eucalypts of Australia, Centre for Australian National Biodiversity Research. Species accounts: Corymbia citriodora, Eucalyptus grandis, E. gamophylla, E. viminalis subsp. cygnetensis.', url: 'https://keys.lucidcentral.com/euclid/' },
+  { id: 'santos2021', text: 'Santos et al. (2021). Comparative study on seed physiology and germination requirements for 15 species of Eucalyptus. Theoretical and Experimental Plant Physiology.', url: 'https://doi.org/10.1007/s40626-021-00222-0' },
+  { id: 'prota-euc', text: 'PROTA (Plant Resources of Tropical Africa). Eucalyptus tereticornis Sm. PlantUse account.', url: 'https://plantuse.plantnet.org/fr/Eucalyptus_tereticornis_(PROTA)' },
+  { id: 'bhat2015', text: 'Bhat, B. & Sharma, V. D. (2015). In vitro propagation of the Garden Heliotrope, Valeriana officinalis L.: influence of pre-chilling and light on seed germination. Indian Journal of Experimental Biology 53(3): 184–188.', url: 'https://pubmed.ncbi.nlm.nih.gov/25872250/' },
+  { id: 'liu2017', text: 'Liu, J., Xue, T. T. & Shen, Y. B. (2017). Seed dormancy and germination of Paulownia elongata in response to light, temperature, cold stratification, after-ripening and GA₃. Seed Science and Technology 45(3): 708–713.', url: 'https://www.ingentaconnect.com/content/ista/sst/2017/00000045/00000003/art00015' },
 ];

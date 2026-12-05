@@ -48,11 +48,12 @@ a cited source, listed at the bottom of each tab.
   physiological, morphophysiological, physical, combinational) with the
   species concerned; eleven treatments (cold, cool, warm, warm then cold,
   mechanical, acid, hot water, soak, GA₃, light, fresh seed) and what each
-  actually does; seventeen species with a sourced protocol, sowing depth,
+  actually does; twenty-seven species with a sourced protocol, sowing depth,
   temperature, light and germination time (Acacia, kiwifruit, citrus,
   Eucalyptus, sea buckthorn, Nyctanthes, olive, Scots pine, terebinth,
   Poncirus, cherry plum, two currants, two brambles, Schisandra, dragon
-  fruit); three original drawings (seed section, epigeal vs hypogeal,
+  fruit, plus the lemon-scented gum, flooded gum, forest red gum, twin-leaf
+  mallee, rough-barked manna gum, Grampians gum, valerian and paulownia); three original drawings (seed section, epigeal vs hypogeal,
   dormancy timelines); eight practical steps; seven common confusions; and
   ten corrections to the course PDF it started from, whose per-species DOIs
   were checked and found largely invented. A link per species
@@ -61,7 +62,7 @@ a cited source, listed at the bottom of each tab.
   how a plant becomes a clone. The five kinds of cutting (softwood,
   semi-hardwood, hardwood, root, cactus stem segment), the six factors that
   actually decide rooting (juvenility first, auxin fourth), four layering
-  methods (simple, tip, air, mound), and fourteen species with a sourced
+  methods (simple, tip, air, mound), and sixteen species with a sourced
   cutting protocol, a layering method or the reason there is none, and the
   grafting alternative where it matters (sweet orange, Poncirus, olive,
   pistachio, cherry plum, kiwifruit, sea buckthorn, two currants, two
@@ -89,7 +90,7 @@ a cited source, listed at the bottom of each tab.
   (`#graft/prunus-amygdalus--gf-677`).
 - **Taxonomy** (`#taxonomy`, code in `site/taxonomy/`): the classification
   from order to family (with, where useful, subfamily and tribe) to genus to
-  species. It holds **37 species**, including every species of the
+  species. It holds **38 species**, including every species of the
   germination, cuttings and breeding tabs: besides the crop, fruit and
   ornamental plants already there, it adds acacia, sweet orange, rainbow eucalyptus,
   Nyctanthes, olive, Scots pine, terebinth, Poncirus, cherry plum,
@@ -230,12 +231,12 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   self-compatibility of almond cultivars, who needs a partner.
 - `tests/germination.test.mjs`: the five dormancy classes and eleven
   treatments are bilingual and sourced, each treatment is used by a
-  species, the seventeen species have a binomial, author, family, seed
+  species, the twenty-seven species have a binomial, author, family, seed
   description, protocol, sowing data and sources, every source is cited,
   and the corrections to the PDF are present and sourced.
 - `tests/bouturage.test.mjs`: the five cutting types, six factors and four
   layering methods are bilingual, sourced and used by a species; the
-  fourteen species have a binomial, author, family, difficulty, cut and
+  sixteen species have a binomial, author, family, difficulty, cut and
   layer decision, note and sources; every source is cited; the eleven
   corrections to the PDF are present and sourced.
 - `tests/graft.test.mjs`: the grafting data are valid and sourced, the

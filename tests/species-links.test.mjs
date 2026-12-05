@@ -20,7 +20,7 @@ test('the manifest only names existing taxonomy species', () => {
   for (const id of Object.keys(SPECIES_LINKS)) {
     const e = taxById.get(id);
     assert.ok(e, `${id} exists in the taxonomy`);
-    assert.equal(e.rank, 'species', `${id} is a species`);
+    assert.ok(['species', 'hybrid'].includes(e.rank), `${id} is a species or named hybrid`);
   }
 });
 
@@ -28,7 +28,7 @@ test('every germination species has a taxonomy entry and a link', () => {
   for (const s of GERMINATION) {
     const taxId = taxonomyId('germination', s.id);
     assert.ok(taxId, `${s.id} mapped`);
-    assert.equal(taxById.get(taxId)?.rank, 'species', `${s.id} → a taxonomy species`);
+    assert.ok(['species', 'hybrid'].includes(taxById.get(taxId)?.rank), `${s.id} → a taxonomy species or hybrid`);
     assert.equal(tabIds(taxId).germination, s.id, `${taxId} points back to ${s.id}`);
   }
   assert.equal(idsInTab('germination').length, GERMINATION.length);

@@ -418,4 +418,244 @@ export const RECOMMENDATIONS = {
       sources: ['biotecnia2025', 'ijas2024', 'hylocereus2007'],
     },
   },
+
+  'selenicereus-costaricensis': {
+    ecology: {
+      text: {
+        en: 'Native to Central America and the Caribbean; a tropical, climbing or epiphytic cactus. The night flowers are pollinated by bats and moths, the red-fleshed fruit is dispersed by birds and mammals, and the tiny seeds are non-dormant.',
+        fr: 'Originaire d’Amérique centrale et des Caraïbes ; cactus tropical grimpant ou épiphyte. Les fleurs nocturnes sont pollinisées par les chauves-souris et les papillons de nuit, le fruit à chair rouge est dispersé par les oiseaux et les mammifères, et les graines minuscules ne sont pas dormantes.',
+      },
+      sources: ['biotecnia2025', 'hylocereus2007'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Fresh seed: wash off the pulp, surface-sow; no cold and no scarification. A 100 ppm GA₃ soak is optional.',
+        fr: 'Graines fraîches : laver la pulpe, semer en surface ; ni froid, ni scarification. Un trempage à 100 ppm de GA₃ est facultatif.',
+      },
+      temperature: { en: '25–30 °C.', fr: '25–30 °C.' },
+      duration: { en: '1–3 weeks.', fr: '1–3 semaines.' },
+      light: { en: 'Surface sowing, exposed to light.', fr: 'Semis en surface, à la lumière.' },
+      note: {
+        en: 'Same treatment as S. undatus; the two are separated only by the flesh colour (red vs white). Part of the light evidence comes from the related Hylocereus setaceus.',
+        fr: 'Même traitement que S. undatus ; les deux ne se distinguent que par la couleur de la chair (rouge contre blanche). Une partie des données sur la lumière provient de l’espèce voisine Hylocereus setaceus.',
+      },
+      sources: ['biotecnia2025', 'ijas2024', 'hylocereus2007'],
+    },
+  },
+
+  'actinidia-chinensis': {
+    ecology: {
+      text: {
+        en: 'Native to central and eastern China; a deciduous liana of warm, humid summers and cold winters. Its small seeds sit in a yellow-fleshed berry dispersed by birds and mammals; the embryo is physiologically dormant and released by moist cold. The species is dioecious and insect-pollinated.',
+        fr: 'Originaire du centre et de l’est de la Chine ; liane caduque des étés chauds et humides et des hivers froids. Ses petites graines sont logées dans une baie à chair jaune dispersée par les oiseaux et les mammifères ; l’embryon est physiologiquement dormant et libéré par le froid humide. L’espèce est dioïque et pollinisée par les insectes.',
+      },
+      sources: ['windauer2016', 'efloras'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Moist cold stratification at 2–5 °C for 3–5 weeks, then sow at alternating 20/30 °C; a one-day GA₃ soak can replace the cold in some trials.',
+        fr: 'Stratification froide humide à 2–5 °C pendant 3 à 5 semaines, puis semis à 20/30 °C alternés ; un trempage de GA₃ d’un jour peut remplacer le froid dans certains essais.',
+      },
+      temperature: { en: '2–5 °C for cold; 20/30 °C alternating for germination.', fr: '2–5 °C pour le froid ; 20/30 °C alternés pour la germination.' },
+      duration: { en: '3–5 weeks cold; germination over several weeks.', fr: '3 à 5 semaines de froid ; germination en plusieurs semaines.' },
+      light: { en: 'Surface sow; far-red (shade) inhibits.', fr: 'Semer en surface ; le rouge lointain (ombre) inhibe.' },
+      note: {
+        en: 'The yellow kiwi (A. chinensis) and the green kiwi (A. deliciosa) follow the same protocol; the two are treated as separate species in the taxonomy tab but germinate alike.',
+        fr: 'Le kiwi jaune (A. chinensis) et le kiwi vert (A. deliciosa) suivent le même protocole ; ils sont traités comme espèces distinctes dans l’onglet Taxonomie mais germent de la même façon.',
+      },
+      sources: ['windauer2016', 'maghdouri2021'],
+    },
+  },
+
+  'corymbia-citriodora': {
+    ecology: {
+      text: {
+        en: 'Native to Queensland, Australia; a tall, smooth-barked tree with strongly lemon-scented leaves, placed by Hill and Johnson in Corymbia. The tiny seeds fall from urn-shaped woody capsules and are dispersed by wind; they are non-dormant.',
+        fr: 'Originaire du Queensland, en Australie ; grand arbre à écorce lisse et feuilles très parfumées au citron, placé par Hill et Johnson dans Corymbia. Les graines minuscules tombent de capsules ligneuses en forme d’urne et sont dispersées par le vent ; elles ne sont pas dormantes.',
+      },
+      sources: ['euclid', 'wpsm'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Fresh seed, surface-sown or only very lightly covered; no scarification, hot water or cold needed.',
+        fr: 'Graines fraîches, semées en surface ou à peine couvertes ; ni scarification, ni eau chaude, ni froid.',
+      },
+      temperature: { en: '18–25 °C.', fr: '18–25 °C.' },
+      duration: { en: '10–28 days, often uneven.', fr: '10–28 jours, souvent irrégulier.' },
+      light: { en: 'Light helps; do not bury the seed.', fr: 'La lumière aide ; ne pas enterrer la graine.' },
+      note: {
+        en: 'Some merchants still advise a soak or cold stratification, but the Australian seed sources treat it as non-dormant. Expect uneven germination regardless.',
+        fr: 'Certains semenciers conseillent encore un trempage ou une stratification froide, mais les sources australiennes la traitent comme non dormante. Attendre une germination irrégulière dans tous les cas.',
+      },
+      sources: ['wpsm', 'euclid'],
+    },
+  },
+
+  'eucalyptus-grandis': {
+    ecology: {
+      text: {
+        en: 'Native to the coastal plain of eastern Australia; one of the fastest-growing eucalypts, planted widely for timber. The tiny seeds are wind-dispersed from woody capsules and are non-dormant.',
+        fr: 'Originaire de la plaine côtière de l’est de l’Australie ; l’un des eucalyptus à la croissance la plus rapide, largement planté pour le bois. Les graines minuscules sont dispersées par le vent depuis des capsules ligneuses et ne sont pas dormantes.',
+      },
+      sources: ['wpsm', 'santos2021'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Fresh seed, surface-sown and covered with no more than about 3 mm of fine sand or vermiculite; no pretreatment.',
+        fr: 'Graines fraîches, semées en surface et couvertes d’au plus environ 3 mm de sable fin ou de vermiculite ; pas de prétraitement.',
+      },
+      temperature: { en: '18–25 °C.', fr: '18–25 °C.' },
+      duration: { en: '7–10 days to first germination, 3–4 weeks to full.', fr: '7 à 10 jours pour la première levée, 3 à 4 semaines pour la levée complète.' },
+      light: { en: 'Not strictly required.', fr: 'Pas strictement nécessaire.' },
+      note: {
+        en: 'The USDA test germinates it at 25 °C without light; light is a nursery convenience here, not a germination trigger.',
+        fr: 'Le test de l’USDA la fait germer à 25 °C sans lumière ; la lumière est ici une commodité de pépinière, pas un déclencheur de germination.',
+      },
+      sources: ['wpsm', 'santos2021'],
+    },
+  },
+
+  'eucalyptus-tereticornis': {
+    ecology: {
+      text: {
+        en: 'Native to the east coast of Australia and New Guinea; the forest red gum, a fast-growing tree of river flats. The tiny seeds are wind-dispersed from woody capsules and are non-dormant.',
+        fr: 'Originaire de la côte est de l’Australie et de Nouvelle-Guinée ; le gommier rouge des forêts, arbre à croissance rapide des plaines alluviales. Les graines minuscules sont dispersées par le vent depuis des capsules ligneuses et ne sont pas dormantes.',
+      },
+      sources: ['prota-euc', 'santos2021'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Fresh seed, surface-sown; no scarification, cold or smoke. Seed age matters: store 1–2 years at ambient, years at 1–4 °C.',
+        fr: 'Graines fraîches, semées en surface ; ni scarification, ni froid, ni fumée. L’âge de la graine compte : conserver 1 à 2 ans à température ambiante, des années à 1–4 °C.',
+      },
+      temperature: { en: '18–24 °C.', fr: '18–24 °C.' },
+      duration: { en: '1–3 weeks.', fr: '1–3 semaines.' },
+      light: { en: 'Light helps; surface sow.', fr: 'La lumière aide ; semer en surface.' },
+      note: {
+        en: 'Non-dormant. PROTA records seed viability of 1–2 years at ambient temperature and longer in cool storage, so freshness, not treatment, is the limit.',
+        fr: 'Non dormante. PROTA rapporte une viabilité des graines de 1 à 2 ans à température ambiante et plus longtemps au frais : c’est la fraîcheur, pas le traitement, qui limite.',
+      },
+      sources: ['prota-euc', 'santos2021'],
+    },
+  },
+
+  'eucalyptus-viminalis-subsp-cygnetensis': {
+    ecology: {
+      text: {
+        en: 'A rough-barked subspecies of the manna gum from Kangaroo Island and southern South Australia. The tiny seeds are wind-dispersed from cup-shaped woody capsules and are non-dormant.',
+        fr: 'Une sous-espèce à écorce rugueuse du gommier de manne, de l’île Kangourou et du sud de l’Australie-Méridionale. Les graines minuscules sont dispersées par le vent depuis des capsules ligneuses en coupe et ne sont pas dormantes.',
+      },
+      sources: ['euclid', 'wpsm'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Fresh seed, surface-sown; no pretreatment, as for the manna gum (E. viminalis).',
+        fr: 'Graines fraîches, semées en surface ; pas de prétraitement, comme pour le gommier de manne (E. viminalis).',
+      },
+      temperature: { en: '18–25 °C.', fr: '18–25 °C.' },
+      duration: { en: '1–3 weeks.', fr: '1–3 semaines.' },
+      light: { en: 'Light helps; surface sow.', fr: 'La lumière aide ; semer en surface.' },
+      note: {
+        en: 'Non-dormant like the species. The subspecies differs in bark and habitat, not in its seed biology.',
+        fr: 'Non dormante comme l’espèce. La sous-espèce diffère par l’écorce et l’habitat, pas par la biologie de ses graines.',
+      },
+      sources: ['wpsm', 'euclid'],
+    },
+  },
+
+  'eucalyptus-gamophylla': {
+    ecology: {
+      text: {
+        en: 'A desert mallee of central Australia with glaucous, opposite adult leaves (the name means “married leaves”). The tiny seeds are non-dormant and wind-dispersed from woody capsules.',
+        fr: 'Un mallee des déserts du centre de l’Australie, à feuilles adultes glauques et opposées (le nom signifie « feuilles mariées »). Les graines minuscules ne sont pas dormantes et sont dispersées par le vent depuis des capsules ligneuses.',
+      },
+      sources: ['euclid'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Fresh seed, surface-sown; no smoke or fire treatment is required for this desert mallee.',
+        fr: 'Graines fraîches, semées en surface ; ni fumée ni traitement par le feu ne sont requis pour ce mallee désertique.',
+      },
+      temperature: { en: '18–25 °C.', fr: '18–25 °C.' },
+      duration: { en: '1–3 weeks.', fr: '1–3 semaines.' },
+      light: { en: 'Light helps; surface sow.', fr: 'La lumière aide ; semer en surface.' },
+      note: {
+        en: 'Non-dormant. The smoke and heat cues of fire-adapted mallees are not a universal eucalypt requirement, and this species needs none.',
+        fr: 'Non dormante. Les signaux de fumée et de chaleur des mallees adaptés au feu ne sont pas une exigence universelle des eucalyptus, et cette espèce n’en demande aucun.',
+      },
+      sources: ['euclid'],
+    },
+  },
+
+  'eucalyptus-alpina': {
+    ecology: {
+      text: {
+        en: 'A named hybrid from the Grampians (Gariwerd), Victoria; APC treats it as an intermediate between Eucalyptus baxteri and E. serraensis or E. verrucata. The seed follows the general eucalypt pattern.',
+        fr: 'Un hybride nommé des Grampians (Gariwerd), au Victoria ; l’APC le traite comme un intermédiaire entre Eucalyptus baxteri et E. serraensis ou E. verrucata. La graine suit le schéma général des eucalyptus.',
+      },
+      sources: ['euclid'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Fresh seed, surface-sown; no pretreatment, as for its parent species.',
+        fr: 'Graines fraîches, semées en surface ; pas de prétraitement, comme pour ses espèces parentes.',
+      },
+      temperature: { en: '18–25 °C.', fr: '18–25 °C.' },
+      duration: { en: '1–3 weeks.', fr: '1–3 semaines.' },
+      light: { en: 'Light helps; surface sow.', fr: 'La lumière aide ; semer en surface.' },
+      note: {
+        en: 'A hybrid, not a wild species, and its parentage is unresolved; the non-dormant eucalypt treatment is used as the safe default.',
+        fr: 'Un hybride, pas une espèce sauvage, et sa parenté n’est pas résolue ; le traitement non dormant des eucalyptus sert de valeur par défaut sûre.',
+      },
+      sources: ['euclid'],
+    },
+  },
+
+  'valeriana-officinalis': {
+    ecology: {
+      text: {
+        en: 'A Eurasian perennial of moist meadows, stream banks and woodland edges. The small achenes carry a feathery pappus and are wind-dispersed; they germinate best in the light, with a cold spell improving the rate.',
+        fr: 'Une vivace eurasienne des prairies humides, des berges et des lisières. Les petits akènes portent un pappus plumeux et sont dispersés par le vent ; ils germent le mieux à la lumière, un passage au froid améliorant le taux.',
+      },
+      sources: ['bhat2015'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Surface-sow in the light; a cold pre-treatment helps. Bhat & Sharma (2015): 72 h pre-chill in light gave 60 % against 40 % in dark and 10–15 % unchilled.',
+        fr: 'Semer en surface à la lumière ; un pré-traitement au froid aide. Bhat & Sharma (2015) : 72 h de pré-refroidissement à la lumière ont donné 60 % contre 40 % à l’obscurité et 10–15 % sans refroidissement.',
+      },
+      temperature: { en: '20–25 °C.', fr: '20–25 °C.' },
+      duration: { en: '2–4 weeks, often uneven.', fr: '2 à 4 semaines, souvent irrégulier.' },
+      light: { en: 'Light is the strongest cue; surface sow.', fr: 'La lumière est le signal le plus fort ; semer en surface.' },
+      note: {
+        en: 'A 200 ppm GA₃ soak (24 h, in darkness) reached 48 % and is a partial substitute for the cold. Unchilled, untreated seed germinates poorly.',
+        fr: 'Un trempage de GA₃ à 200 ppm (24 h, à l’obscurité) a atteint 48 % et remplace partiellement le froid. Sans froid ni traitement, la germination reste faible.',
+      },
+      sources: ['bhat2015'],
+    },
+  },
+
+  'paulownia-elongata': {
+    ecology: {
+      text: {
+        en: 'A Chinese tree grown for timber and its showy, foxglove-like flowers. The tiny winged seeds are wind-dispersed from woody capsules; germination is light-induced, and fresh seed shows non-deep physiological dormancy.',
+        fr: 'Un arbre chinois cultivé pour son bois et ses fleurs voyantes en forme de digitale. Les minuscules graines ailées sont dispersées par le vent depuis des capsules ligneuses ; la germination est déclenchée par la lumière, et les graines fraîches présentent une dormance physiologique non profonde.',
+      },
+      sources: ['liu2017'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Surface-sow without covering: light is required. Keep at 18–25 °C. For fresh seed, about 30 days of cold stratification at 4 °C, dry storage, or GA₃ breaks the dormancy.',
+        fr: 'Semer en surface sans couvrir : la lumière est indispensable. Garder à 18–25 °C. Pour des graines fraîches, environ 30 jours de stratification froide à 4 °C, le stockage sec ou le GA₃ lèvent la dormance.',
+      },
+      temperature: { en: '18–25 °C (optimum 25 °C).', fr: '18–25 °C (optimum 25 °C).' },
+      duration: { en: '2–4 weeks.', fr: '2 à 4 semaines.' },
+      light: { en: 'Light is required; do not cover the seed.', fr: 'La lumière est indispensable ; ne pas couvrir la graine.' },
+      note: {
+        en: 'Liu et al. (2017): non-deep physiological dormancy, broken by ~30 days cold, ~165 days dry storage, or GA₃. Many growers still sow fresh seed without stratification, accepting a slower start.',
+        fr: 'Liu et al. (2017) : dormance physiologique non profonde, levée par ~30 jours de froid, ~165 jours de stockage sec ou le GA₃. Beaucoup de producteurs sèment tout de même des graines fraîches sans stratification, en acceptant un départ plus lent.',
+      },
+      sources: ['liu2017'],
+    },
+  },
 };

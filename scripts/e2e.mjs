@@ -349,8 +349,8 @@ for (const device of Object.keys(devices)) {
   ok((await page.locator('.gm-fig-grid svg').count()) === 3, 'germination: three drawings');
   ok((await page.locator('.gm-dorm').count()) === 5, 'germination: five dormancy cards');
   ok((await page.locator('.gm-treat').count()) === 11, 'germination: eleven treatments');
-  ok((await page.locator('.gm-sp').count()) === 17, 'germination: seventeen species');
-  ok((await page.locator('.gm-sp .gm-sp-tax').count()) === 17, 'germination: every species links to taxonomy');
+  ok((await page.locator('.gm-sp').count()) === 27, 'germination: twenty-seven species');
+  ok((await page.locator('.gm-sp .gm-sp-tax').count()) === 27, 'germination: every species links to taxonomy');
   ok((await page.locator('#sp-olea-europaea .gm-sp-tax').getAttribute('href')) === '#taxonomy/olea-europaea',
     'germination: olive links to its taxonomy entry');
   // Search by common name, then an empty result.
@@ -363,7 +363,7 @@ for (const device of Object.keys(devices)) {
   // Filter by dormancy: PY+PD has three species here.
   await page.selectOption('#gm-filter', 'pypd');
   ok((await page.locator('.gm-sp').count()) === 3, 'germination: PY+PD filters to three species');
-  ok((await page.textContent('.gm-count')).includes('3 / 17'), `germination: live count: ${await page.textContent('.gm-count')}`);
+  ok((await page.textContent('.gm-count')).includes('3 / 27'), `germination: live count: ${await page.textContent('.gm-count')}`);
   await page.selectOption('#gm-filter', 'all');
   // A species route opens its entry and clears a stale search.
   await page.fill('#gm-search', 'zzzz');
@@ -402,8 +402,8 @@ for (const device of Object.keys(devices)) {
   ok((await page.locator('.bt-type').count()) === 5, 'cuttings: five cutting types');
   ok((await page.locator('.bt-factor').count()) === 6, 'cuttings: six factors');
   ok((await page.locator('.bt-layer').count()) === 4, 'cuttings: four layering methods');
-  ok((await page.locator('.bt-sp').count()) === 14, 'cuttings: fourteen species');
-  ok((await page.locator('.bt-sp .bt-sp-tax').count()) === 14, 'cuttings: every species links to taxonomy');
+  ok((await page.locator('.bt-sp').count()) === 16, 'cuttings: sixteen species');
+  ok((await page.locator('.bt-sp .bt-sp-tax').count()) === 16, 'cuttings: every species links to taxonomy');
   ok((await page.locator('#sp-olea-europaea .bt-sp-tax').getAttribute('href')) === '#taxonomy/olea-europaea',
     'cuttings: olive links to its taxonomy entry');
   // Search by common name and by scientific name, then an empty result.
@@ -515,7 +515,7 @@ for (const device of Object.keys(devices)) {
   }
   ok(taxa.length >= 8, `taxonomy: ${taxa.length} taxa rendered`);
   const spCount = await page.evaluate(async () => (await import('./taxonomy/js/taxa.js')).TAXA.filter((t) => t.rank === 'species').length);
-  ok(spCount === 37, `taxonomy: ${spCount} species (all propagation species included)`);
+  ok(spCount === 38, `taxonomy: ${spCount} species (all propagation species included)`);
   // A gymnosperm has no ovary: the row says “naked”, with no anatomy link.
   await page.evaluate(() => { location.hash = 'taxonomy/pinus-sylvestris'; });
   await page.waitForFunction(() => /Pinus sylvestris/.test(document.querySelector('.taxo-name')?.textContent ?? ''));

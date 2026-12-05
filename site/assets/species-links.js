@@ -13,18 +13,24 @@
 export const SPECIES_LINKS = {
   'acacia-baileyana': { germination: 'acacia-baileyana' },
   'actinidia-arguta': { seeds: 'actinidia-arguta' },
-  'actinidia-chinensis': { seeds: 'actinidia-chinensis' },
+  'actinidia-chinensis': { seeds: 'actinidia-chinensis', germination: 'actinidia-chinensis', bouturage: 'actinidia-chinensis' },
   'actinidia-deliciosa': {
     seeds: 'actinidia-chinensis-var-deliciosa',
     germination: 'actinidia-deliciosa',
     bouturage: 'actinidia-deliciosa',
   },
   'citrus-sinensis': { germination: 'citrus-sinensis', bouturage: 'citrus-sinensis' },
+  'corymbia-citriodora': { germination: 'corymbia-citriodora' },
+  'eucalyptus-alpina': { germination: 'eucalyptus-alpina' },
   'eucalyptus-deglupta': {
     seeds: 'eucalyptus-deglupta',
     germination: 'eucalyptus-deglupta',
     bouturage: 'eucalyptus-deglupta',
   },
+  'eucalyptus-gamophylla': { germination: 'eucalyptus-gamophylla' },
+  'eucalyptus-grandis': { germination: 'eucalyptus-grandis' },
+  'eucalyptus-tereticornis': { germination: 'eucalyptus-tereticornis' },
+  'eucalyptus-viminalis': { germination: 'eucalyptus-viminalis-subsp-cygnetensis' },
   'hippophae-rhamnoides': {
     seeds: 'hippophae-rhamnoides',
     germination: 'hippophae-rhamnoides',
@@ -60,7 +66,9 @@ export const SPECIES_LINKS = {
   },
   'rubus-idaeus': { seeds: 'rubus-idaeus', germination: 'rubus-idaeus', bouturage: 'rubus-idaeus' },
   'schisandra-chinensis': { germination: 'schisandra-chinensis' },
-  'selenicereus-costaricensis': { seeds: 'selenicereus-costaricensis' },
+  'paulownia-elongata': { germination: 'paulownia-elongata' },
+  'valeriana-officinalis': { germination: 'valeriana-officinalis' },
+  'selenicereus-costaricensis': { seeds: 'selenicereus-costaricensis', germination: 'selenicereus-costaricensis', bouturage: 'selenicereus-costaricensis' },
   'selenicereus-megalanthus': { seeds: 'selenicereus-megalanthus' },
   'selenicereus-monacanthus': { seeds: 'selenicereus-monacanthus' },
   'selenicereus-undatus': {

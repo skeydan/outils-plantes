@@ -329,6 +329,20 @@ export const SCIONS = {
         src: [s('mizrahi-pitaya', 'p. 14 and ploidy section'), s('sanmiguel-2025', 'Results, stage 5')] },
     ],
   },
+  'selenicereus-costaricensis': {
+    practice: 'occasional',
+    how: {
+      en: 'The Costa Rica pitaya is grown from stem cuttings, which root readily, so grafting is rare. Where it is grafted, it goes onto the white-fleshed {{selenicereus-undatus}}, chosen for its strong roots, its tolerance of the soil or its resistance to root-knot nematodes in sandy ground — the same reasons the yellow pitaya is grafted onto it.',
+      fr: 'La pitaya du Costa Rica se multiplie en boutures de tige, qui s’enracinent facilement : la greffe est donc rare. Là où on la greffe, c’est sur la pitaya blanche {{selenicereus-undatus}}, choisie pour ses racines vigoureuses, sa tolérance au sol ou sa résistance aux nématodes à galles en sol sableux — les mêmes raisons que pour la pitaya jaune.',
+      src: [s('mizrahi-pitaya', 'p. 14'), s('condon-2012', 'literature review')],
+    },
+    stocks: [
+      { rs: 'selenicereus-undatus-stock', compat: 'good',
+        en: 'As with the other pitayas, the stock is used for its strong roots, its tolerance of the soil and its resistance to root-knot nematodes, not because the scion cannot stand on its own roots.',
+        fr: 'Comme pour les autres pitayas, le porte-greffe sert pour ses racines vigoureuses, sa tolérance au sol et sa résistance aux nématodes à galles, pas parce que le greffon ne tient pas sur ses propres racines.',
+        src: [s('mizrahi-pitaya', 'p. 14')] },
+    ],
+  },
 
   // ------------------------------------------------------------ Ribes
   ribes: {

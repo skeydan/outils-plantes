@@ -216,7 +216,7 @@ export const RECOMMENDATIONS = {
         en: 'Remove the endocarp (dehull) or scarify with sulfuric acid, then cold-stratify moist at 4 °C for 50 days; GA₃ optional.',
         fr: 'Retirer l’endocarpe (décortiquer) ou scarifier à l’acide sulfurique, puis stratifier au frais et humide à 4 °C pendant 50 jours ; GA₃ facultatif.',
       },
-      temperature: { en: '4 °C cold; sow at 20–25 °C (merchant 15/20 °C alternating).', fr: '4 °C pour le froid ; semer à 20–25 °C (semencier 15/20 °C alternés).' },
+      temperature: { en: '3–5 °C cold; sow at 20–25 °C (merchant 15/20 °C alternating).', fr: '3–5 °C pour le froid ; semer à 20–25 °C (semencier 15/20 °C alternés).' },
       duration: { en: '50 days cold in the manual; 1 month with a merchant; germination 3–6 weeks.', fr: '50 jours de froid dans le manuel ; 1 mois chez un semencier ; germination 3–6 semaines.' },
       light: { en: 'Not required.', fr: 'Non nécessaire.' },
       note: {

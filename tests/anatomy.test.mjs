@@ -373,3 +373,17 @@ test('fruit and seed terms: raphe on ovule and seed, caruncle beside the aril, f
     ['endosperm', 'endosperm'], ['Endosperm', 'endosperm'], ['albumen', 'endosperm']]) assert.equal(top(q), id, q);
   for (const q of ['raphe', 'raphé', 'Raphe', 'Samennaht', 'rhaphe']) assert.ok(ids(q, 2).includes('raphe') && ids(q, 2).includes('seed-raphe'), q);
 });
+
+test('sclerenchyma cap and Kranz cells: under the bundle, named in every language', () => {
+  const e = (id) => index.byId.get(id);
+  assert.equal(e('sclerenchyma-cap').parent, 'vascular-bundle');
+  assert.equal(e('kranz-cell').parent, 'bundle-sheath');
+  assert.equal(e('kranz-cell').onto, 'PO:0025542');
+  for (const id of ['sclerenchyma-cap', 'kranz-cell']) {
+    for (const l of LANGS) assert.ok(e(id).names[l].term, `${id}: ${l}`);
+  }
+  for (const [q, id] of [
+    ['Sklerenchymkappe', 'sclerenchyma-cap'], ['sclerenchyma cap', 'sclerenchyma-cap'], ['coiffe sclérenchymateuse', 'sclerenchyma-cap'],
+    ['Kranzzellen', 'kranz-cell'], ['Kranz cells', 'kranz-cell'], ['cellules de Kranz', 'kranz-cell'],
+  ]) assert.equal(top(q), id, q);
+});

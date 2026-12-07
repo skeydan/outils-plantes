@@ -60,6 +60,10 @@ export const SPECIES_LINKS = {
     germination: 'ribes-uva-crispa',
     bouturage: 'ribes-uva-crispa',
   },
+  'rheum-rhabarbarum': {
+    germination: 'rheum-rhabarbarum',
+    bouturage: 'rheum-rhabarbarum',
+  },
   'rubus-fruticosus': {
     seeds: 'rubus-fruticosus-agg',
     germination: 'rubus-fruticosus',

@@ -50,7 +50,7 @@ test('six factors, four layering methods, all bilingual and sourced', () => {
 
 test('species: sixteen complete bilingual records with a cut and a layer', () => {
   assert.equal(SP_IDS.size, SPECIES.length, 'species ids are unique');
-  assert.equal(SPECIES.length, 16, '16 species');
+  assert.equal(SPECIES.length, 17, '17 species');
   for (const s of SPECIES) {
     assert.match(s.id, /^[a-z0-9-]+$/, `${s.id} is kebab-case`);
     assert.match(s.name, /^[A-Z][a-z]+ [a-z-]+$/, `${s.name} is a binomial`);

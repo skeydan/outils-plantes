@@ -887,6 +887,31 @@ const SPECIES_BASE = [
     },
     sources: ['liu2017'],
   },
+  {
+    id: 'rheum-rhabarbarum', name: 'Rheum rhabarbarum', author: 'L.', family: 'Polygonaceae',
+    common: { fr: ['rhubarbe', 'rhubarbe des jardins'], en: ['rhubarb', 'garden rhubarb'], de: ['Rhabarber', 'Garten-Rhabarber'] },
+    dormancy: 'pd',
+    seed: {
+      en: 'A three-winged achene shed from the summer flower panicle. Fresh seed carries a non-deep physiological dormancy (shown in the alpine Rheum species): it needs a moist cold spell or time to after-ripen before it germinates evenly.',
+      fr: 'Un akène à trois ailes libéré par la panicule florale d’été. La graine fraîche porte une dormance physiologique non profonde (démontrée chez les Rheum alpins) : il lui faut un passage au froid humide, ou du temps pour mûrir, avant de germer régulièrement.',
+    },
+    treatments: ['cold', 'ga'],
+    protocol: {
+      en: 'Sow fresh seed, or stratify it moist for 2–4 weeks at 2–5 °C, then sow about 1 cm deep and keep at 15–20 °C. Germination takes 2–3 weeks. Dry after-ripening also releases the dormancy, so older dry-stored seed may germinate without the cold.',
+      fr: 'Semer la graine fraîche, ou la stratifier humide 2 à 4 semaines à 2–5 °C, puis semer à environ 1 cm et maintenir à 15–20 °C. La germination prend 2 à 3 semaines. Le mûrissement à sec lève aussi la dormance : une graine plus ancienne, conservée sèche, peut germer sans le froid.',
+    },
+    sowing: {
+      temp: '15–20 °C',
+      depth: { en: 'about 1 cm', fr: 'environ 1 cm' },
+      light: { en: 'no significant effect', fr: 'sans effet notable' },
+      time: { en: '2–3 weeks', fr: '2–3 semaines' },
+    },
+    note: {
+      en: 'The dormancy evidence is from the alpine Rheum species (R. nobile, R. alexandrae), not from garden rhubarb itself; garden practice agrees that fresh sowing or a cold spell gives the most even germination.',
+      fr: 'Les preuves de dormance viennent des Rheum alpins (R. nobile, R. alexandrae), pas de la rhubarbe de jardin elle-même ; la pratique horticole confirme que le semis frais ou un passage au froid donne la levée la plus régulière.',
+    },
+    sources: ['peng2017', 'rhs-rhubarb'],
+  },
 ];
 
 // Frost and hardiness, one block per species of SPECIES_BASE. `frostSafe` is
@@ -1094,6 +1119,14 @@ const HARDINESS = {
       en: 'USDA zone 4–9 (−30 °C): a hardy perennial. The seed tolerates light frost while it is dormant and pre-chilling; once the radicle emerges, frost kills it.',
       fr: 'Zone USDA 4–9 (−30 °C) : vivace rustique. La graine supporte un gel léger tant qu’elle est dormante et en pré-refroidissement ; dès que la radicule sort, le gel la tue.',
     },
+  },
+  'rheum-rhabarbarum': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 3–8 (−40 to −12 °C): a very cold-hardy perennial that needs winter chill to crop well. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 3–8 (−40 à −12 °C) : vivace très rustique qui a besoin du froid hivernal pour bien produire. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+    sources: ['rhs-rhubarb'],
   },
 };
 

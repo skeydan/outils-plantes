@@ -47,7 +47,7 @@ test('treatments: bilingual, sourced, and every one is used by a species', () =>
 
 test('species: unique ids, complete bilingual records, known dormancy and treatments', () => {
   assert.equal(SP_IDS.size, SPECIES.length, 'species ids are unique');
-  assert.equal(SPECIES.length, 28, '28 species');
+  assert.equal(SPECIES.length, 29, '29 species');
   for (const s of SPECIES) {
     assert.match(s.id, /^[a-z0-9-]+$/, `${s.id} is kebab-case`);
     assert.match(s.name, /^[A-Z][a-z]+ (?:[a-z-]+|× [a-z-]+)(?: subsp\. [a-z-]+)?$/, `${s.name} is a binomial (or infraspecific/hybrid)`);

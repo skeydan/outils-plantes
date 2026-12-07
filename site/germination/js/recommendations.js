@@ -682,4 +682,28 @@ export const RECOMMENDATIONS = {
       sources: ['liu2017'],
     },
   },
+
+  'rheum-rhabarbarum': {
+    ecology: {
+      text: {
+        en: 'The wild species is native to southern Siberia, Mongolia and northern to central China, in cold steppe and mountain grassland; the garden rhubarb is a long-lived perennial grown for its leaf stalks. Its winged achenes are wind- and water-dispersed, and the seed waits in the soil until a cold, moist period releases it. Plants raised from seed differ from the named variety, so gardeners divide the crowns instead.',
+        fr: 'L’espèce sauvage est originaire du sud de la Sibérie, de la Mongolie et du nord au centre de la Chine, dans les steppes froides et les prairies de montagne ; la rhubarbe de jardin est une vivace longévive cultivée pour ses pétioles. Ses akènes ailés sont dispersés par le vent et l’eau, et la graine attend dans le sol qu’une période froide et humide la libère. Les plants issus de graines diffèrent de la variété nommée : les jardiniers divisent donc les couronnes.',
+      },
+      sources: ['peng2017', 'rhs-rhubarb'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Moist cold stratification at 2–5 °C for 2–4 weeks, or sow fresh; a GA₃ soak can replace the cold in the alpine Rheum trials.',
+        fr: 'Stratification froide humide à 2–5 °C pendant 2 à 4 semaines, ou semis frais ; un trempage de GA₃ peut remplacer le froid dans les essais sur les Rheum alpins.',
+      },
+      temperature: { en: '2–5 °C for cold; germinate at 15–20 °C.', fr: '2–5 °C pour le froid ; germination à 15–20 °C.' },
+      duration: { en: '2–4 weeks cold; germination in 2–3 weeks.', fr: '2 à 4 semaines de froid ; germination en 2 à 3 semaines.' },
+      light: { en: 'Not required; light has no significant effect.', fr: 'Non nécessaire ; la lumière n’a pas d’effet notable.' },
+      note: {
+        en: 'Peng et al. (2017), on the alpine Rheum species: non-deep physiological dormancy, broken by cold or by after-ripening. Garden rhubarb follows the same pattern, but its own dormancy has not been studied the same way.',
+        fr: 'Peng et al. (2017), sur les Rheum alpins : dormance physiologique non profonde, levée par le froid ou le mûrissement. La rhubarbe de jardin suit le même schéma, mais sa propre dormance n’a pas été étudiée de la même façon.',
+      },
+      sources: ['peng2017', 'rhs-rhubarb'],
+    },
+  },
 };

@@ -90,6 +90,7 @@ test('the starter species are present under their genus', () => {
   const species = {
     'triticum-aestivum': 'triticum',
     'fagopyrum-esculentum': 'fagopyrum',
+    'rheum-rhabarbarum': 'rheum',
     'chenopodium-quinoa': 'chenopodium',
     'amaranthus-caudatus': 'amaranthus',
     'marrubium-vulgare': 'marrubium',
@@ -202,7 +203,7 @@ test('search reaches species by Latin, common and German name', () => {
 test('counts below each node match the displayed numbers', () => {
   const count = (id) => descendantCount(index, id, (e) => e.rank === 'species');
   assert.equal(count('poales'), 1);
-  assert.equal(count('caryophyllales'), 7);
+  assert.equal(count('caryophyllales'), 8);
   assert.equal(count('lamiales'), 4);
   assert.equal(count('rosales'), 12);
   assert.equal(count('ericales'), 3);
@@ -216,6 +217,8 @@ test('counts below each node match the displayed numbers', () => {
   assert.equal(count('juglandaceae'), 1);
   assert.equal(count('juglans'), 1);
   assert.equal(count('amaranthaceae'), 2);
+  assert.equal(count('polygonaceae'), 2);
+  assert.equal(count('rheum'), 1);
   assert.equal(count('amaranthoideae'), 1);
   assert.equal(count('chenopodioideae'), 1);
   assert.equal(count('rosaceae'), 10);

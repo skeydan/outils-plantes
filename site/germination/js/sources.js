@@ -56,4 +56,6 @@ export const SOURCES = [
   { id: 'prota-euc', text: 'PROTA (Plant Resources of Tropical Africa). Eucalyptus tereticornis Sm. PlantUse account.', url: 'https://plantuse.plantnet.org/fr/Eucalyptus_tereticornis_(PROTA)' },
   { id: 'bhat2015', text: 'Bhat, B. & Sharma, V. D. (2015). In vitro propagation of the Garden Heliotrope, Valeriana officinalis L.: influence of pre-chilling and light on seed germination. Indian Journal of Experimental Biology 53(3): 184–188.', url: 'https://pubmed.ncbi.nlm.nih.gov/25872250/' },
   { id: 'liu2017', text: 'Liu, J., Xue, T. T. & Shen, Y. B. (2017). Seed dormancy and germination of Paulownia elongata in response to light, temperature, cold stratification, after-ripening and GA₃. Seed Science and Technology 45(3): 708–713.', url: 'https://www.ingentaconnect.com/content/ista/sst/2017/00000045/00000003/art00015' },
+  { id: 'peng2017', text: 'Peng, D., Chen, Z., Hu, X., Li, Z., Song, B. & Sun, H. (2017). Seed dormancy and germination characteristics of two Rheum species in the Himalaya-Hengduan Mountains. Plant Diversity 39(4): 180–186.', url: 'https://doi.org/10.1016/j.pld.2017.05.009' },
+  { id: 'rhs-rhubarb', text: 'Royal Horticultural Society. Rhubarb, grow your own (web page; crown division and seed sowing).', url: 'https://www.rhs.org.uk/fruit/rhubarb/grow-your-own' },
 ];

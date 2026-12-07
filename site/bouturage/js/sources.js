@@ -202,4 +202,9 @@ export const SOURCES = [
     text: 'Royal Horticultural Society. Prunus cerasifera ‘Rosea’, plant profile.',
     url: 'https://www.rhs.org.uk/plants/47607/prunus-cerasifera-rosea/details',
   },
+  {
+    id: 'rhs-rhubarb',
+    text: 'Royal Horticultural Society. Rhubarb, grow your own (web page; crown division).',
+    url: 'https://www.rhs.org.uk/fruit/rhubarb/grow-your-own',
+  },
 ];

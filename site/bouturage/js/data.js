@@ -709,6 +709,42 @@ export const SPECIES = [
     },
     sources: ['alabama-kiwi', 'ucanr-kiwi', 'ishs-kiwi', 'osu-kiwi', 'rhs-layering'],
   },
+  {
+    id: 'rheum-rhabarbarum',
+    name: 'Rheum rhabarbarum',
+    author: 'L.',
+    family: 'Polygonaceae',
+    common: { fr: ['rhubarbe', 'rhubarbe des jardins'], en: ['rhubarb', 'garden rhubarb'], de: ['Rhabarber', 'Garten-Rhabarber'] },
+    difficulty: 'easy',
+    cut: {
+      types: ['root'],
+      substrate: { en: 'Fertile, well-drained soil; each divided piece keeps part of the thick rhizome with its roots and at least one bud.', fr: 'Sol fertile et bien drainé ; chaque éclat garde une partie du rhizome charnu, ses racines et au moins un bourgeon.' },
+      when: { en: 'Dormant season, autumn to early spring (lift and split about November).', fr: 'Repos végétatif, de l’automne au début du printemps (déterrer et diviser vers novembre).' },
+      hormone: { en: 'Not used: the division already carries its own roots and buds, so rooting hormone is pointless.', fr: 'Inutile : la division porte déjà ses racines et ses bourgeons, l’hormone de bouturage n’apporte rien.' },
+      rooting: { en: 'The divided crown re-establishes in one season and crops the next.', fr: 'L’éclat se réinstalle en une saison et produit l’année suivante.' },
+      protocol: {
+        en: 'Rhubarb is propagated by crown division, not by a cutting taken from a stem. Lift a dormant crown and split it with a spade so each piece keeps a section of the thick rhizome, its own roots and at least one bud (eye); replant at the same depth with the buds just at the surface, discarding the old centre. Divide every five years or so to keep the plant vigorous.',
+        fr: 'La rhubarbe se multiplie par division de la couronne, pas par une bouture prélevée sur une tige. Déterrer une couronne au repos et la fendre à la bêche pour que chaque éclat garde une portion du rhizome charnu, ses propres racines et au moins un bourgeon (œil) ; replanter à la même profondeur, les bourgeons affleurant, en écartant le vieux centre. Diviser tous les cinq ans environ pour garder la plante vigoureuse.',
+      },
+      src: ['rhs-rhubarb'],
+    },
+    layer: {
+      type: 'none',
+      why: {
+        en: 'A herbaceous perennial with no long, flexible stems and no aerial shoots to peg down; crown division replaces layering entirely.',
+        fr: 'Une vivace herbacée sans longues tiges souples ni rameaux aériens à coucher ; la division de la couronne remplace entièrement le marcottage.',
+      },
+    },
+    graft: {
+      en: 'Rhubarb is never grafted: the edible stalk comes from the crown and its leaves, and division reproduces a named variety exactly, so grafting has no place in its propagation.',
+      fr: 'La rhubarbe n’est jamais greffée : le pétiole comestible naît de la couronne et de ses feuilles, et la division reproduit fidèlement une variété nommée ; la greffe n’a donc aucune place dans sa multiplication.',
+    },
+    note: {
+      en: 'Raised from seed, seedlings differ from the named variety and are slower to crop, so division is the standard and seed is for breeding or trying new colours.',
+      fr: 'Issus de graines, les semis diffèrent de la variété nommée et mettent plus de temps à produire : la division est la règle, la graine sert à la sélection ou à essayer de nouvelles couleurs.',
+    },
+    sources: ['rhs-rhubarb'],
+  },
 ];
 
 export const STEPS = [

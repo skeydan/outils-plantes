@@ -413,6 +413,31 @@ const SPECIES_BASE = [
     sources: ['yasar2019'],
   },
   {
+    id: 'pistacia-vera', name: 'Pistacia vera', author: 'L.', family: 'Anacardiaceae',
+    common: { fr: ['pistachier'], en: ['pistachio', 'pistachio tree'], de: ['Pistazie', 'Echte Pistazie'] },
+    dormancy: 'pypd',
+    seed: {
+      en: 'A stone with a very hard endocarp around the seed; the embryo is also dormant. The shell is the first barrier.',
+      fr: 'Un noyau à endocarpe très dur autour de la graine ; l’embryon est aussi dormant. La coque est le premier obstacle.',
+    },
+    treatments: ['mechanical', 'cold', 'ga'],
+    protocol: {
+      en: 'Dehull (remove the endocarp) — the decisive step — then stratify moist at 3–5 °C for about 1 month (Semences du Puy: 24 h soak + 1 month at 3–5 °C). Sow 1–2 cm deep at 20–25 °C. GA₃ is optional.',
+      fr: 'Décortiquer (retirer l’endocarpe) — l’étape décisive — puis stratifier au frais et humide à 3–5 °C pendant environ 1 mois (Semences du Puy : trempage 24 h + 1 mois à 3–5 °C). Semer à 1–2 cm de profondeur à 20–25 °C. Le GA₃ est facultatif.',
+    },
+    sowing: {
+      temp: '20–25 °C after cold',
+      depth: { en: '1–2 cm', fr: '1–2 cm' },
+      light: { en: 'not required', fr: 'pas nécessaire' },
+      time: { en: '3–6 weeks after cold', fr: '3–6 semaines après le froid' },
+    },
+    note: {
+      en: 'Dehulling is decisive: 93–95 % dehulled versus below 10 % with the shell intact plus GA₃ (Yaşar & Açar 2019).',
+      fr: 'Le décorticage est décisif : 93–95 % décortiquées contre moins de 10 % avec la coque intacte plus GA₃ (Yaşar & Açar 2019).',
+    },
+    sources: ['yasar2019', 'sdp-pistacia', 'wpsm'],
+  },
+  {
     id: 'poncirus-trifoliata', name: 'Poncirus trifoliata', author: '(L.) Raf.', family: 'Rutaceae',
     common: { fr: ['poncire trifolié', 'oranger trifolié'], en: ['trifoliate orange'], de: ['Dreiblättrige Orange'] },
     dormancy: 'nd',
@@ -864,11 +889,221 @@ const SPECIES_BASE = [
   },
 ];
 
-/** Each species record plus its dormancy-breaking recommendation and ecology. */
+// Frost and hardiness, one block per species of SPECIES_BASE. `frostSafe` is
+// true when the seed takes light frost while it is dormant and moist-
+// stratifying (the cold-stratifying species), false when the sowing must stay
+// frost-free and warm (the no-cold species). The plant's USDA zone is the
+// ecological proxy, stated in the text. The warning is deliberate: surviving
+// frost as a dormant seed does not make an emerged radicle frost-proof.
+const HARDINESS = {
+  'acacia-baileyana': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 8–10: once established, the plant takes a brief frost to about −5 °C, but the seed is non-dormant and needs no cold. Keep the sowing frost-free and warm.',
+      fr: 'Zone USDA 8–10 : une fois installée, la plante supporte un bref gel jusqu’à environ −5 °C, mais la graine n’est pas dormante et n’a pas besoin de froid. Garder le semis hors gel et au chaud.',
+    },
+  },
+  'actinidia-deliciosa': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 7–9 (−15/−20 °C): a hardy kiwi. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 7–9 (−15/−20 °C) : kiwi rustique. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+  },
+  'actinidia-chinensis': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 7–9 (−12/−15 °C), slightly less hardy than A. deliciosa. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 7–9 (−12/−15 °C), un peu moins rustique que A. deliciosa. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+    sources: ['ncsu-actinidia'],
+  },
+  'citrus-sinensis': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 9–11: the plant is subtropical and not hardy. The seed is recalcitrant — never freeze or dry it. Keep it frost-free and sow it fresh and warm.',
+      fr: 'Zone USDA 9–11 : la plante est subtropicale et non rustique. La graine est récalcitrante : ne jamais la congeler ni la sécher. La garder hors gel et la semer fraîche, au chaud.',
+    },
+  },
+  'corymbia-citriodora': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 9–11: a frost-sensitive tree. The seed is non-dormant and needs no cold; keep the sowing frost-free and warm.',
+      fr: 'Zone USDA 9–11 : arbre sensible au gel. La graine n’est pas dormante et n’a pas besoin de froid ; garder le semis hors gel et au chaud.',
+    },
+  },
+  'eucalyptus-alpina': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 7–9: a frost-tolerant plant from the Grampians, but the seed is non-dormant and needs no cold. Keep the sowing frost-free and warm.',
+      fr: 'Zone USDA 7–9 : plante tolérante au gel des Grampians, mais la graine n’est pas dormante et n’a pas besoin de froid. Garder le semis hors gel et au chaud.',
+    },
+  },
+  'eucalyptus-deglupta': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 10–11: a tropical tree that sees no frost. The seed is non-dormant and needs no cold; keep the sowing frost-free and warm.',
+      fr: 'Zone USDA 10–11 : arbre tropical qui ne connaît pas le gel. La graine n’est pas dormante et n’a pas besoin de froid ; garder le semis hors gel et au chaud.',
+    },
+  },
+  'eucalyptus-gamophylla': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 9–10: a desert mallee, frost-sensitive. The seed is non-dormant and needs no cold; keep the sowing frost-free and warm.',
+      fr: 'Zone USDA 9–10 : mallee des déserts, sensible au gel. La graine n’est pas dormante et n’a pas besoin de froid ; garder le semis hors gel et au chaud.',
+    },
+  },
+  'eucalyptus-grandis': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 9–11: a frost-sensitive eucalypt. The seed is non-dormant and needs no cold; keep the sowing frost-free and warm.',
+      fr: 'Zone USDA 9–11 : eucalyptus sensible au gel. La graine n’est pas dormante et n’a pas besoin de froid ; garder le semis hors gel et au chaud.',
+    },
+  },
+  'eucalyptus-tereticornis': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 8–10: the plant takes light frost to about −5 °C, but the seed is non-dormant and needs no cold. Keep the sowing frost-free and warm.',
+      fr: 'Zone USDA 8–10 : la plante supporte un gel léger jusqu’à environ −5 °C, mais la graine n’est pas dormante et n’a pas besoin de froid. Garder le semis hors gel et au chaud.',
+    },
+  },
+  'eucalyptus-viminalis-subsp-cygnetensis': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 7–9 (−8/−12 °C): the most cold-hardy eucalypt here as a plant, but the seed is still non-dormant and needs no cold. Keep the sowing frost-free and warm.',
+      fr: 'Zone USDA 7–9 (−8/−12 °C) : l’eucalyptus le plus rustique de cette liste comme plante, mais sa graine reste non dormante et n’a pas besoin de froid. Garder le semis hors gel et au chaud.',
+    },
+  },
+  'hippophae-rhamnoides': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 2–7 (−40 °C): a very cold-hardy pioneer. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 2–7 (−40 °C) : pionnier très résistant au froid. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+  },
+  'nyctanthes-arbor-tristis': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 10–11: a tropical tree that sees no frost. The seed is non-dormant and needs no cold; keep the sowing frost-free and warm.',
+      fr: 'Zone USDA 10–11 : arbre tropical qui ne connaît pas le gel. La graine n’est pas dormante et n’a pas besoin de froid ; garder le semis hors gel et au chaud.',
+    },
+  },
+  'olea-europaea': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 8–10 (−10/−12 °C): a Mediterranean plant, not a cold-climate one. Its seed protocol is cool, 15 °C, not freezing; keep the sowing frost-free and warm.',
+      fr: 'Zone USDA 8–10 (−10/−12 °C) : plante méditerranéenne, pas de climat froid. Son protocole est frais, à 15 °C, et non glacial ; garder le semis hors gel et au chaud.',
+    },
+  },
+  'paulownia-elongata': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 6–9 (−15/−20 °C): the plant is hardy. Cold is facultative for the seed — about 30 days at 4 °C, or about 165 days of dry storage, or GA₃. If you stratify, light frost is fine while the seed is dormant; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 6–9 (−15/−20 °C) : la plante est rustique. Le froid est facultatif pour la graine — environ 30 jours à 4 °C, ou environ 165 jours de stockage sec, ou du GA₃. En cas de stratification, un gel léger est sans danger tant que la graine est dormante ; dès que la radicule sort, le gel la tue.',
+    },
+  },
+  'pinus-sylvestris': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 2–7 (−40 °C): a fully winter-hardy pine. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 2–7 (−40 °C) : pin pleinement rustique. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+  },
+  'pistacia-terebinthus': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 7–9 (−10/−15 °C): the least hardy of the cold-stratifying group here. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 7–9 (−10/−15 °C) : le moins rustique du groupe stratifié au froid ici. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+    sources: ['ravari2023', 'pfaf-terebinthus'],
+  },
+  'pistacia-vera': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 7–10 (−10/−15 °C): a hardy pistachio. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 7–10 (−10/−15 °C) : pistachier rustique. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+    sources: ['ravari2023', 'pfaf-vera'],
+  },
+  'poncirus-trifoliata': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 5–9 (−20/−25 °C): the plant is very hardy, but the seed is recalcitrant — never cold-stratify or freeze it. Keep it frost-free and sow it warm and fresh.',
+      fr: 'Zone USDA 5–9 (−20/−25 °C) : la plante est très rustique, mais la graine est récalcitrante — ne jamais la stratifier au froid ni la congeler. La garder hors gel et la semer fraîche, au chaud.',
+    },
+  },
+  'prunus-cerasifera': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 4–8 (−30 °C): a hardy plum. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 4–8 (−30 °C) : prunier rustique. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+  },
+  'ribes-rubrum': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 3–8 (−35 °C): a hardy currant. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 3–8 (−35 °C) : groseillier rustique. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+  },
+  'ribes-uva-crispa': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 3–8 (−35 °C): a hardy gooseberry. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 3–8 (−35 °C) : groseillier à maquereau rustique. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+  },
+  'rubus-fruticosus': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 5–9 (−20/−25 °C): a hardy bramble. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 5–9 (−20/−25 °C) : ronce rustique. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+  },
+  'rubus-idaeus': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 3–9 (−40 °C): a very hardy raspberry. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 3–9 (−40 °C) : framboisier très rustique. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+  },
+  'schisandra-chinensis': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 4–7 (−30/−35 °C): a cold-temperate liana. The seed tolerates light frost while it is dormant and stratifying; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 4–7 (−30/−35 °C) : liane des climats tempérés froids. La graine supporte un gel léger tant qu’elle est dormante et en stratification ; dès que la radicule sort, le gel la tue.',
+    },
+  },
+  'selenicereus-costaricensis': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 10–11: a tropical cactus that sees no frost. The seed is non-dormant and needs no cold; keep the sowing frost-free and warm.',
+      fr: 'Zone USDA 10–11 : cactus tropical qui ne connaît pas le gel. La graine n’est pas dormante et n’a pas besoin de froid ; garder le semis hors gel et au chaud.',
+    },
+  },
+  'selenicereus-undatus': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 10–11: a tropical cactus that sees no frost. The seed is non-dormant and needs no cold; keep the sowing frost-free and warm.',
+      fr: 'Zone USDA 10–11 : cactus tropical qui ne connaît pas le gel. La graine n’est pas dormante et n’a pas besoin de froid ; garder le semis hors gel et au chaud.',
+    },
+  },
+  'valeriana-officinalis': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 4–9 (−30 °C): a hardy perennial. The seed tolerates light frost while it is dormant and pre-chilling; once the radicle emerges, frost kills it.',
+      fr: 'Zone USDA 4–9 (−30 °C) : vivace rustique. La graine supporte un gel léger tant qu’elle est dormante et en pré-refroidissement ; dès que la radicule sort, le gel la tue.',
+    },
+  },
+};
+
+/** Each species record plus its frost/hardiness, dormancy recommendation and ecology. */
 export const SPECIES = SPECIES_BASE.map((s) => {
   const extra = RECOMMENDATIONS[s.id];
   if (!extra) throw new Error(`missing recommendation for ${s.id}`);
-  return { ...s, ecology: extra.ecology, recommendation: extra.recommendation };
+  const hardiness = HARDINESS[s.id];
+  if (!hardiness) throw new Error(`missing hardiness for ${s.id}`);
+  return { ...s, hardiness, ecology: extra.ecology, recommendation: extra.recommendation };
 });
 
 export const STEPS = [

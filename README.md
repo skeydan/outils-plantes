@@ -48,9 +48,10 @@ a cited source, listed at the bottom of each tab.
   physiological, morphophysiological, physical, combinational) with the
   species concerned; eleven treatments (cold, cool, warm, warm then cold,
   mechanical, acid, hot water, soak, GA₃, light, fresh seed) and what each
-  actually does; twenty-seven species with a sourced protocol, sowing depth,
-  temperature, light and germination time (Acacia, kiwifruit, citrus,
-  Eucalyptus, sea buckthorn, Nyctanthes, olive, Scots pine, terebinth,
+  actually does; twenty-eight species with a sourced protocol, sowing depth,
+  temperature, light, germination time and a frost/hardiness note (Acacia,
+  kiwifruit, citrus, Eucalyptus, sea buckthorn, Nyctanthes, olive, Scots pine,
+  terebinth and pistachio,
   Poncirus, cherry plum, two currants, two brambles, Schisandra, dragon
   fruit, plus the lemon-scented gum, flooded gum, forest red gum, twin-leaf
   mallee, rough-barked manna gum, Grampians gum, valerian and paulownia); three original drawings (seed section, epigeal vs hypogeal,
@@ -90,10 +91,10 @@ a cited source, listed at the bottom of each tab.
   (`#graft/prunus-amygdalus--gf-677`).
 - **Taxonomy** (`#taxonomy`, code in `site/taxonomy/`): the classification
   from order to family (with, where useful, subfamily and tribe) to genus to
-  species. It holds **38 species**, including every species of the
+  species. It holds **46 species**, including every species of the
   germination, cuttings and breeding tabs: besides the crop, fruit and
   ornamental plants already there, it adds acacia, sweet orange, rainbow eucalyptus,
-  Nyctanthes, olive, Scots pine, terebinth, Poncirus, cherry plum,
+  Nyctanthes, olive, Scots pine, terebinth and pistachio, Poncirus, cherry plum,
   Schisandra, the Chinese and hardy kiwis, three more pitayas, Chinese sea
   buckthorn and six plums and almonds. For each species a schematic flower
   of our own showing the sepals, petals, stamens and carpels and their count
@@ -231,9 +232,10 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   self-compatibility of almond cultivars, who needs a partner.
 - `tests/germination.test.mjs`: the five dormancy classes and eleven
   treatments are bilingual and sourced, each treatment is used by a
-  species, the twenty-seven species have a binomial, author, family, seed
-  description, protocol, sowing data and sources, every source is cited,
-  and the corrections to the PDF are present and sourced.
+  species, the twenty-eight species have a binomial, author, family, seed
+  description, protocol, sowing data, a bilingual frost/hardiness field and
+  sources, every source is cited, and the corrections to the PDF are present
+  and sourced.
 - `tests/bouturage.test.mjs`: the five cutting types, six factors and four
   layering methods are bilingual, sourced and used by a species; the
   sixteen species have a binomial, author, family, difficulty, cut and
@@ -243,7 +245,7 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   tree is the breeding tab's with the rootstocks under their plants, every
   species has a grafting answer (own or inherited), plants grown from
   cuttings or seed say so, every criterion has its card.
-- `tests/taxonomy.test.mjs`: the taxonomy tree is valid and sourced, all 37
+- `tests/taxonomy.test.mjs`: the taxonomy tree is valid and sourced, all 46
   species are under their genus (four to six levels), each has a complete
   and consistent flower (parts per whorl, symmetry, ovary including the
   gymnosperm `naked` state, sexuality, formula, phyllotaxy, inflorescence,

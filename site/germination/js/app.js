@@ -21,8 +21,8 @@ const SP = new Map(SPECIES.map((s) => [s.id, s]));
 const STR = {
   title: { en: 'Germination: dormancy, treatments and protocols', fr: 'Germination : dormance, traitements et protocoles' },
   lead: {
-    en: 'A seed is not a machine that starts when watered. Many are dormant, and the block can sit in the seed coat, in the embryo, or in the fruit wall around it. This tab names the five kinds of dormancy, the treatments that answer them, and what actually works for 17 species — with the corrections to the course notes it started from.',
-    fr: 'Une graine n’est pas une machine qui démarre quand on l’arrose. Beaucoup sont dormantes, et le blocage peut se trouver dans le tégument, dans l’embryon, ou dans la paroi du fruit qui l’entoure. Cet onglet nomme les cinq types de dormance, les traitements qui y répondent, et ce qui marche réellement pour 17 espèces — avec les corrections des notes de cours dont il part.',
+    en: 'A seed is not a machine that starts when watered. Many are dormant, and the block can sit in the seed coat, in the embryo, or in the fruit wall around it. This tab names the five kinds of dormancy, the treatments that answer them, and what actually works for 28 species — with the corrections to the course notes it started from.',
+    fr: 'Une graine n’est pas une machine qui démarre quand on l’arrose. Beaucoup sont dormantes, et le blocage peut se trouver dans le tégument, dans l’embryon, ou dans la paroi du fruit qui l’entoure. Cet onglet nomme les cinq types de dormance, les traitements qui y répondent, et ce qui marche réellement pour 28 espèces — avec les corrections des notes de cours dont il part.',
   },
   stats: {
     dormancy: { en: 'kinds of dormancy', fr: 'types de dormance' },
@@ -76,6 +76,9 @@ const STR = {
   names: { en: 'Names', fr: 'Noms' },
   seed: { en: 'The seed', fr: 'La graine' },
   ecology: { en: 'Ecology', fr: 'Écologie' },
+  hardiness: { en: 'Frost and hardiness', fr: 'Gel et rusticité' },
+  frostOk: { en: 'Light frost OK while dormant', fr: 'Gel léger toléré en dormance' },
+  frostNo: { en: 'Keep frost-free, sow warm', fr: 'Hors gel, semer au chaud' },
   recommendation: { en: 'Breaking dormancy: the recommendation', fr: 'Lever la dormance : la recommandation' },
   treatment: { en: 'Treatment', fr: 'Traitement' },
   recoTemp: { en: 'Temperature', fr: 'Température' },
@@ -276,6 +279,13 @@ function speciesCard(s) {
         taxId ? [' · ', h('a', { class: 'gm-chip gm-sp-tax', href: routeHref('taxonomy', taxId) }, L(STR.inTaxo))] : null),
       h('p', {}, h('strong', { text: L(STR.seed) }), ' ', L(s.seed)),
       h('p', {}, h('strong', { text: L(STR.ecology) }), ' ', L(s.ecology.text), ' ', ...srcRefs(s.ecology.sources)),
+      h('p', { class: 'gm-frost-line' },
+        h('strong', { text: L(STR.hardiness) }), ' ',
+        h('span', {
+          class: `gm-frost ${s.hardiness.frostSafe ? 'gm-frost-ok' : 'gm-frost-no'}`,
+          text: L(s.hardiness.frostSafe ? STR.frostOk : STR.frostNo),
+        }), ' ',
+        L(s.hardiness.text), ' ', ...srcRefs(s.hardiness.sources)),
       recommendationBlock(s),
       h('h3', { text: L(STR.protocol) }),
       h('p', { text: L(s.protocol) }),

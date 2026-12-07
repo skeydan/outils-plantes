@@ -216,14 +216,38 @@ export const RECOMMENDATIONS = {
         en: 'Remove the endocarp (dehull) or scarify with sulfuric acid, then cold-stratify moist at 4 °C for 50 days; GA₃ optional.',
         fr: 'Retirer l’endocarpe (décortiquer) ou scarifier à l’acide sulfurique, puis stratifier au frais et humide à 4 °C pendant 50 jours ; GA₃ facultatif.',
       },
-      temperature: { en: '3–5 °C cold; sow at 20–25 °C (merchant 15/20 °C alternating).', fr: '3–5 °C pour le froid ; semer à 20–25 °C (semencier 15/20 °C alternés).' },
-      duration: { en: '50 days cold in the manual; 1 month with a merchant; germination 3–6 weeks.', fr: '50 jours de froid dans le manuel ; 1 mois chez un semencier ; germination 3–6 semaines.' },
+      temperature: { en: '3–5 °C cold; sow at 20–25 °C.', fr: '3–5 °C pour le froid ; semer à 20–25 °C.' },
+      duration: { en: '50 days cold in the manual; germination 3–6 weeks.', fr: '50 jours de froid dans le manuel ; germination 3 à 6 semaines.' },
       light: { en: 'Not required.', fr: 'Non nécessaire.' },
       note: {
-        en: 'Dehulling is decisive: 93–95 % versus below 10 % with the shell intact plus GA₃ (Yaşar & Açar 2019). Semences du Puy: 24 h soak + 1 month at 3–5 °C.',
-        fr: 'Le décorticage est décisif : 93–95 % contre moins de 10 % avec la coque intacte plus GA₃ (Yaşar & Açar 2019). Semences du Puy : trempage 24 h + 1 mois à 3–5 °C.',
+        en: 'Dehulling is decisive: 93–95 % versus below 10 % with the shell intact plus GA₃ (Yaşar & Açar 2019).',
+        fr: 'Le décorticage est décisif : 93–95 % contre moins de 10 % avec la coque intacte plus GA₃ (Yaşar & Açar 2019).',
       },
-      sources: ['yasar2019', 'sdp-pistacia'],
+      sources: ['yasar2019', 'wpsm', 'ts-online'],
+    },
+  },
+
+  'pistacia-vera': {
+    ecology: {
+      text: {
+        en: 'Native to Central Asia, from Iran to Afghanistan; a drought-adapted, dioecious and wind-pollinated tree, cultivated for its nuts. The very hard endocarp plus embryo dormancy make germination slow, and the plant’s hardiness is about USDA zone 7–10 (−10/−15 °C).',
+        fr: 'Originaire d’Asie centrale, de l’Iran à l’Afghanistan ; arbre adapté à la sécheresse, dioïque et pollinisé par le vent, cultivé pour ses fruits à coque. L’endocarpe très dur et la dormance de l’embryon rendent la germination lente, et la rusticité de la plante se situe vers la zone USDA 7–10 (−10/−15 °C).',
+      },
+      sources: ['wpsm', 'ts-online'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Dehull (remove the endocarp) — the decisive step — then cold-stratify moist at 3–5 °C for about 1 month; GA₃ is optional. Semences du Puy: 24 h soak, then 1 month at 3–5 °C.',
+        fr: 'Décortiquer (retirer l’endocarpe) — l’étape décisive — puis stratifier au frais et humide à 3–5 °C pendant environ 1 mois ; le GA₃ est facultatif. Semences du Puy : trempage 24 h, puis 1 mois à 3–5 °C.',
+      },
+      temperature: { en: '3–5 °C cold; sow at 20–25 °C.', fr: '3–5 °C pour le froid ; semer à 20–25 °C.' },
+      duration: { en: 'About 1 month cold (merchant); germination 3–6 weeks.', fr: 'Environ 1 mois de froid (semencier) ; germination 3 à 6 semaines.' },
+      light: { en: 'Not required.', fr: 'Non nécessaire.' },
+      note: {
+        en: 'Dehulling is decisive: 93–95 % dehulled versus below 10 % with the shell intact plus GA₃ (Yaşar & Açar 2019). Semences du Puy: 24 h soak + 1 month at 3–5 °C.',
+        fr: 'Le décorticage est décisif : 93–95 % décortiquées contre moins de 10 % avec la coque intacte plus GA₃ (Yaşar & Açar 2019). Semences du Puy : trempage 24 h + 1 mois à 3–5 °C.',
+      },
+      sources: ['yasar2019', 'sdp-pistacia', 'wpsm'],
     },
   },
 

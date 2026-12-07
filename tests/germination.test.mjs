@@ -47,7 +47,7 @@ test('treatments: bilingual, sourced, and every one is used by a species', () =>
 
 test('species: unique ids, complete bilingual records, known dormancy and treatments', () => {
   assert.equal(SP_IDS.size, SPECIES.length, 'species ids are unique');
-  assert.equal(SPECIES.length, 27, '27 species');
+  assert.equal(SPECIES.length, 28, '28 species');
   for (const s of SPECIES) {
     assert.match(s.id, /^[a-z0-9-]+$/, `${s.id} is kebab-case`);
     assert.match(s.name, /^[A-Z][a-z]+ (?:[a-z-]+|× [a-z-]+)(?: subsp\. [a-z-]+)?$/, `${s.name} is a binomial (or infraspecific/hybrid)`);
@@ -68,6 +68,41 @@ test('species: unique ids, complete bilingual records, known dormancy and treatm
     assert.ok(s.sources.length, `${s.id} is sourced`);
     for (const id of s.sources) assert.ok(SOURCE_IDS.has(id), `${s.id} cites ${id}`);
   }
+});
+
+test('each species has a bilingual frost/hardiness field with a clear flag', () => {
+  for (const s of SPECIES) {
+    assert.equal(typeof s.hardiness?.frostSafe, 'boolean', `${s.id} frostSafe is a boolean`);
+    assert.ok(hasBoth(s.hardiness?.text), `${s.id} hardiness text bilingual`);
+    if (s.hardiness.sources) {
+      for (const id of s.hardiness.sources) assert.ok(SOURCE_IDS.has(id), `${s.id} hardiness cites ${id}`);
+    }
+  }
+  // The cold-stratifying species tolerate light frost while dormant; the
+  // no-cold species must stay frost-free and warm.
+  for (const s of SPECIES) {
+    const cold = s.treatments.includes('cold');
+    const wc = s.treatments.includes('warmcold') || s.treatments.includes('cool');
+    if (cold && !wc && !['citrus-sinensis', 'poncirus-trifoliata', 'olea-europaea'].includes(s.id)) {
+      assert.equal(s.hardiness.frostSafe, true, `${s.id} cold treatment is frost-safe`);
+    }
+  }
+  for (const id of ['citrus-sinensis', 'poncirus-trifoliata', 'olea-europaea']) {
+    assert.equal(SPECIES.find((s) => s.id === id).hardiness.frostSafe, false, `${id} keeps frost-free`);
+  }
+});
+
+test('Pistacia is split into two species, each citing its own sources', () => {
+  const terebinthus = SPECIES.find((s) => s.id === 'pistacia-terebinthus');
+  const vera = SPECIES.find((s) => s.id === 'pistacia-vera');
+  assert.ok(terebinthus && vera, 'both pistachios are present');
+  assert.ok(!terebinthus.sources.includes('sdp-pistacia'), 'P. terebinthus does not cite the P. vera fiche');
+  assert.ok(vera.sources.includes('sdp-pistacia'), 'P. vera cites its own seed fiche');
+  for (const id of ['yasar2019', 'ts-online', 'wpsm']) {
+    assert.ok(terebinthus.sources.includes(id) || terebinthus.ecology.sources.includes(id) || terebinthus.recommendation.sources.includes(id),
+      `P. terebinthus keeps ${id}`);
+  }
+  assert.equal(vera.hardiness.frostSafe, true, 'P. vera cold-stratifies');
 });
 
 test('each species has a sourced ecology paragraph and a full dormancy-breaking recommendation', () => {
@@ -92,6 +127,7 @@ test('every source is cited somewhere', () => {
   TREATMENTS.forEach((t) => add(t.src));
   SPECIES.forEach((s) => {
     add(s.sources);
+    add(s.hardiness?.sources);
     add(s.ecology?.sources);
     add(s.recommendation?.sources);
   });

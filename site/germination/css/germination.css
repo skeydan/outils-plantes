@@ -166,6 +166,14 @@
   background: var(--note); border-radius: 10px; padding: .6rem .75rem;
   font-size: .9rem !important; margin-top: .9rem;
 }
+.gm-frost-line { font-size: .93rem; }
+.gm-frost {
+  display: inline-block; padding: .1rem .55rem; border: 1px solid;
+  border-radius: 999px; font-size: .78rem; font-weight: 650; white-space: nowrap;
+  background: var(--surface-2);
+}
+.gm-frost-ok { color: var(--green-ink); border-color: var(--green); }
+.gm-frost-no { color: var(--clay); border-color: var(--clay); }
 .gm-empty { text-align: center; color: var(--ink-2); padding: 22px; }
 .gm-src { font-size: .8rem; color: var(--ink-2); margin: .5rem 0 0; }
 

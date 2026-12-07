@@ -704,6 +704,22 @@ export const TAXA = [
 
    flower_src: [{ k: 'ts-online', url: 'https://www.treesandshrubsonline.org/articles/pistacia/pistacia-terebinthus/', loc: 'Trees and Shrubs Online, Pistacia terebinthus' }] },
 
+ { id: 'pistacia-vera', parent: 'pistacia', rank: 'species', name: 'Pistacia vera', author: 'L.',
+   common: { fr: ['pistachier', 'pistachier cultivé'], en: ['pistachio', 'pistachio tree'], de: ['Pistazie', 'Echte Pistazie'] },
+   names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Pistacia vera L., accepted' }],
+   taxonomy: { en: 'The cultivated pistachio, native from Iran to Afghanistan and grown for its edible nut. It is a dioecious, wind-pollinated tree of dry, continental habitats; its hard endocarp and dormant embryo make the seed slow to germinate.', fr: 'Le pistachier cultivé, originaire de l’Iran à l’Afghanistan et cultivé pour sa graine comestible. C’est un arbre dioïque, pollinisé par le vent, des habitats secs et continentaux ; son endocarpe dur et son embryon dormant rendent la graine lente à germer.', src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Pistacia vera L., distribution and description' }] },
+   flower: { perianth: 'sepals-only', sepals: { n: 5, fused: false, note: { en: 'male flower with five sepals; female with three or four', fr: 'fleur mâle à cinq sépales ; femelle à trois ou quatre' } }, petals: { n: 0, fused: false },
+     stamens: { n: 5, fused: false, note: { en: 'five, in the male flower only', fr: 'cinq, dans la fleur mâle seulement' } }, carpels: { n: 1, fused: false, note: { en: 'one carpel, one-locular superior ovary, three stigmas', fr: 'un carpelle, ovaire supère à une loge, trois stigmates' } },
+     symmetry: 'actinomorphic', ovary: 'superior', sex: 'dioecious', formula: '♂ K5 A5 · ♀ K(3–4) G1',
+     note: { en: 'Dioecious and wind-pollinated: male and female flowers are on separate trees, in dense panicles.', fr: 'Dioïque et pollinisé par le vent : fleurs mâles et femelles sur des arbres séparés, en panicules denses.' },
+     src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Pistacia vera, flowers' }] },
+   phyllotaxy: { en: 'alternate, pinnately compound with 3–5 leaflets', fr: 'alterne, composée pennée à 3 à 5 folioles' },
+   inflorescence: { en: 'axillary panicles or racemes', fr: 'panicules ou grappes axillaires' },
+   fruit: { en: 'a small drupe with a hard endocarp and an edible seed', fr: 'une petite drupe à endocarpe dur et graine comestible' },
+   fruit_anatomy: 'drupe',   process: 'drupe',
+
+   flower_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Pistacia vera, flower and fruit' }] },
+
  { id: 'poncirus-trifoliata', parent: 'poncirus', rank: 'species', name: 'Poncirus trifoliata', author: '(L.) Raf.',
    common: { fr: ['citronnier épineux', 'poncirus'], en: ['trifoliate orange', 'hardy orange'], de: ['Dreiblättrige Orange'] },
    synonyms: ['Citrus trifoliata L.', 'Aegle sepiaria DC.'],

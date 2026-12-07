@@ -111,6 +111,7 @@ test('the starter species are present under their genus', () => {
     'olea-europaea': 'olea',
     'pinus-sylvestris': 'pinus',
     'pistacia-terebinthus': 'pistacia',
+    'pistacia-vera': 'pistacia',
     'poncirus-trifoliata': 'poncirus',
     'prunus-cerasifera': 'prunus',
     'schisandra-chinensis': 'schisandra',
@@ -208,7 +209,7 @@ test('counts below each node match the displayed numbers', () => {
   assert.equal(count('saxifragales'), 3);
   assert.equal(count('fagales'), 1);
   assert.equal(count('fabales'), 1);
-  assert.equal(count('sapindales'), 3);
+  assert.equal(count('sapindales'), 4);
   assert.equal(count('myrtales'), 6);
   assert.equal(count('pinales'), 1);
   assert.equal(count('austrobaileyales'), 1);
@@ -232,7 +233,7 @@ test('counts below each node match the displayed numbers', () => {
   assert.equal(count('grossulariaceae'), 3);
   assert.equal(count('actinidiaceae'), 3);
   assert.equal(count('rutaceae'), 2);
-  assert.equal(count('anacardiaceae'), 1);
+  assert.equal(count('anacardiaceae'), 2);
   assert.equal(count('myrtaceae'), 6);
   assert.equal(count('oleaceae'), 2);
   assert.equal(count('pinaceae'), 1);

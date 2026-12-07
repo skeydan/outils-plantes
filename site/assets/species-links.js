@@ -41,6 +41,7 @@ export const SPECIES_LINKS = {
   'olea-europaea': { germination: 'olea-europaea', bouturage: 'olea-europaea' },
   'pinus-sylvestris': { germination: 'pinus-sylvestris', bouturage: 'pinus-sylvestris' },
   'pistacia-terebinthus': { germination: 'pistacia-terebinthus', bouturage: 'pistacia-terebinthus' },
+  'pistacia-vera': { germination: 'pistacia-vera' },
   'poncirus-trifoliata': { germination: 'poncirus-trifoliata', bouturage: 'poncirus-trifoliata' },
   'prunus-cerasifera': {
     seeds: 'prunus-cerasifera',

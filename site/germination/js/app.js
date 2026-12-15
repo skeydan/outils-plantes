@@ -21,7 +21,7 @@ const SP = new Map(SPECIES.map((s) => [s.id, s]));
 const STR = {
   title: { en: 'Germination: dormancy, treatments and protocols', fr: 'Germination : dormance, traitements et protocoles' },
   lead: {
-    en: 'A seed is not a machine that starts when watered. Many are dormant, and the block can sit in the seed coat, in the embryo, or in the fruit wall around it. This tab names the five kinds of dormancy, the treatments that answer them, and what actually works for 28 species — with the corrections to the course notes it started from.',
+    en: 'A seed is not a machine that starts when watered. Many are dormant, and the block can sit in the seed coat, in the embryo, or in the fruit wall around it. This tab names the five kinds of dormancy, the treatments that answer them, and what actually works for 35 species — with the corrections to the course notes it started from.',
     fr: 'Une graine n’est pas une machine qui démarre quand on l’arrose. Beaucoup sont dormantes, et le blocage peut se trouver dans le tégument, dans l’embryon, ou dans la paroi du fruit qui l’entoure. Cet onglet nomme les cinq types de dormance, les traitements qui y répondent, et ce qui marche réellement pour 28 espèces — avec les corrections des notes de cours dont il part.',
   },
   stats: {
@@ -345,7 +345,8 @@ function speciesSection() {
   function filtered() {
     const q = norm(state.q.trim());
     return SPECIES.filter((s) => (state.dorm === 'all' || s.dormancy === state.dorm)
-      && (!q || HAY.get(s.id).includes(q)));
+      && (!q || HAY.get(s.id).includes(q)))
+      .sort((a, b) => a.name.localeCompare(b.name, lang()));
   }
 
   function tableFor(items) {

@@ -48,7 +48,7 @@ a cited source, listed at the bottom of each tab.
   physiological, morphophysiological, physical, combinational) with the
   species concerned; eleven treatments (cold, cool, warm, warm then cold,
   mechanical, acid, hot water, soak, GA₃, light, fresh seed) and what each
-  actually does; twenty-eight species with a sourced protocol, sowing depth,
+  actually does; thirty-five species with a sourced protocol, sowing depth,
   temperature, light, germination time and a frost/hardiness note (Acacia,
   kiwifruit, citrus, Eucalyptus, sea buckthorn, Nyctanthes, olive,
   terebinth and pistachio,
@@ -232,7 +232,7 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   self-compatibility of almond cultivars, who needs a partner.
 - `tests/germination.test.mjs`: the five dormancy classes and eleven
   treatments are bilingual and sourced, each treatment is used by a
-  species, the twenty-eight species have a binomial, author, family, seed
+  species, the thirty-five species have a binomial, author, family, seed
   description, protocol, sowing data, a bilingual frost/hardiness field and
   sources, every source is cited, and the corrections to the PDF are present
   and sourced.

@@ -850,4 +850,52 @@ export const RECOMMENDATIONS = {
       sources: ['tsitsoni-2009', 'pfaf-halepensis'],
     },
   },
+
+  'fagopyrum-esculentum': {
+    ecology: {
+      text: {
+        en: 'Common buckwheat is a fast-growing annual crop and cover crop, grown worldwide in temperate regions. It is valued for its quick germination (3–5 days), rapid growth and ability to suppress weeds. It prefers cool, moist conditions but does not tolerate frost or waterlogging.',
+        fr: 'Le sarrasin commun est une culture annuelle à croissance rapide, cultivée dans le monde entier dans les régions temperées. Il est appreciated pour sa germination rapide (3–5 jours), sa croissance rapide et sa capacité à supprimer les adventices. Il préfère les conditions fraîches et humides mais ne tolère ni le gel ni l’asphyxie.',
+      },
+      sources: ['usda-buckwheat', 'nrcs-buckwheat'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'None required for fresh seed. Optional: soak in warm water (about 40 °C) for 10 minutes to speed and even out germination.',
+        fr: 'Aucun prétraitement nécessaire pour les graines fraîches. Optionnel : tremper dans de l’eau tiède (environ 40 °C) pendant 10 minutes pour accélérer et uniformiser la germination.',
+      },
+      temperature: { en: '20–30 °C optimal; poor below 10 °C', fr: '20–30 °C optimal ; mauvais en dessous de 10 °C' },
+      duration: { en: '3–5 days under optimal conditions; lab test: first count at 4 days, final at 8 days', fr: '3–5 jours dans des conditions optimales ; test labo : premier comptage à 4 jours, final à 8 jours' },
+      light: { en: 'not required', fr: 'pas nécessaire' },
+      note: {
+        en: 'Buckwheat seed rots easily in cold, wet soil. Sow 1–3 cm deep in a firm, weed-free seedbed. Do not sow too deeply.',
+        fr: 'La graine de sarrasin pourrit facilement dans un sol froid et humide. Semer à 1–3 cm de profondeur dans un lit de semence ferme et propre. Ne pas semer trop profond.',
+      },
+      sources: ['usda-buckwheat', 'nrcs-buckwheat'],
+    },
+  },
+
+  'annona-muricata': {
+    ecology: {
+      text: {
+        en: 'The soursop is a tropical tree native to the Caribbean, Central America and northern South America, now grown throughout the tropics. It produces a large, spiny syncarp fruit with white, fibrous flesh. The seeds are recalcitrant and cannot be dried or stored cold.',
+        fr: 'Le corossolier est un arbre tropical natif des Caraïbes, d’Amérique centrale et du nord de l’Amérique du Sud, maintenant cultivé dans tous les tropiques. Il produit un grand syncarpe épineux à chair blanche et fibreuse. Les graines sont récalcitrantes et ne peuvent pas être séchées ni stockées au froid.',
+      },
+      sources: ['annona-germination', 'tradewinds-soursop'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Clean seeds thoroughly to remove pulp (contains inhibitors). Scarify: soak in warm water (40–50 °C) for 20–24 hours, or nick the coat away from the embryo. Optional: GA₃ at 1000 mg/L for 48 hours.',
+        fr: 'Nettoyer les graines soigneusement pour retirer la pulpe (contient des inhibiteurs). Scarifier : tremper dans de l’eau tiède (40–50 °C) pendant 20–24 heures, ou entailler le tégument loin de l’embryon. Optionnel : GA₃ à 1000 mg/L pendant 48 heures.',
+      },
+      temperature: { en: 'above 24 °C, warm and shaded until germination', fr: 'au-dessus de 24 °C, chaud et ombragé jusqu’à la germination' },
+      duration: { en: '2–4 weeks under optimal conditions; up to 2–3 months if suboptimal', fr: '2–4 semaines dans des conditions optimales ; jusqu’à 2–3 mois si sous-optimal' },
+      light: { en: 'shaded until germination begins, then move to brighter spot', fr: 'ombragé jusqu’au début de la germination, puis déplacer vers un endroit plus lumineux' },
+      note: {
+        en: 'Seeds are recalcitrant: use fresh, heavy, dark seeds. Do not let them dry out or freeze. The hard seed coat is the main barrier — scarification is essential. Remove all pulp before sowing.',
+        fr: 'Les graines sont récalcitrantes : utiliser des graines fraîches, lourdes et sombres. Ne pas les laisser sécher ni geler. Le tégument dur est la principale barrière — la scarification est essentielle. Retirer toute la pulpe avant le semis.',
+      },
+      sources: ['annona-germination', 'tradewinds-soursop'],
+    },
+  },
 };

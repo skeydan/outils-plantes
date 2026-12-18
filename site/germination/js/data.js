@@ -1063,6 +1063,56 @@ const SPECIES_BASE = [
     },
     sources: ['tsitsoni-2009', 'pfaf-halepensis', 'gymnosperm-db'],
   },
+  {
+    id: 'fagopyrum-esculentum', name: 'Fagopyrum esculentum', author: 'Moench', family: 'Polygonaceae',
+    common: { fr: ['sarrasin', 'blé noir'], en: ['buckwheat'], de: ['Buchweizen'] },
+    dormancy: 'nd',
+    seed: {
+      en: 'A three-sided achene, the fruit of the buckwheat flower. The seed is non-dormant: it germinates quickly when warm and moist, with no pre-treatment needed.',
+      fr: 'Un akène triangulaire, fruit de la fleur de sarrasin. La graine est non dormante : elle germe rapidement quand il fait chaud et humide, sans prétraitement.',
+    },
+    treatments: ['soak'],
+    protocol: {
+      en: 'No pre-treatment is required. For faster, more even germination, soak seeds in warm water (about 40 °C) for 10 minutes, or simply sow them. Sow 1–3 cm deep in moist, well-drained soil at 20–30 °C. Germination takes 3–5 days under optimal conditions.',
+      fr: 'Aucun prétraitement n’est nécessaire. Pour une germination plus rapide et régulière, tremper les graines dans de l’eau tiède (environ 40 °C) pendant 10 minutes, ou simplement les semer. Semer à 1–3 cm de profondeur dans un sol humide et drainé à 20–30 °C. La germination prend 3–5 jours dans des conditions optimales.',
+    },
+    sowing: {
+      temp: '20–30 °C',
+      depth: { en: '1–3 cm', fr: '1–3 cm' },
+      light: { en: 'not required', fr: 'pas nécessaire' },
+      time: { en: '3–5 days', fr: '3–5 jours' },
+    },
+    note: {
+      en: 'Buckwheat is a fast cover crop: it germinates quickly and grows fast, but it does not tolerate frost. Avoid sowing in cold, wet soil — the seed rots easily below 10 °C.',
+      fr: 'Le sarrasin est une culture de couverture rapide : il germe vite et pousse vite, mais il ne tolère pas le gel. Éviter de semer dans un sol froid et humide — la graine pourrit facilement en dessous de 10 °C.',
+    },
+    sources: ['usda-buckwheat', 'nrcs-buckwheat'],
+  },
+  {
+    id: 'annona-muricata', name: 'Annona muricata', author: 'L.', family: 'Annonaceae',
+    common: { fr: ['corossolier', 'corossol'], en: ['soursop', 'graviola'], de: ['Sauersack'] },
+    dormancy: 'mpd',
+    seed: {
+      en: 'A large, dark seed inside the fleshy syncarp (the soursop fruit). The seed has morphophysiological dormancy: a hard, water-impermeable coat (physical component) plus a physiological block in the embryo. The pulp contains germination inhibitors and must be removed.',
+      fr: 'Une grande graine sombre à l’intérieur du syncarpe charnu (le fruit corossol). La graine a une dormance morphophysiologique : un tégument dur imperméable à l’eau (composante physique) plus un blocage physiologique dans l’embryon. La pulpe contient des inhibiteurs de germination et doit être retirée.',
+    },
+    treatments: ['hotwater', 'mechanical', 'ga'],
+    protocol: {
+      en: 'Clean the seeds thoroughly to remove all pulp. Soak in warm water (40–50 °C) for 20–24 hours to soften the coat, or nick the seed coat away from the embryo. For faster germination, soak in 1000 mg/L gibberellic acid (GA₃) for 48 hours. Sow about 1 cm deep in a well-draining mix, keep moist at above 24 °C. Germination takes 2–4 weeks, up to 2–3 months if conditions are suboptimal.',
+      fr: 'Nettoyer les graines soigneusement pour retirer toute la pulpe. Tremper dans de l’eau tiède (40–50 °C) pendant 20–24 heures pour ramollir le tégument, ou entailler le tégument loin de l’embryon. Pour une germination plus rapide, tremper dans 1000 mg/L d’acide gibbérellique (GA₃) pendant 48 heures. Semer à environ 1 cm de profondeur dans un substrat drainant, maintenir humide au-dessus de 24 °C. La germination prend 2–4 semaines, jusqu’à 2–3 mois si les conditions sont sous-optimales.',
+    },
+    sowing: {
+      temp: 'above 24 °C',
+      depth: { en: 'about 1 cm', fr: 'environ 1 cm' },
+      light: { en: 'shaded until germination, then brighter', fr: 'ombragé jusqu’à la germination, puis plus lumineux' },
+      time: { en: '2–4 weeks (up to 2–3 months)', fr: '2–4 semaines (jusqu’à 2–3 mois)' },
+    },
+    note: {
+      en: 'The seeds are recalcitrant: do not let them dry out or freeze. Use fresh, heavy, dark seeds. The hard coat is the main barrier — scarification is essential.',
+      fr: 'Les graines sont récalcitrantes : ne pas les laisser sécher ni geler. Utiliser des graines fraîches, lourdes et sombres. Le tégument dur est la principale barrière — la scarification est essentielle.',
+    },
+    sources: ['annona-germination', 'tradewinds-soursop'],
+  },
 ];
 
 // Frost and hardiness, one block per species of SPECIES_BASE. `frostSafe` is
@@ -1327,6 +1377,22 @@ const HARDINESS = {
       fr: 'Zone 8 (limite de rusticité entre −12,1 et −6,7 °C, Bannister & Neuner 2001 ; PFAF « hardy to UK zone 8 »). Les graines sont non dormantes et, si stockées, stratifiées à l’humide à 4 °C : un gel léger pendant le semis ou la stratification en châssis froid non chauffé ne leur fait pas de mal. Jeunes plants sensibles, puis pleinement rustiques ; les arbres installés tolèrent une forte sécheresse.',
     },
     sources: ['gymnosperm-db', 'pfaf-halepensis'],
+  },
+  'fagopyrum-esculentum': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 3–10: buckwheat is a hardy annual, but it does not tolerate frost during germination or early growth. The seed is non-dormant and germinates in warm soil; sow after the last frost.',
+      fr: 'Zone USDA 3–10 : le sarrasin est une annuelle rustique, mais il ne tolère pas le gel pendant la germination ou la jeune croissance. La graine est non dormante et germe dans un sol chaud ; semer après les dernières gelées.',
+    },
+    sources: ['usda-buckwheat', 'nrcs-buckwheat'],
+  },
+  'annona-muricata': {
+    frostSafe: false,
+    text: {
+      en: 'USDA zone 10–12: the soursop is a tropical tree, highly frost-sensitive. The seeds are recalcitrant — never freeze or dry them. Keep the sowing warm (above 24 °C) and frost-free.',
+      fr: 'Zone USDA 10–12 : le corossolier est un arbre tropical, très sensible au gel. Les graines sont récalcitrantes — ne jamais les congeler ni les sécher. Garder le semis au chaud (au-dessus de 24 °C) et hors gel.',
+    },
+    sources: ['annona-germination', 'tradewinds-soursop'],
   },
 };
 

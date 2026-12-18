@@ -87,6 +87,8 @@ export const SPECIES_LINKS = {
     germination: 'selenicereus-undatus',
     bouturage: 'selenicereus-undatus',
   },
+  'fagopyrum-esculentum': { germination: 'fagopyrum-esculentum' },
+  'annona-muricata': { germination: 'annona-muricata' },
 };
 
 /** The tab ids that correspond to a taxonomy species id. */

@@ -67,6 +67,10 @@ export const TAXA = [
    common: { fr: ['dipsacales'], en: ['dipsacales'], de: ['Kardenartige'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Dipsacales Juss. ex Bercht. & J.Presl, accepted order' }],
    taxonomy: { en: 'The order of the honeysuckles, viburnums, elders, valerians and teasels (Caprifoliaceae in the broad sense of APG), with opposite leaves and often zygomorphic flowers.', fr: 'L’ordre des chèvrefeuilles, viornes, sureaux, valérianes et cardères (Caprifoliaceae au sens large de l’APG), à feuilles opposées et fleurs souvent zygomorphes.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/dipsacalesweb.htm', loc: 'Dipsacales page' }] } },
+ { id: 'magnoliales', parent: null, rank: 'order', name: 'Magnoliales', author: 'Juss. ex Bercht. & J.Presl',
+   common: { fr: ['magnoliales'], en: ['magnoliales'], de: ['Magnolienartige'] },
+   names_src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/magnoliidsweb.htm', loc: 'Magnoliales, accepted order' }],
+   taxonomy: { en: 'An early-diverging order of magnoliid flowering plants: magnolias, custard apples and their relatives. Flowers are often large and showy, with many free parts spirally arranged on an elongated receptacle.', fr: 'Un ordre précoce de plantes à fleurs magnoliides : magnolias, corossoliers et leurs parents. Les fleurs sont souvent grandes et voyantes, avec de nombreuses pièces libres disposées en spirale sur un réceptacle allongé.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/magnoliidsweb.htm', loc: 'Magnoliids page' }] } },
  // ---------------------------------------------------------------- families
  { id: 'poaceae', parent: 'poales', rank: 'family', name: 'Poaceae', author: 'Barnhart',
    common: { fr: ['poacées', 'graminées'], en: ['grasses', 'grass family'], de: ['Süßgräser'] },
@@ -157,6 +161,10 @@ export const TAXA = [
    common: { fr: ['paulowniacées'], en: ['paulownia family'], de: ['Paulowniengewächse'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Paulowniaceae Nakai, accepted family' }],
    taxonomy: { en: 'A small family of the Lamiales, with Paulownia as its best-known genus. Its species were formerly placed in Scrophulariaceae or Bignoniaceae; APG places them in their own family.', fr: 'Une petite famille des Lamiales, dont Paulownia est le genre le plus connu. Ses espèces étaient autrefois placées dans les Scrophulariaceae ou les Bignoniaceae ; l’APG les place dans leur propre famille.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/lamialesweb.htm', loc: 'Paulowniaceae section' }] } },
+ { id: 'annonaceae', parent: 'magnoliales', rank: 'family', name: 'Annonaceae', author: 'Juss.',
+   common: { fr: ['anoneacées', 'corossoliers'], en: ['custard apple family', 'annonaceae'], de: ['Annonengewächse'] },
+   names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Annonaceae Juss., accepted family' }],
+   taxonomy: { en: 'The custard apple family of the Magnoliales: mostly tropical trees and shrubs with alternate, simple leaves and flowers with three outer and three inner petals, many free stamens and carpels. The fruit is an aggregate of berries (a syncarp), as in Annona (soursop, cherimoya) and Asimina (pawpaw).', fr: 'La famille des anones de l’ordre Magnoliales : surtout des arbres et arbustes tropicaux à feuilles alternes, simples, et fleurs à trois pétales externes et trois internes, nombreuses étamines et carpelles libres. Le fruit est un aggragat de baies (un syncarpe), comme chez Annona (corossol, cachedier) et Asimina (pawpaw).', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/magnoliidsweb.htm', loc: 'Annonaceae section' }] } },
  // ---------------------------------------------------------------- subfamilies
  // A subfamily sits between family and tribe (ICN Art. 4.1); its name ends in
  // -oideae. They are shown where the family's modern division matters to the
@@ -303,6 +311,10 @@ export const TAXA = [
    common: { fr: ['paulownia'], en: ['paulownia'], de: ['Paulownie'] },
    names_src: [{ k: 'wfo', url: 'https://list.worldfloraonline.org/wfo-4000028345', loc: 'Paulownia Siebold & Zucc., accepted genus' }],
    taxonomy: { en: 'A small genus of East Asian trees grown for their large leaves and showy, foxglove-like flowers; the fruit is a woody capsule with winged seeds. Paulownia elongata is one of the species planted for timber.', fr: 'Un petit genre d’arbres d’Asie de l’Est cultivés pour leurs grandes feuilles et leurs fleurs voyantes en forme de digitale ; le fruit est une capsule ligneuse à graines ailées. Paulownia elongata est l’une des espèces plantées pour le bois.', src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Paulownia Siebold & Zucc.' }] } },
+ { id: 'annona', parent: 'annonaceae', rank: 'genus', name: 'Annona', author: 'L.',
+   common: { fr: ['anone', 'corossolier'], en: ['annona', 'custard apple'], de: ['Anone'] },
+   names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Annona L., accepted genus' }],
+   taxonomy: { en: 'A genus of tropical American trees and shrubs in the custard apple family: alternate, simple leaves and flowers with three outer and three inner petals, many free stamens and carpels. The fruit is a syncarp of fused berries — soursop (A. muricata), cherimoya (A. cherimola) and sweetsop (A. squamosa) are best known.', fr: 'Un genre d’arbres et arbustes tropicaux américains de la famille des anones : feuilles alternes, simples, et fleurs à trois pétales externes et trois internes, nombreuses étamines et carpelles libres. Le fruit est un syncarpe de baies soudées — le corossol (A. muricata), le cachedier (A. cherimola) et la pomme-cannelle (A. squamosa) sont les plus connus.', src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Annona L.' }] } },
  // ---------------------------------------------------------------- species
  { id: 'triticum-aestivum', parent: 'triticum', rank: 'species', name: 'Triticum aestivum', author: 'L.',
    common: { fr: ['blé tendre', 'froment'], en: ['bread wheat', 'common wheat'], de: ['Weichweizen', 'Saat-Weizen'] },
@@ -1234,5 +1246,21 @@ export const TAXA = [
    common: { fr: ['boysenberry'], en: ['boysenberry'], de: ['Boysenbeere'] },
    names_src: [{ k: 'osu-berries', url: 'https://extension.oregonstate.edu/catalog/em-9180-growing-berries-oregon-coast-raspberries-blackberries', loc: "Introduction: 'Boysen' (boysenberry)" }],
    taxonomy: { en: "A trailing blackberry hybrid sold as 'Boysen'; the sources consulted give it no separate botanical name.", fr: "Un hybride de mûrier rampant vendu sous le nom de 'Boysen' ; les sources consultées ne lui donnent pas de nom botanique propre.", src: [{ k: 'osu-berries', url: 'https://extension.oregonstate.edu/catalog/em-9180-growing-berries-oregon-coast-raspberries-blackberries', loc: "'Boysen' (boysenberry)" }] } },
+
+ { id: 'annona-muricata', parent: 'annona', rank: 'species', name: 'Annona muricata', author: 'L.',
+   common: { fr: ['corossolier', 'corossol', 'anone épineux'], en: ['soursop', 'graviola', 'prickly custard apple'], de: ['Sauersack', 'Stachel-Anone'] },
+   names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Annona muricata L., accepted' }],
+   taxonomy: { en: 'The soursop, a tropical American tree of the custard apple family, native to the Caribbean and northern South America and now grown throughout the tropics. It has alternate, glossy, dark green leaves and large, spiny, green syncarp fruits with white, fibrous, aromatic flesh.', fr: 'Le corossol, un arbre tropical américain de la famille des anones, natif des Caraïbes et du nord de l’Amérique du Sud, maintenant cultivé dans tous les tropiques. Il a des feuilles alternes, luisantes, vert foncé, et de grands fruits syncarpes verts épineux à chair blanche, fibreuse et aromatique.', src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Annona muricata account' }] },
+   flower: { perianth: 'sepals-petals', sepals: { n: 3, fused: false, note: { en: 'three outer sepals, valvate', fr: 'trois sépales externes, valvaires' } }, petals: { n: 6, fused: false, note: { en: 'six petals in two whorls of three, the inner whorl smaller', fr: 'six pétales en deux verticilles de trois, le verticille interne plus petit' } },
+     stamens: { n: null, fused: false, note: { en: 'many, spirally arranged', fr: 'nombreuses, disposées en spirale' } }, carpels: { n: null, fused: false, note: { en: 'many, free, spirally arranged on the receptacle', fr: 'nombreux, libres, disposés en spirale sur le réceptacle' } },
+     symmetry: 'actinomorphic', ovary: 'superior', sex: 'bisexual', formula: 'K3 C3+3 A∞ G∞',
+     note: { en: 'Flowers are protogynous: the stigmas become receptive before the stamens shed pollen, which favors cross-pollination.', fr: 'Les fleurs sont protogynes : les stigmates deviennent réceptifs avant que les étamines ne libèrent leur pollen, ce qui favorise la pollinisation croisée.' },
+     src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Annona muricata, flora description' }] },
+   phyllotaxy: { en: 'alternate, spiral', fr: 'alterne, spirale' },
+   inflorescence: { en: 'flowers solitary or in small clusters, axillary or opposite the leaves', fr: 'fleurs solitaires ou en petits groupes, axillaires ou opposées aux feuilles' },
+   fruit: { en: 'a large, spiny syncarp (aggregate of berries), green, up to 30 cm', fr: 'un grand syncarpe épineux (aggragat de baies), vert, jusqu’à 30 cm' },
+   fruit_anatomy: 'syncarp',
+
+   flower_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Annona muricata description' }] },
 
 ];

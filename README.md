@@ -48,13 +48,14 @@ a cited source, listed at the bottom of each tab.
   physiological, morphophysiological, physical, combinational) with the
   species concerned; eleven treatments (cold, cool, warm, warm then cold,
   mechanical, acid, hot water, soak, GA₃, light, fresh seed) and what each
-  actually does; thirty-five species with a sourced protocol, sowing depth,
+  actually does; thirty-seven species with a sourced protocol, sowing depth,
   temperature, light, germination time and a frost/hardiness note (Acacia,
   kiwifruit, citrus, Eucalyptus, sea buckthorn, Nyctanthes, olive,
   terebinth and pistachio,
   Poncirus, cherry plum, two currants, two brambles, Schisandra, dragon
   fruit, plus the lemon-scented gum, flooded gum, forest red gum, twin-leaf
-  mallee, rough-barked manna gum, Grampians gum, valerian and paulownia); three original drawings (seed section, epigeal vs hypogeal,
+  mallee, rough-barked manna gum, Grampians gum, valerian and paulownia,
+  buckwheat and soursop); three original drawings (seed section, epigeal vs hypogeal,
   dormancy timelines); eight practical steps; seven common confusions; and
   ten corrections to the course PDF it started from, whose per-species DOIs
   were checked and found largely invented. A link per species

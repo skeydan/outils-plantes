@@ -207,5 +207,83 @@ export const SOURCES = [
   "short": "OSU Extension EM 9180",
   "text": "Bouska C., Dixon E., Strik B. (2018, reviewed 2025). Growing berries on the Oregon Coast: Raspberries and blackberries. Oregon State University Extension, EM 9180. Used for the name and hybrid status of Rubus 'Boysen'.",
   "url": "https://extension.oregonstate.edu/catalog/em-9180-growing-berries-oregon-coast-raspberries-blackberries"
+ },
+ {
+  "id": "sdp-basil-citron",
+  "short": "Semences du Puy, basilic citron",
+  "text": "Semences du Puy. Basilic citron, presented as Ocimum basilicum ‘Mrs. Burns’; used for the commercial name and its placement under sweet basil.",
+  "url": "https://www.semencesdupuy.com/plantes-annuelles/3558-ocimum-basilicum-mrs-burns.html"
+ },
+ {
+  "id": "rhs-basil",
+  "short": "RHS, How to grow basil",
+  "text": "Royal Horticultural Society. How to grow basil. Used for lemon basil including ‘Mrs Burns’ Lemon’, surface sowing and the plant’s warmth requirements.",
+  "url": "https://www.rhs.org.uk/herbs/basil/grow-your-own"
+ },
+ {
+  "id": "sdp-prunus-domestica-saint-julien",
+  "short": "Semences du Puy, Saint Julien",
+  "text": "Semences du Puy. Prunus domestica Saint Julien, seed packet; used only for the commercial label, not as evidence of a separate botanical species.",
+  "url": "https://www.semencesdupuy.com/prunus/3968-prunus-domestica-saint-julien.html"
+ },
+ {
+  "id": "czinege-2012",
+  "short": "Czinege et al., plum rootstocks",
+  "text": "Czinege A., Soltész M., Nyéki J. & Szabó Z. (2012). The use of rootstocks for European and Japanese plums. Used for the St Julien rootstock group and its placement among Prunus insititia.",
+  "url": "https://pdfs.semanticscholar.org/448c/725f0a2086a8b09a8b1b88f277fec709e7ee.pdf"
+ },
+ {
+  "id": "usda-cornus",
+  "short": "USDA Woody Plant Seed Manual, Cornus",
+  "text": "Brinkman & Vankus, Cornus L., USDA Forest Service. Used for the two-celled stone, drupe fruit and the species-specific warm–cold seed treatment of Cornus mas.",
+  "url": "https://www.fs.usda.gov/nsl/Wpsm/Cornus.pdf"
+ },
+ {
+  "id": "usda-lycium",
+  "short": "USDA Woody Plant Seed Manual, Lycium",
+  "text": "Rudolph & Busing, Lycium L., USDA Forest Service. Used for wolfberry flowers, berries, variable seed dormancy and germination tests.",
+  "url": "https://www.fs.usda.gov/nsl/Wpsm/Lycium.pdf"
+ },
+ {
+  "id": "britannica-dogwood",
+  "short": "Britannica, Dogwood",
+  "text": "Encyclopaedia Britannica, Dogwood. Used for the four petals and four sepals, opposite leaves and drupe fruit of Cornus.",
+  "url": "https://www.britannica.com/plant/dogwood"
+ },
+ {
+  "id": "britannica-cornales",
+  "short": "Britannica, Cornales",
+  "text": "Encyclopaedia Britannica, Cornales. Used for the order’s four-parted flowers with unfused petals, inferior ovaries and fleshy fruits with stony seeds.",
+  "url": "https://www.britannica.com/science/Cornales"
+ },
+ {
+  "id": "wikipedia-cornus",
+  "short": "Cornus, genus account",
+  "text": "Cornus genus account. Used for the four-parted dogwood flowers and the general floral organisation of the genus.",
+  "url": "https://en.wikipedia.org/wiki/Cornus"
+ },
+ {
+  "id": "wikipedia-cornus-mas",
+  "short": "Cornus mas, species account",
+  "text": "Cornus mas species account. Used for the opposite leaves, four yellow petals, clustered flowers and oblong red drupe.",
+  "url": "https://en.wikipedia.org/wiki/Cornus_mas"
+ },
+ {
+  "id": "wikipedia-solanaceae",
+  "short": "Solanaceae, family account",
+  "text": "Solanaceae family account. Used for the usual five sepals and petals, five stamens, two carpels and superior ovary, and for the wolfberry berry.",
+  "url": "https://en.wikipedia.org/wiki/Solanaceae"
+ },
+ {
+  "id": "wikipedia-lycium",
+  "short": "Lycium, genus account",
+  "text": "Lycium genus account. Used for alternate or fascicled leaves, solitary or clustered flowers and the two-chambered fleshy berry.",
+  "url": "https://en.wikipedia.org/wiki/Lycium"
+ },
+ {
+  "id": "wikipedia-lycium-barbarum",
+  "short": "Lycium barbarum, species account",
+  "text": "Lycium barbarum species account. Used for alternate or bundled leaves, axillary flower clusters, five stamens and the orange-red goji berry.",
+  "url": "https://en.wikipedia.org/wiki/Lycium_barbarum"
  }
 ];

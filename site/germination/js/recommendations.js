@@ -707,6 +707,30 @@ export const RECOMMENDATIONS = {
     },
   },
 
+  'ocimum-basilicum': {
+    ecology: {
+      text: {
+        en: 'POWO gives the native range of O. basilicum as Tropical & Subtropical Asia to N. Australia and describes an annual or subshrub. It is cultivated for its aromatic leaves; the lemon-basil seed packet is a named garden form of this species, not a separate taxon.',
+        fr: 'POWO donne pour O. basilicum une aire native de l’Asie tropicale et subtropicale à l’Australie du Nord et le décrit comme une annuelle ou un sous-arbrisseau. L’espèce est cultivée pour son feuillage aromatique ; le sachet de basilic citron est une forme de jardin nommée de cette espèce, pas un taxon distinct.',
+      },
+      sources: ['powo-ocimum', 'sdp-basil-citron', 'rhs-basil'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'No cold stratification is recommended: sow thinly on the surface of damp, free-draining compost and do not cover the seed.',
+        fr: 'Aucune stratification froide n’est recommandée : semer finement en surface sur un substrat humide et drainant, sans recouvrir la graine.',
+      },
+      temperature: { en: 'About 20 °C, in a warm bright place; keep frost-free.', fr: 'Environ 20 °C, dans un lieu chaud et lumineux ; hors gel.' },
+      duration: { en: 'Germination takes several days to several weeks; it is slower below 20 °C and stored seed has lower vigour.', fr: 'La germination prend plusieurs jours à plusieurs semaines ; elle est plus lente sous 20 °C et les graines stockées ont moins de vigueur.' },
+      light: { en: 'Surface sow and keep bright; do not bury the seed.', fr: 'Semer en surface et garder à la lumière ; ne pas enterrer la graine.' },
+      note: {
+        en: 'RHS recommends surface sowing at about 20 °C and warns that basil is tender. The Virginia Tech study found variable germination below 20 °C and lower vigour in stored seed; it does not provide a cold-stratification protocol.',
+        fr: 'Le RHS recommande un semis en surface vers 20 °C et rappelle que le basilic est sensible au gel. L’étude de Virginia Tech constate une germination variable sous 20 °C et une vigueur réduite des graines stockées ; elle ne fournit pas de protocole de stratification froide.',
+      },
+      sources: ['rhs-basil', 'vt-basil', 'sdp-basil-citron'],
+    },
+  },
+
   'diospyros-kaki': {
     ecology: {
       text: {
@@ -872,6 +896,54 @@ export const RECOMMENDATIONS = {
         fr: 'La graine de sarrasin pourrit facilement dans un sol froid et humide. Semer à 1–3 cm de profondeur dans un lit de semence ferme et propre. Ne pas semer trop profond.',
       },
       sources: ['usda-buckwheat', 'nrcs-buckwheat'],
+    },
+  },
+
+  'cornus-mas': {
+    ecology: {
+      text: {
+        en: 'Cornus mas is a deciduous shrub or small tree of Europe and western Asia, with small yellow flowers in clusters before the leaves and red drupes ripening in late summer. The stones are dispersed by birds and other animals; fresh seed often waits through winter before germinating.',
+        fr: 'Le cornouiller mâle est un arbuste ou petit arbre caduc d’Europe et d’Asie occidentale, avec de petites fleurs jaunes en grappes avant les feuilles et des drupes rouges mûrissant en fin d’été. Les noyaux sont dispersés par les oiseaux et d’autres animaux ; les graines fraîches attendent souvent l’hiver avant de germer.',
+      },
+      sources: ['wpsm-cornus', 'pfaf-cornus-mas'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Clean the stones. For C. mas, use the USDA warm–cold schedule: 18 weeks at alternating 15/25 °C, then 15–18 weeks at 3 °C or until first germination. Fresh autumn sowing is an alternative; stored seed is often given 3–4 months of cold.',
+        fr: 'Nettoyer les noyaux. Pour C. mas, utiliser le calendrier chaud–froid de l’USDA : 18 semaines à 15/25 °C alternés, puis 15–18 semaines à 3 °C ou jusqu’à la première germination. Le semis frais en automne est une alternative ; les graines stockées reçoivent souvent 3–4 mois de froid.',
+      },
+      temperature: { en: '15/25 °C alternating warm; 3 °C cold; germination tests at 30/20 °C alternating.', fr: '15/25 °C alternés pour le chaud ; 3 °C pour le froid ; tests de germination à 30/20 °C alternés.' },
+      duration: { en: '18 weeks warm + 15–18 weeks cold; PFAF reports stored seed can take 18 months or more.', fr: '18 semaines de chaud + 15–18 semaines de froid ; PFAF signale que les graines stockées peuvent mettre 18 mois ou plus.' },
+      light: { en: 'No light requirement documented.', fr: 'Aucun besoin de lumière documenté.' },
+      note: {
+        en: 'The USDA schedule is species-specific and much longer than a routine short chill. PFAF’s 3–4 months of cold is a stored-seed alternative, not a reason to shorten the warm phase. Sow about 6–13 mm deep and protect seedlings through the first winter.',
+        fr: 'Le calendrier de l’USDA est propre à l’espèce et bien plus long qu’un simple froid court. Les 3–4 mois de froid de PFAF constituent une alternative pour les graines stockées, pas une raison de raccourcir la phase chaude. Semer à 6–13 mm de profondeur et protéger les plantules pendant le premier hiver.',
+      },
+      sources: ['wpsm-cornus', 'pfaf-cornus-mas'],
+    },
+  },
+
+  'lycium-barbarum': {
+    ecology: {
+      text: {
+        en: 'The goji is a deciduous, often thorny shrub of the nightshade family. USDA lists L. barbarum from China to southeast Europe and notes wide cultivation; PFAF gives a Chinese native range while describing the original habitat as obscure. Its flowers appear in summer and its berries ripen from late summer to autumn, dispersed by animals.',
+        fr: 'Le goji est un arbuste caduc, souvent épineux, de la famille des solanacées. L’USDA situe L. barbarum de la Chine à l’Europe du Sud-Est et signale une large culture ; PFAF donne une aire native chinoise tout en décrivant l’habitat d’origine comme obscur. Les fleurs apparaissent en été et les baies mûrissent de la fin de l’été à l’automne, dispersées par les animaux.',
+      },
+      sources: ['wpsm-lycium', 'pfaf-lycium-barbarum'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Remove the pulp. Sow fresh seed in autumn, or stratify responsive lots in moist sand for 60–120 days at 5 °C. Some wolfberry samples germinate well without pretreatment, so do not impose cold on every lot.',
+        fr: 'Retirer la pulpe. Semer les graines fraîches en automne, ou stratifier les lots réactifs dans du sable humide pendant 60–120 jours à 5 °C. Certains échantillons de lyciet germent bien sans prétraitement : ne pas imposer le froid à tous les lots.',
+      },
+      temperature: { en: '5 °C for cold stratification; 30/20 °C alternating for germination tests.', fr: '5 °C pour la stratification froide ; 30/20 °C alternés pour les tests de germination.' },
+      duration: { en: '60–120 days cold for responsive lots; germination tests last 30–40 days.', fr: '60–120 jours de froid pour les lots réactifs ; les tests de germination durent 30–40 jours.' },
+      light: { en: 'No light requirement documented; PFAF recommends a greenhouse for early-spring sowing.', fr: 'Aucun besoin de lumière documenté ; PFAF recommande une serre pour le semis de début de printemps.' },
+      note: {
+        en: 'Dormancy is lot- and species-dependent. The USDA figures concern matrimonyvine and should not be turned into a universal goji rule. Sow about 6 mm deep, keep young plants in a greenhouse for their first winter, and test a small batch before treating the whole packet.',
+        fr: 'La dormance dépend du lot et de l’espèce. Les chiffres de l’USDA concernent le lyciet « matrimony vine » et ne doivent pas devenir une règle universelle pour le goji. Semer à environ 6 mm de profondeur, garder les jeunes plants en serre pendant leur premier hiver et tester un petit lot avant de traiter tout le sachet.',
+      },
+      sources: ['wpsm-lycium', 'pfaf-lycium-barbarum'],
     },
   },
 

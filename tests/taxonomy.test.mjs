@@ -94,6 +94,9 @@ test('the starter species are present under their genus', () => {
     'chenopodium-quinoa': 'chenopodium',
     'amaranthus-caudatus': 'amaranthus',
     'marrubium-vulgare': 'marrubium',
+    'ocimum-basilicum': 'ocimum',
+    'cornus-mas': 'cornus',
+    'lycium-barbarum': 'lycium',
     'prunus-dulcis': 'prunus',
     'rubus-fruticosus': 'rubus',
     'rubus-idaeus': 'rubus',
@@ -137,6 +140,7 @@ test('the starter species are present under their genus', () => {
     const path = pathTo(index, sp);
     assert.ok([4, 5, 6].includes(path.length), `${sp} depth ${path.length}`);
     assert.ok(path.includes('rosales') || path.includes('poales') || path.includes('caryophyllales')
+      || path.includes('cornales') || path.includes('solanales')
       || path.includes('lamiales') || path.includes('ericales') || path.includes('saxifragales')
       || path.includes('fagales') || path.includes('fabales') || path.includes('sapindales')
       || path.includes('myrtales') || path.includes('pinales') || path.includes('austrobaileyales'),
@@ -205,7 +209,11 @@ test('counts below each node match the displayed numbers', () => {
   const count = (id) => descendantCount(index, id, (e) => e.rank === 'species');
   assert.equal(count('poales'), 1);
   assert.equal(count('caryophyllales'), 8);
-  assert.equal(count('lamiales'), 4);
+  assert.equal(count('cornales'), 1);
+  assert.equal(count('cornaceae'), 1);
+  assert.equal(count('solanales'), 2);
+  assert.equal(count('solanaceae'), 2);
+  assert.equal(count('lamiales'), 5);
   assert.equal(count('rosales'), 13);
   assert.equal(count('ericales'), 4);
   assert.equal(count('saxifragales'), 3);

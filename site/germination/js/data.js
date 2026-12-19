@@ -913,6 +913,31 @@ const SPECIES_BASE = [
     sources: ['youngevans1986', 'lippai1996', 'javaid2018'],
   },
   {
+    id: 'ocimum-basilicum', name: 'Ocimum basilicum', author: 'L.', family: 'Lamiaceae',
+    common: { fr: ['basilic', 'basilic citron'], en: ['sweet basil', 'lemon basil'], de: ['Basilikum'] },
+    dormancy: 'nd',
+    seed: {
+      en: 'A tiny seed with a thin coat: no hard-coat treatment is needed. Basil seed can germinate without cold stratification, although stored seed may be less vigorous.',
+      fr: 'Une petite graine à tégument mince : aucun traitement de l’enveloppe dure n’est nécessaire. La graine de basilic peut germer sans stratification froide, mais les graines stockées peuvent être moins vigoureuses.',
+    },
+    treatments: ['light'],
+    protocol: {
+      en: 'Sow thinly on the surface of damp, free-draining compost and do not cover the seed. Keep warm and bright at about 20 °C; no cold stratification is recommended. Keep moist without waterlogging and protect from frost.',
+      fr: 'Semer finement en surface sur un substrat humide et drainant, sans recouvrir la graine. Garder au chaud et à la lumière, vers 20 °C ; aucune stratification froide n’est recommandée. Maintenir humide sans détremper et protéger du gel.',
+    },
+    sowing: {
+      temp: 'about 20 °C; warm conditions favour germination',
+      depth: { en: 'surface, without covering', fr: 'surface, sans recouvrement' },
+      light: { en: 'bright; surface sowing', fr: 'lumière vive ; semis en surface' },
+      time: { en: 'several days to several weeks; slower below 20 °C and in stored seed', fr: 'plusieurs jours à plusieurs semaines ; plus lent sous 20 °C et avec des graines stockées' },
+    },
+    note: {
+      en: 'Semences du Puy sells lemon basil as Ocimum basilicum “Mrs. Burns”; RHS lists “Mrs Burns’ Lemon” as a lemon basil. It is included here under O. basilicum, not as a separate species. Basil is tender: keep seedlings frost-free.',
+      fr: 'Semences du Puy vend le basilic citron sous le nom Ocimum basilicum “Mrs. Burns” ; le RHS répertorie “Mrs Burns’ Lemon” comme basilic citron. Il est donc rattaché ici à O. basilicum, pas à une espèce distincte. Le basilic est sensible au gel : garder les plantules hors gel.',
+    },
+    sources: ['rhs-basil', 'sdp-basil-citron', 'powo-ocimum', 'vt-basil'],
+  },
+  {
     id: 'diospyros-kaki', name: 'Diospyros kaki', author: 'Thunb.', family: 'Ebenaceae',
     common: { fr: ['plaqueminier', 'kaki'], en: ['oriental persimmon', 'kaki'], de: ['Kaki', 'Kakipflaume'] },
     dormancy: 'pd',
@@ -1033,10 +1058,10 @@ const SPECIES_BASE = [
       time: { en: 'sow untreated stones in early autumn, or stratified stones as early as possible in spring; planting size in 1–2 years', fr: 'semer les noyaux non traités de bonne heure en automne, ou les noyaux stratifiés le plus tôt au printemps ; taille de plantation en 1 à 2 ans' },
     },
     note: {
-      en: 'Germination varies strongly between cultivars under identical conditions — ‘Saint Julien’ rootstock seed strains are heterogeneous by design, and seed-raised plums do not come true to type (RHS). Cracked stones germinated far better than intact ones in a cherry trial (90 % vs 8 %), genus-level evidence for the endocarp’s mechanical role; do not read the figures as plum data. Sources disagree on duration: 2–3 months (PFAF) vs Suszka’s warm+cold schedule of about 29 weeks, up to 18 months in slow lots.',
-      fr: 'La germination varie fortement d’un cultivar à l’autre à conditions identiques — les lignées de semis de porte-greffe « Saint Julien » sont hétérogènes par construction, et un prunier issu de semis ne reproduit pas fidèlement le type (RHS). Dans un essai sur cerisier, les noyaux fendus ont bien mieux levé que les intacts (90 % contre 8 %) : preuve au niveau du genre du rôle mécanique de l’endocarpe, sans transcrire les chiffres au prunier. Les durées divergent selon les sources : 2–3 mois (PFAF) contre environ 29 semaines chaud+froid chez Suszka, jusqu’à 18 mois dans les lots lents.',
+      en: 'The packet labelled “Prunus domestica Saint Julien” (Semences du Puy) is presented in the trade as a seed-grown rootstock product, not a separate species; rootstock literature places St Julien among P. insititia rootstocks. Its label should therefore be checked rather than treated as a reliable botanical identification. Germination varies strongly between cultivars under identical conditions, and seed-raised plums do not come true to type (RHS). Cracked stones germinated far better than intact ones in a cherry trial (90 % vs 8 %), genus-level evidence for the endocarp’s mechanical role; do not read the figures as plum data. Sources disagree on duration: 2–3 months (PFAF) vs Suszka’s warm+cold schedule of about 29 weeks, up to 18 months in slow lots.',
+      fr: 'Le sachet « Prunus domestica Saint Julien » (Semences du Puy) est présenté dans le commerce comme un produit de porte-greffe issu de semis, pas comme une espèce distincte ; la littérature sur les porte-greffes place Saint Julien parmi les porte-greffes de P. insititia. L’étiquette doit donc être vérifiée et ne doit pas être tenue pour une identification botanique fiable. La germination varie fortement d’un cultivar à l’autre à conditions identiques, et un prunier issu de semis ne reproduit pas fidèlement le type (RHS). Dans un essai sur cerisier, les noyaux fendus ont bien mieux levé que les intacts (90 % contre 8 %) : preuve au niveau du genre du rôle mécanique de l’endocarpe, sans transcrire les chiffres au prunier. Les durées divergent selon les sources : 2–3 mois (PFAF) contre environ 29 semaines chaud+froid chez Suszka, jusqu’à 18 mois dans les lots lents.',
     },
-    sources: ['wpsm-prunus', 'pfaf-prunus-domestica', 'rhs-grow-plums'],
+    sources: ['wpsm-prunus', 'pfaf-prunus-domestica', 'rhs-grow-plums', 'sdp-prunus-domestica-saint-julien', 'czinege-2012'],
   },
   {
     id: 'pinus-halepensis', name: 'Pinus halepensis', author: 'Mill.', family: 'Pinaceae',
@@ -1087,6 +1112,56 @@ const SPECIES_BASE = [
       fr: 'Le sarrasin est une culture de couverture rapide : il germe vite et pousse vite, mais il ne tolère pas le gel. Éviter de semer dans un sol froid et humide — la graine pourrit facilement en dessous de 10 °C.',
     },
     sources: ['usda-buckwheat', 'nrcs-buckwheat'],
+  },
+  {
+    id: 'cornus-mas', name: 'Cornus mas', author: 'L.', family: 'Cornaceae',
+    common: { fr: ['cornouiller mâle', 'cornouiller'], en: ['cornelian cherry', 'European cornel'], de: ['Kornelkirsche'] },
+    dormancy: 'pypd',
+    seed: {
+      en: 'The dispersal unit is the drupe stone. USDA describes a two-celled, usually two-seeded bony stone; in many stones only one seed fully develops. The embryo is dormant and many Cornus also have a hard pericarp, so the warm phase must precede the long cold phase.',
+      fr: 'L’unité de dispersion est le noyau de la drupe. L’USDA décrit un noyau osseux à deux loges, généralement à deux graines ; dans beaucoup de noyaux, une seule graine se développe complètement. L’embryon est dormant et beaucoup de Cornus ont aussi un péricarpe dur : la phase chaude doit précéder la longue phase froide.',
+    },
+    treatments: ['warmcold', 'cold'],
+    protocol: {
+      en: 'Clean the stones from the fruit flesh. For C. mas, the USDA cites a warm phase at alternating 15/25 °C on 24-hour cycles for 18 weeks, then a cold phase at 3 °C for 15–18 weeks or until first germination. Fresh stones can be sown in autumn; stored seed is often given 3–4 months of cold stratification. Sow about 6–13 mm deep.',
+      fr: 'Nettoyer les noyaux de la chair du fruit. Pour C. mas, l’USDA cite une phase chaude à 15/25 °C alternés sur cycles de 24 h pendant 18 semaines, puis une phase froide à 3 °C pendant 15 à 18 semaines ou jusqu’à la première germination. Les noyaux frais peuvent être semés en automne ; les graines stockées reçoivent souvent 3–4 mois de stratification froide. Semer à environ 6–13 mm de profondeur.',
+    },
+    sowing: {
+      temp: '15/25 °C alternating for the warm phase; 3 °C for the cold phase; germination tests at 30/20 °C alternating',
+      depth: { en: 'about 6–13 mm', fr: 'environ 6–13 mm' },
+      light: { en: 'no requirement documented', fr: 'aucun besoin documenté' },
+      time: { en: '18 weeks warm + 15–18 weeks cold; germination may wait until the second spring', fr: '18 semaines de chaud + 15–18 semaines de froid ; la germination peut attendre le deuxième printemps' },
+    },
+    note: {
+      en: 'Do not reduce this to a universal short stratification. PFAF recommends 3–4 months of cold for stored seed and warns that germination can take 18 months or more; the USDA gives the longer species-specific warm–cold schedule for C. mas. Fresh autumn sowing often germinates the following spring.',
+      fr: 'Ne pas réduire cela à une stratification courte universelle. PFAF recommande 3–4 mois de froid pour les graines stockées et signale une germination pouvant durer 18 mois ou plus ; l’USDA donne pour C. mas le calendrier chaud–froid plus long propre à l’espèce. Un semis frais en automne lève souvent au printemps suivant.',
+    },
+    sources: ['wpsm-cornus', 'pfaf-cornus-mas'],
+  },
+  {
+    id: 'lycium-barbarum', name: 'Lycium barbarum', author: 'L.', family: 'Solanaceae',
+    common: { fr: ['goji', 'lyciet de Barbarie'], en: ['goji', 'boxthorn', 'matrimony vine'], de: ['Goji'] },
+    dormancy: 'pd',
+    seed: {
+      en: 'Small seeds inside a fleshy berry. Dormancy in wolfberry is variable: some samples germinate well without pretreatment, while matrimonyvine seed germinates faster and better after moist cold stratification.',
+      fr: 'De petites graines dans une baie charnue. La dormance du lyciet est variable : certains échantillons germent bien sans prétraitement, tandis que les graines de lyciet « matrimony vine » germent plus vite et mieux après une stratification froide humide.',
+    },
+    treatments: ['cold'],
+    protocol: {
+      en: 'Remove the pulp. Sow fresh seed in autumn, or stratify responsive lots in moist sand for 60–120 days at 5 °C. After cold, germination tests ran for 30–40 days at alternating 30/20 °C. Sow stratified seed in spring and cover it lightly with about 6 mm of soil.',
+      fr: 'Retirer la pulpe. Semer les graines fraîches en automne, ou stratifier les lots réactifs dans du sable humide pendant 60–120 jours à 5 °C. Après le froid, les tests de germination ont duré 30–40 jours à 30/20 °C alternés. Semer les graines stratifiées au printemps et les recouvrir légèrement d’environ 6 mm de terre.',
+    },
+    sowing: {
+      temp: '5 °C for cold stratification; 30/20 °C alternating for germination tests',
+      depth: { en: 'about 6 mm, lightly covered', fr: 'environ 6 mm, légèrement recouvertes' },
+      light: { en: 'no requirement documented', fr: 'aucun besoin documenté' },
+      time: { en: '60–120 days cold for responsive lots; germination tests 30–40 days; some lots need no pretreatment', fr: '60–120 jours de froid pour les lots réactifs ; tests de germination de 30–40 jours ; certains lots n’ont pas besoin de prétraitement' },
+    },
+    note: {
+      en: 'Do not assume that every goji lot needs cold. The USDA reports variable dormancy and good germination without pretreatment in some wolfberry samples; PFAF instead recommends early-spring sowing in a greenhouse with usually good, fairly quick germination. Test a small batch and keep young plants in a greenhouse for their first winter.',
+      fr: 'Ne pas supposer que tout lot de goji a besoin de froid. L’USDA signale une dormance variable et une bonne germination sans prétraitement pour certains échantillons de lyciet ; PFAF recommande plutôt un semis au début du printemps en serre, avec une germination habituellement bonne et assez rapide. Tester un petit lot et garder les jeunes plants en serre pendant leur premier hiver.',
+    },
+    sources: ['wpsm-lycium', 'pfaf-lycium-barbarum'],
   },
   {
     id: 'annona-muricata', name: 'Annona muricata', author: 'L.', family: 'Annonaceae',
@@ -1385,6 +1460,30 @@ const HARDINESS = {
       fr: 'Zone USDA 3–10 : le sarrasin est une annuelle rustique, mais il ne tolère pas le gel pendant la germination ou la jeune croissance. La graine est non dormante et germe dans un sol chaud ; semer après les dernières gelées.',
     },
     sources: ['usda-buckwheat', 'nrcs-buckwheat'],
+  },
+  'ocimum-basilicum': {
+    frostSafe: false,
+    text: {
+      en: 'Basil is a tender annual: keep the sowing and seedlings frost-free and warm; outdoor sowing waits until nights are consistently above 10 °C.',
+      fr: 'Le basilic est une annuelle sensible au gel : garder le semis et les plantules hors gel et au chaud ; semer dehors seulement quand les nuits restent au-dessus de 10 °C.',
+    },
+    sources: ['rhs-basil'],
+  },
+  'cornus-mas': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 4–8 and UK zone 5: a hardy deciduous shrub, not frost-tender. The stones tolerate the cold stratification; protect young seedlings through their first winter.',
+      fr: 'Zone USDA 4–8 et zone UK 5 : un arbuste caduc rustique, non sensible au gel. Les noyaux supportent la stratification froide ; protéger les jeunes plantules pendant leur premier hiver.',
+    },
+    sources: ['pfaf-cornus-mas', 'wpsm-cornus'],
+  },
+  'lycium-barbarum': {
+    frostSafe: true,
+    text: {
+      en: 'USDA zone 6–9 and UK zone 7: the seed can be stratified at 5 °C, but young goji plants are grown in a greenhouse for their first winter and need protection from hard frost.',
+      fr: 'Zone USDA 6–9 et zone UK 7 : la graine peut être stratifiée à 5 °C, mais les jeunes plants de goji sont élevés en serre pendant leur premier hiver et doivent être protégés des gels forts.',
+    },
+    sources: ['pfaf-lycium-barbarum', 'wpsm-lycium'],
   },
   'annona-muricata': {
     frostSafe: false,

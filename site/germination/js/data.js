@@ -165,6 +165,16 @@ export const TREATMENTS = [
     src: ['kucera2005', 'windauer2016'],
   },
   {
+    id: 'smoke',
+    name: { en: 'Smoke priming', fr: 'Traitement à la fumée' },
+    short: { en: 'Smoke water or karrikin solution; a fire cue.', fr: 'Eau de fumée ou solution de karrikine ; un signal de feu.' },
+    detail: {
+      en: 'Smoke from burning vegetation contains karrikins, compounds that mimic a fire cue and can break dormancy or stimulate germination in fire-adapted species. Soak seed briefly in diluted smoke water or a karrikin solution (e.g. KAR1 at nanomolar concentration) before sowing. It is species-specific: many seeds need no smoke, and some do not respond.',
+      fr: 'La fumée de végétation en combustion contient des karrikines, des composés qui imitent un signal de feu et peuvent lever la dormance ou stimuler la germination chez les espèces adaptées au feu. Tremper brièvement les graines dans de l’eau de fumée diluée ou une solution de karrikine (p. ex. KAR1 à concentration nanomolaire) avant le semis. C’est spécifique à l’espèce : beaucoup de graines n’ont pas besoin de fumée, et certaines n’y réagissent pas.',
+    },
+    src: ['nelson2012'],
+  },
+  {
     id: 'light',
     name: { en: 'Light', fr: 'Lumière' },
     short: { en: 'Some seeds need light to germinate; sow them on the surface.', fr: 'Certaines graines ont besoin de lumière ; les semer en surface.' },
@@ -970,10 +980,10 @@ const SPECIES_BASE = [
       en: 'A minute seed, mixed with sterile granules (chaff) in the packet, with no wing and no dormancy: moisture, warmth and light are all it asks.',
       fr: 'Une graine minuscule, mélangée à des granules stériles (« chaff ») dans le sachet, sans aile et sans dormance : humidité, chaleur et lumière suffisent.',
     },
-    treatments: ['light'],
+    treatments: ['light', 'smoke'],
     protocol: {
-      en: 'Sow on the surface of a moist, free-draining compost and press in — cover with at most 1–2 mm of sand; deeper burying prevents germination. Keep at about 18–24 °C in the light. No stratification, no scarification: the seed germinates readily as it is.',
-      fr: 'Semer en surface sur un substrat léger et drainant, humide, et presser — couvrir d’au plus 1–2 mm de sable ; plus profond, la levée est bloquée. Garder vers 18–24 °C à la lumière. Ni stratification, ni scarification : la graine germe telle quelle.',
+      en: 'Sow on the surface of a moist, free-draining compost and press in — cover with at most 1–2 mm of sand; deeper burying prevents germination. Keep at about 18–24 °C in the light. No stratification, no scarification: the seed germinates readily as it is. A brief soak in diluted smoke water can further stimulate germination, especially for older seed.',
+      fr: 'Semer en surface sur un substrat léger et drainant, humide, et presser — couvrir d’au plus 1–2 mm de sable ; plus profond, la levée est bloquée. Garder vers 18–24 °C à la lumière. Ni stratification, ni scarification : la graine germe telle quelle. Un trempage bref dans de l’eau de fumée diluée peut stimuler davantage la germination, surtout pour les graines âgées.',
     },
     sowing: {
       temp: '18–24 °C',
@@ -982,10 +992,10 @@ const SPECIES_BASE = [
       time: { en: 'a few weeks', fr: 'quelques semaines' },
     },
     note: {
-      en: 'Some general gardening pages claim a cold stratification; the Florabank guidelines, which classify Australian species on the Baskin and Baskin system, list Eucalyptus as non-dormant. Not every granule in the packet is a seed: chaff is normal. The blue-leaved ornamental selections (’Super Blue’, ’France Bleu’, ’Azura’) are clonal and are propagated by cuttings; seedlings vary and do not come true.',
-      fr: 'Certaines pages de jardinage annoncent une stratification froide ; les guidelines Florabank, qui classent les espèces australiennes selon le système de Baskin et Baskin, listent Eucalyptus comme non dormante. Chaque granule du sachet n’est pas une graine : le « chaff » est normal. Les sélections ornementales à feuilles bleues (’Super Blue’, ’France Bleu’, ’Azura’) sont clonales et multipliées par boutures ; les semis varient et ne viennent pas vrais.',
+      en: 'Some general gardening pages claim a cold stratification; the Florabank guidelines, which classify Australian species on the Baskin and Baskin system, list Eucalyptus as non-dormant. Not every granule in the packet is a seed: chaff is normal. The blue-leaved ornamental selections (’Super Blue’, ’France Bleu’, ’Azura’) are clonal and are propagated by cuttings; seedlings vary and do not come true. As a fire-adapted species, smoke water or karrikin solution can enhance germination of aged or canopy-stored seed.',
+      fr: 'Certaines pages de jardinage annoncent une stratification froide ; les guidelines Florabank, qui classent les espèces australiennes selon le système de Baskin et Baskin, listent Eucalyptus comme non dormante. Chaque granule du sachet n’est pas une graine : le « chaff » est normal. Les sélections ornementales à feuilles bleues (’Super Blue’, ’France Bleu’, ’Azura’) sont clonales et multipliées par boutures ; les semis varient et ne viennent pas vrais. Comme espèce adaptée au feu, l’eau de fumée ou une solution de karrikine peut améliorer la germination des graines âgées ou stockées dans la canopée.',
     },
-    sources: ['florabank-module11', 'euclid', 'sfgate-gunnii', 'rhs-gunnii'],
+    sources: ['florabank-module11', 'euclid', 'sfgate-gunnii', 'rhs-gunnii', 'nelson2012'],
   },
   {
     id: 'prunus-avium', name: 'Prunus avium', author: '(L.) L.', family: 'Rosaceae',

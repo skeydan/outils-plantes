@@ -1,5 +1,5 @@
 // Browser checks of the single page: screenshots (desktop/phone x light/dark
-// x fr/en x the ten tabs), the tab bar (ARIA, keyboard, hash routing,
+// x fr/en x the eleven tabs), the tab bar (ARIA, keyboard, hash routing,
 // history, lazy loading), and scripted use of each tab. Fails on any console
 // error or warning and on horizontal overflow.
 //
@@ -20,7 +20,7 @@ const devices = {
   desktop: { viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 },
   phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
 };
-const TABS = ['anatomy', 'water', 'seeds', 'germination', 'bouturage', 'graft', 'taxonomy', 'fruits', 'development', 'microscope'];
+const TABS = ['anatomy', 'water', 'seeds', 'germination', 'bouturage', 'graft', 'taxonomy', 'fruits', 'development', 'plantation', 'microscope'];
 
 const browser = await chromium.launch();
 const problems = [];
@@ -52,7 +52,7 @@ for (const device of Object.keys(devices)) {
       await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
       await opened(page, 'anatomy');
       ok((await page.getAttribute('html', 'lang')) === lang, `browser language ${lang} not picked up`);
-      for (const [tab, sub] of [['anatomy', 'bordered-pit'], ['water', null], ['seeds', 'prunus-amygdalus'], ['germination', null], ['bouturage', null], ['graft', 'prunus-amygdalus'], ['taxonomy', 'prunus-dulcis'], ['fruits', 'drupe'], ['development', 'berry'], ['microscope', null]]) {
+      for (const [tab, sub] of [['anatomy', 'bordered-pit'], ['water', null], ['seeds', 'prunus-amygdalus'], ['germination', null], ['bouturage', null], ['graft', 'prunus-amygdalus'], ['taxonomy', 'prunus-dulcis'], ['fruits', 'drupe'], ['development', 'berry'], ['plantation', 'prunus-dulcis'], ['microscope', null]]) {
         await page.evaluate((h) => { location.hash = h; }, sub ? `${tab}/${sub}` : tab);
         await opened(page, tab);
         await page.waitForLoadState('networkidle');
@@ -75,7 +75,7 @@ for (const device of Object.keys(devices)) {
   await opened(page, 'anatomy');
   // Lazy loading: only the open tab's code and data are fetched.
   ok(requested.some((u) => u.endsWith('/anatomy/js/entries.js')), 'anatomy data loaded on the anatomy tab');
-  ok(!requested.some((u) => u.endsWith('/seeds/js/taxa.js') || u.endsWith('/germination/js/app.js') || u.endsWith('/bouturage/js/app.js') || u.endsWith('/graft/js/graft.js') || u.endsWith('/plant-water/js/app.js') || /\/microscope\/(js|img)\//.test(u) || u.endsWith('/taxonomy/js/taxa.js')), `other tabs not loaded yet: ${requested.filter((u) => /seeds|germination|bouturage|plant-water|microscope\/(js|img)|taxonomy\/js\//.test(u)).join(', ')}`);
+  ok(!requested.some((u) => u.endsWith('/seeds/js/taxa.js') || u.endsWith('/germination/js/app.js') || u.endsWith('/bouturage/js/app.js') || u.endsWith('/graft/js/graft.js') || u.endsWith('/plant-water/js/app.js') || /\/(microscope|plantation)\/(js|img)\//.test(u) || u.endsWith('/taxonomy/js/taxa.js')), `other tabs not loaded yet: ${requested.filter((u) => /seeds|germination|bouturage|plant-water|(microscope|plantation)\/(js|img)|taxonomy\/js\//.test(u)).join(', ')}`);
   // ARIA structure.
   const aria = await page.evaluate(() => {
     const tabs = [...document.querySelectorAll('[role="tablist"] [role="tab"]')];
@@ -88,9 +88,9 @@ for (const device of Object.keys(devices)) {
       visible: [...document.querySelectorAll('[role="tabpanel"]')].filter((p) => !p.hidden).map((p) => p.id),
     };
   });
-  ok(aria.n === 10, `ten tabs: ${aria.n}`);
+  ok(aria.n === 11, `eleven tabs: ${aria.n}`);
   ok(aria.selected.join() === 'tab-anatomy', `anatomy selected: ${aria.selected}`);
-  ok(aria.tabindex.join() === '0,-1,-1,-1,-1,-1,-1,-1,-1,-1', `roving tabindex: ${aria.tabindex}`);
+  ok(aria.tabindex.join() === '0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1', `roving tabindex: ${aria.tabindex}`);
   ok(aria.controls && aria.labelled, 'tabs and panels point at each other');
   ok(aria.visible.join() === 'panel-anatomy', `one panel visible: ${aria.visible}`);
   // Keyboard: arrows move and open, Home and End, focus stays on the tab.
@@ -108,6 +108,9 @@ for (const device of Object.keys(devices)) {
   ok((await page.evaluate(() => document.activeElement.id)) === 'tab-anatomy', 'ArrowRight wraps to the first tab');
   await page.keyboard.press('ArrowLeft');
   await opened(page, 'microscope');
+  await page.keyboard.press('ArrowLeft');
+  await opened(page, 'plantation');
+  ok(requested.some((u) => u.endsWith('/plantation/js/app.js')), 'plantation code loaded on demand');
   await page.keyboard.press('ArrowLeft');
   await opened(page, 'development');
   ok(requested.some((u) => u.endsWith('/development/js/app.js')), 'development code loaded on demand');
@@ -520,12 +523,12 @@ for (const device of Object.keys(devices)) {
   await page.evaluate(() => { location.hash = 'taxonomy/pinus-sylvestris'; });
   await page.waitForFunction(() => /Pinus sylvestris/.test(document.querySelector('.taxo-name')?.textContent ?? ''));
   ok((await page.textContent('.taxo-table')).includes('naked (no ovary: gymnosperm)'), 'taxonomy: pine ovary marked naked');
-  // A species of several tabs links to each: breeding, germination and cuttings.
+  // A species of several tabs links to each: breeding, germination, cuttings and planting.
   await page.evaluate(() => { location.hash = 'taxonomy/actinidia-deliciosa'; });
   await page.waitForFunction(() => /Actinidia deliciosa/.test(document.querySelector('.taxo-name')?.textContent ?? ''));
   const crossHrefs = await page.$$eval('.taxo-cross a', (as) => as.map((a) => a.getAttribute('href')));
-  ok(crossHrefs.length === 3, `taxonomy: three cross-tab links: ${crossHrefs.join(', ')}`);
-  for (const want of ['#seeds/actinidia-chinensis-var-deliciosa', '#germination/actinidia-deliciosa', '#bouturage/actinidia-deliciosa'])
+  ok(crossHrefs.length === 4, `taxonomy: four cross-tab links: ${crossHrefs.join(', ')}`);
+  for (const want of ['#seeds/actinidia-chinensis-var-deliciosa', '#germination/actinidia-deliciosa', '#bouturage/actinidia-deliciosa', '#plantation/actinidia-deliciosa'])
     ok(crossHrefs.includes(want), `taxonomy: cross-link ${want}`);
   await page.screenshot({ path: `${SHOTS}/interact-7-taxonomy-links.png`, fullPage: true });
   await ctx.close();
@@ -649,14 +652,14 @@ for (const device of Object.keys(devices)) {
 // ---------------------------------------------------------------- phone
 {
   const { ctx, page } = await newPage('phone', 'dark', 'fr');
-  for (const route of ['anatomy/bordered-pit', 'anatomy/fruit-types', 'water/compartments', 'seeds/prunus-amygdalus', 'germination/prunus-cerasifera', 'graft/prunus-amygdalus--gf-677', 'microscope']) {
+  for (const route of ['anatomy/bordered-pit', 'anatomy/fruit-types', 'water/compartments', 'seeds/prunus-amygdalus', 'germination/prunus-cerasifera', 'graft/prunus-amygdalus--gf-677', 'plantation/prunus-dulcis', 'microscope']) {
     await page.goto(`${BASE}/#${route}`, { waitUntil: 'networkidle' });
     await opened(page, route.split('/')[0]);
     const overflow = await overflowOf(page);
     ok(overflow <= 0, `${route} phone: horizontal overflow ${overflow}px`);
     await page.screenshot({ path: `${SHOTS}/phone-${route.replace('/', '-')}.png`, fullPage: true });
   }
-  // The ten tabs stay on one row and are big enough to tap. On a phone the row
+  // The eleven tabs stay on one row and are big enough to tap. On a phone the row
   // scrolls sideways, so the last tab must be reachable by scrolling, not fit.
   const boxes = await page.$$eval('[role="tab"]', (ts) => ts.map((t) => t.getBoundingClientRect()).map((r) => ({ top: r.top, right: r.right, h: r.height })));
   ok(boxes.every((b) => Math.abs(b.top - boxes[0].top) < 1), `phone: tabs on one row: ${JSON.stringify(boxes)}`);

@@ -1,0 +1,87 @@
+/* Plantation: species sheets, planting distances and local notes.
+   Only shared palette tokens; information is never carried by colour alone. */
+
+.pl-head { max-width: 60rem; }
+.pl-head .lead { max-width: 54rem; }
+
+.pl-local {
+  max-width: 60rem;
+  margin: 1.2rem 0;
+  padding: .8rem 1rem;
+  border-left: 4px solid var(--cyan);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface-2);
+}
+.pl-local h2 { font-size: 1rem; margin-bottom: .3rem; }
+.pl-local p:last-child { margin-bottom: 0; }
+
+.pl-nav { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.2rem 0 0; }
+.pl-chip {
+  display: inline-block;
+  padding: .25rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--green-ink);
+  font-size: .88rem;
+  text-decoration: none;
+}
+.pl-chip:hover { border-color: var(--green); }
+
+.pl-species {
+  margin-top: 2rem;
+  padding: 18px;
+  scroll-margin-top: calc(var(--tabs-h) + 14px);
+}
+.pl-species-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; }
+.pl-species-head h2 { margin: 0; }
+.pl-sci { font-style: italic; font-weight: 600; }
+.pl-common { color: var(--ink-2); }
+.pl-links { display: flex; flex-wrap: wrap; gap: .4rem; margin: .65rem 0 0; }
+
+.pl-facts { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 1rem; }
+.pl-fact { padding: 0; box-shadow: none; }
+.pl-fact-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; }
+.pl-fact h3 { font-size: .98rem; color: var(--green-ink); margin-bottom: .45rem; }
+.pl-status {
+  display: inline-block;
+  padding: .08rem .45rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  font-size: .7rem;
+  line-height: 1.4;
+}
+.pl-status-regional { border-color: var(--green); color: var(--green-ink); }
+.pl-status-supplier { border-color: var(--sand); }
+.pl-status-gap { border-color: var(--clay); color: var(--clay); }
+.pl-fact p:last-child, .pl-fact ul:last-child { margin-bottom: 0; }
+.pl-fact ul { padding-left: 1.2rem; }
+.pl-src { font-size: .8rem; color: var(--ink-2); margin: .55rem 0 0; }
+
+.pl-table-wrap { overflow-x: auto; margin-top: 1rem; }
+.pl-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pl-table caption { text-align: left; font-weight: 650; margin-bottom: .45rem; }
+.pl-table th, .pl-table td { padding: .55rem .65rem; border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top; }
+.pl-table thead th { color: var(--ink-2); font-size: .82rem; }
+.pl-table tbody th { font-weight: 650; }
+.pl-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.pl-region {
+  margin-top: 1rem;
+  padding: .75rem .9rem;
+  background: var(--note);
+  border-radius: 10px;
+  font-size: .92rem;
+}
+.pl-region h3 { font-size: .95rem; }
+.pl-region p:last-child { margin-bottom: 0; }
+
+.pl-sources { margin-top: 2.5rem; }
+.pl-sources li { margin-bottom: .55rem; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .pl-species { padding: 14px; }
+  .pl-facts { grid-template-columns: 1fr; }
+}

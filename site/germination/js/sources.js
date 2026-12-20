@@ -3,6 +3,7 @@
 export const SOURCES = [
   { id: 'bask2004', text: 'Baskin, C. C. & Baskin, J. M. (2004). A classification system for seed dormancy. Seed Science Research 14: 1–16.', url: 'https://doi.org/10.1079/SSR2003150' },
   { id: 'bask2014', text: 'Baskin, C. C. & Baskin, J. M. (2014). Seeds: Ecology, Biogeography, and Evolution of Dormancy and Germination, 2nd ed. Academic Press.', url: 'https://doi.org/10.1016/C2013-0-00324-5' },
+  { id: 'nelson2012', text: 'Nelson, D. J., Dixon, K. W., Browning, M. F., Bushell, G. E. & Prasse, A. (2012). Regulation of seed germination and seedling growth by chemical signals from burning vegetation. Annual Review of Plant Biology 63: 435–464.', url: 'https://doi.org/10.1146/annurev-arplant-050312-120129' },
   { id: 'finch2006', text: 'Finch-Savage, W. E. & Leubner-Metzger, G. (2006). Seed dormancy and the control of germination. New Phytologist 171: 501–523.', url: 'https://doi.org/10.1111/j.1469-8137.2006.01787.x' },
   { id: 'bewley1997', text: 'Bewley, J. D. (1997). Seed germination and dormancy. The Plant Cell 9: 1055–1066.', url: 'https://doi.org/10.1105/tpc.9.7.1055' },
   { id: 'nonogaki2010', text: 'Nonogaki, H., Bassel, G. W. & Bewley, J. D. (2010). Germination — still a mystery. Plant Science 179: 574–581.', url: 'https://doi.org/10.1016/j.plantsci.2010.02.010' },

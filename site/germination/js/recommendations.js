@@ -765,17 +765,17 @@ export const RECOMMENDATIONS = {
     },
     recommendation: {
       treatment: {
-        en: 'None: surface-sow the seed, press it in and keep it moist, warm and in the light. A very thin (1–2 mm) sand cover is tolerated; deeper burying prevents germination.',
-        fr: 'Aucun : semer en surface, presser et garder humide, au chaud et à la lumière. Une très fine couche (1–2 mm) de sable est tolérée ; plus profond, la germination est bloquée.',
+        en: 'None: surface-sow the seed, press it in and keep it moist, warm and in the light. A very thin (1–2 mm) sand cover is tolerated; deeper burying prevents germination. A brief soak in diluted smoke water can further stimulate germination, especially for older or canopy-stored seed.',
+        fr: 'Aucun : semer en surface, presser et garder humide, au chaud et à la lumière. Une très fine couche (1–2 mm) de sable est tolérée ; plus profond, la germination est bloquée. Un trempage bref dans de l’eau de fumée diluée peut stimuler davantage la germination, surtout pour les graines âgées ou stockées dans la canopée.',
       },
       temperature: { en: 'about 18–24 °C.', fr: 'environ 18–24 °C.' },
       duration: { en: 'Germination in a few weeks.', fr: 'Germination en quelques semaines.' },
       light: { en: 'Beneficial: the seeds are minute and surface-sown.', fr: 'Bénéfique : les graines sont minuscules et semées en surface.' },
       note: {
-        en: 'The Florabank guidelines (module 11, Baskin & Baskin classification) list Eucalyptus as non-dormant — claims of cold stratification in general gardening pages are not supported. Seed lots contain sterile chaff. The ornamental blue-leaved clones (’Super Blue’, ’France Bleu’, ’Azura’) are multiplied by cuttings; seedlings do not come true.',
-        fr: 'Les guidelines Florabank (module 11, classification de Baskin & Baskin) listent Eucalyptus comme non dormante — les stratifications froides annoncées dans les pages de jardinage généralistes ne s’appuient sur rien. Les lots contiennent du « chaff » stérile. Les clones ornementaux à feuilles bleues (’Super Blue’, ’France Bleu’, ’Azura’) se multiplient par boutures ; les semis ne viennent pas vrais.',
+        en: 'The Florabank guidelines (module 11, Baskin & Baskin classification) list Eucalyptus as non-dormant — claims of cold stratification in general gardening pages are not supported. Seed lots contain sterile chaff. The ornamental blue-leaved clones (’Super Blue’, ’France Bleu’, ’Azura’) are multiplied by cuttings; seedlings do not come true. As a fire-adapted species, smoke water or karrikin solution can enhance germination of aged or canopy-stored seed.',
+        fr: 'Les guidelines Florabank (module 11, classification de Baskin & Baskin) listent Eucalyptus comme non dormante — les stratifications froides annoncées dans les pages de jardinage généralistes ne s’appuient sur rien. Les lots contiennent du « chaff » stérile. Les clones ornementaux à feuilles bleues (’Super Blue’, ’France Bleu’, ’Azura’) se multiplient par boutures ; les semis ne viennent pas vrais. Comme espèce adaptée au feu, l’eau de fumée ou une solution de karrikine peut améliorer la germination des graines âgées ou stockées dans la canopée.',
       },
-      sources: ['florabank-module11', 'sfgate-gunnii', 'rhs-gunnii'],
+      sources: ['florabank-module11', 'sfgate-gunnii', 'rhs-gunnii', 'nelson2012'],
     },
   },
 

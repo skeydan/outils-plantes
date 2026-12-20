@@ -1,5 +1,5 @@
-// Cross-tab species links: every species of the germination, cuttings and
-// breeding tabs has a taxonomy counterpart, every manifest target exists in
+// Cross-tab species links: every species of the germination, cuttings,
+// breeding and plantation tabs has a taxonomy counterpart, every manifest target exists in
 // its tab, and the mapping is one-to-one per tab.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,6 +7,7 @@ import { TAXA } from '../site/taxonomy/js/taxa.js';
 import { SPECIES as GERMINATION } from '../site/germination/js/data.js';
 import { SPECIES as CUTTINGS } from '../site/bouturage/js/data.js';
 import { TAXA as SEEDS } from '../site/seeds/js/taxa.js';
+import { SPECIES as PLANTATION } from '../site/plantation/js/data.js';
 import { SPECIES_LINKS, tabIds, taxonomyId, idsInTab } from '../site/assets/species-links.js';
 
 const taxById = new Map(TAXA.map((e) => [e.id, e]));
@@ -14,6 +15,7 @@ const TABS = {
   germination: new Set(GERMINATION.map((s) => s.id)),
   bouturage: new Set(CUTTINGS.map((s) => s.id)),
   seeds: new Set(SEEDS.map((s) => s.id)),
+  plantation: new Set(PLANTATION.map((s) => s.id)),
 };
 
 test('the manifest only names existing taxonomy species', () => {
@@ -58,6 +60,15 @@ test('every breeding species and the bramble aggregate has a taxonomy entry', ()
   // taxonomy but only the variety A. chinensis var. deliciosa in the breeding
   // tab, so both taxonomy species point at entries of that tab.
   assert.ok(idsInTab('seeds').length >= wanted.length);
+});
+
+test('every plantation species has a taxonomy entry and a reciprocal link', () => {
+  for (const s of PLANTATION) {
+    const taxId = taxonomyId('plantation', s.id);
+    assert.equal(taxId, s.taxonomyId, `${s.id} mapped to its taxonomy species`);
+    assert.equal(tabIds(taxId).plantation, s.id, `${taxId} points back to ${s.id}`);
+  }
+  assert.equal(idsInTab('plantation').length, PLANTATION.length);
 });
 
 test('every manifest target exists in the tab it names', () => {

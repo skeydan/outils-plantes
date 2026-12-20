@@ -37,12 +37,13 @@ const STR = {
   inSeeds: { en: 'seeds and crosses in Breeding', fr: 'graines et croisements dans Hybridation' },
   inGermination: { en: 'seed germination in Germination', fr: 'germination des graines dans Germination' },
   inCuttings: { en: 'cuttings in Cuttings', fr: 'bouturage dans Bouturage' },
+  inPlantation: { en: 'planting in Plantation', fr: 'plantation dans Plantation' },
   alsoIn: { en: 'Also in:', fr: 'Aussi dans :' },
   sources: { en: 'Sources', fr: 'Sources' },
 };
 
-// The three propagation tabs, in the order the cross-links are shown.
-const CROSS_TABS = ['seeds', 'germination', 'bouturage'];
+// The propagation and plantation tabs, in the order the cross-links are shown.
+const CROSS_TABS = ['seeds', 'germination', 'bouturage', 'plantation'];
 
 // Fruit-type category on the Fruits tab for each fruit type in the Anatomy tab.
 const FRUIT_CAT = {
@@ -202,7 +203,7 @@ function speciesDetail(e) {
     ...CROSS_TABS.filter((tab) => links[tab]).flatMap((tab, i) => [
       i ? ' · ' : null,
       h('a', { class: 'taxo-chip', href: routeHref(tab, links[tab]), 'data-tab': tab },
-        L(STR[{ seeds: 'inSeeds', germination: 'inGermination', bouturage: 'inCuttings' }[tab]])),
+        L(STR[{ seeds: 'inSeeds', germination: 'inGermination', bouturage: 'inCuttings', plantation: 'inPlantation' }[tab]])),
     ])) : null;
 
   const kids = index.children.get(e.id);

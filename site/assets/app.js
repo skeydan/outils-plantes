@@ -27,6 +27,8 @@ const TABS = [
     label: { en: 'Fruits', fr: 'Fruits' }, long: { en: 'Fruit types, with our species as examples', fr: 'Les types de fruits, avec nos espèces en exemples' } },
   { id: 'development', load: () => import('../development/js/app.js'),
     label: { en: 'Development', fr: 'Développement' }, long: { en: 'From flower to fruit and seed, stage by stage', fr: 'De la fleur au fruit et à la graine, étape par étape' } },
+  { id: 'plantation', load: () => import('../plantation/js/app.js'),
+    label: { en: 'Planting', fr: 'Plantation' }, long: { en: 'Soil, spacing, dates and planting by species', fr: 'Sol, espacement, dates et plantation, espèce par espèce' } },
   { id: 'microscope', load: () => import('../microscope/js/app.js'),
     label: { en: 'Microscope', fr: 'Microscope' }, long: { en: 'What a student microscope really shows', fr: 'Ce que montre vraiment un microscope d’élève' } },
 ];
@@ -75,7 +77,7 @@ function paintTabs(active) {
     panelEl(t.id).hidden = !on;
   }
   list.setAttribute('aria-label', say('shell.tabs'));
-  // On a narrow screen the ten labels scroll sideways: keep the active tab
+  // On a narrow screen the eleven labels scroll sideways: keep the active tab
   // visible when the route changes, without moving the page itself.
   const el = tabEl(active);
   if (el && list.scrollWidth > list.clientWidth) {

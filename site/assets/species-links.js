@@ -1,7 +1,7 @@
 // Cross-tab species links.
 //
 // The taxonomy tab names accepted species; the germination, cuttings
-// (bouturage) and breeding (seeds) tabs use their own entry ids, which are not
+// (bouturage), breeding (seeds) and plantation tabs use their own entry ids, which are not
 // always the same: a synonym can be the accepted name there (Prunus amygdalus
 // for Prunus dulcis), an aggregate can stand for a species (Rubus fruticosus
 // agg.), or an infraspecific taxon can hold the cultivars (Actinidia chinensis
@@ -18,6 +18,7 @@ export const SPECIES_LINKS = {
     seeds: 'actinidia-chinensis-var-deliciosa',
     germination: 'actinidia-deliciosa',
     bouturage: 'actinidia-deliciosa',
+    plantation: 'actinidia-deliciosa',
   },
   'citrus-sinensis': { germination: 'citrus-sinensis', bouturage: 'citrus-sinensis' },
   'corymbia-citriodora': { germination: 'corymbia-citriodora' },
@@ -37,6 +38,7 @@ export const SPECIES_LINKS = {
     seeds: 'hippophae-rhamnoides',
     germination: 'hippophae-rhamnoides',
     bouturage: 'hippophae-rhamnoides',
+    plantation: 'hippophae-rhamnoides',
   },
   'hippophae-sinensis': { seeds: 'hippophae-sinensis' },
   'nyctanthes-arbor-tristis': { germination: 'nyctanthes-arbor-tristis' },
@@ -55,7 +57,7 @@ export const SPECIES_LINKS = {
     germination: 'prunus-cerasifera',
     bouturage: 'prunus-cerasifera',
   },
-  'prunus-dulcis': { seeds: 'prunus-amygdalus' },
+  'prunus-dulcis': { seeds: 'prunus-amygdalus', plantation: 'prunus-dulcis' },
   'prunus-domestica': { seeds: 'prunus-domestica', germination: 'prunus-domestica' },
   'pinus-halepensis': { germination: 'pinus-halepensis' },
   'prunus-insititia': { seeds: 'prunus-insititia' },

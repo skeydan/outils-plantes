@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseRoute, routeHref, TAB_IDS, DEFAULT_TAB } from '../site/assets/route.js';
 
-test('ten tabs, anatomy first', () => {
-  assert.deepEqual(TAB_IDS, ['anatomy', 'water', 'seeds', 'germination', 'bouturage', 'graft', 'taxonomy', 'fruits', 'development', 'microscope']);
+test('eleven tabs, anatomy first', () => {
+  assert.deepEqual(TAB_IDS, ['anatomy', 'water', 'seeds', 'germination', 'bouturage', 'graft', 'taxonomy', 'fruits', 'development', 'plantation', 'microscope']);
   assert.equal(DEFAULT_TAB, 'anatomy');
 });
 
@@ -23,5 +23,8 @@ test('parse and write routes', () => {
   assert.equal(routeHref('germination', 'olea-europaea'), '#germination/olea-europaea');
   assert.deepEqual(parseRoute('#microscope/leaf'), { tab: 'microscope', sub: 'leaf' });
   assert.deepEqual(parseRoute('#graft/prunus-amygdalus--gf-677'), { tab: 'graft', sub: 'prunus-amygdalus--gf-677' });
-  for (const [tab, sub] of [['anatomy', 'pit'], ['water', null], ['seeds', 'ribes-rubrum']]) assert.deepEqual(parseRoute(routeHref(tab, sub)), { tab, sub });
+  assert.deepEqual(parseRoute('#plantation/prunus-dulcis'), { tab: 'plantation', sub: 'prunus-dulcis' });
+  assert.equal(routeHref('plantation'), '#plantation');
+  assert.equal(routeHref('plantation', 'actinidia-deliciosa'), '#plantation/actinidia-deliciosa');
+  for (const [tab, sub] of [['anatomy', 'pit'], ['water', null], ['seeds', 'ribes-rubrum'], ['plantation', 'hippophae-rhamnoides']]) assert.deepEqual(parseRoute(routeHref(tab, sub)), { tab, sub });
 });

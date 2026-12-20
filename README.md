@@ -1,12 +1,12 @@
 # outils-plantes
 
-One page, ten tabs, for gardeners and for anyone learning how plants are
+One page, eleven tabs, for gardeners and for anyone learning how plants are
 built and how they live. French and English (follows the browser language,
 with a switch), light and dark, works on phones and with the keyboard. A
 static site: no backend, no build step, no tracking. Every number comes from
 a cited source, listed at the bottom of each tab.
 
-## The ten tabs
+## The eleven tabs
 
 - **Anatomy** (`#anatomy`, code in `site/anatomy/`): a drill-down tree from
   the whole plant to organs, tissues, cells and cell parts (325 entries),
@@ -113,8 +113,8 @@ a cited source, listed at the bottom of each tab.
   the tabs do not always use the same name: *Prunus dulcis* is
   *P. amygdalus* in Breeding, *Rubus fruticosus* is the aggregate there, and
   *Actinidia deliciosa* is the variety *A. chinensis* var. *deliciosa*.
-  Species entries link to their breeding, germination and cuttings entries;
-  those tabs link back to the taxonomy species. `#graft` reuses the breeding
+  Species entries link to their breeding, germination, cuttings and planting
+  entries; those tabs link back to the taxonomy species. `#graft` reuses the breeding
   taxa and links to the accepted taxonomy name too.
 - **Fruits** (`#fruits`, code in `site/fruits/`): seven fruit types found
   among our species — drupe, berry, aggregate (Sammelfrucht), pome, nut,
@@ -134,6 +134,19 @@ a cited source, listed at the bottom of each tab.
   flower to fruit and seed, stage by stage, for the drupe (almond), the
   berry (kiwifruit) and the aggregate (blackberry), with a slider and one
   drawing per stage.
+- **Plantation** (`#plantation`, code in `site/plantation/`): establishment
+  guidance for almond (*Prunus dulcis*), kiwifruit (*Actinidia deliciosa*) and
+  sea buckthorn (*Hippophae rhamnoides*), in French and English. Soil and
+  drainage, amendments, planting dates, plants per hectare, spacing, pruning
+  and water are separated by source and geographical scope. The almond sheet
+  uses the Occitanie chamber of agriculture's 2021 conventional-orchard
+  reference, which names the Aude chamber as a technical partner. Kiwifruit
+  combines GAB/FRAB technical guidance with a clearly labelled Econome à
+  Légumes/Kiwiverse supplier calendar. Sea buckthorn uses PFAF as a secondary
+  general source; missing amendment rates, density and spacing are marked
+  **not found**, not inferred. Aude/Pouzols-Minervois limitations are stated
+  explicitly. Links: `#plantation/prunus-dulcis`,
+  `#plantation/actinidia-deliciosa`, `#plantation/hippophae-rhamnoides`.
 - **Microscope** (`#microscope`, code in `site/microscope/`): a simulated
   student microscope (the objectives, eyepieces and Barlow lens of the
   Bresser Biorit SE 1600x: 4x, 10x, 40x; WF10x, WF20x; 40× to 1600×) on
@@ -152,7 +165,7 @@ their own repository, outils-sols.
 
 ## How the page works
 
-`site/index.html` holds the header, the tab bar and ten empty panels.
+`site/index.html` holds the header, the tab bar and eleven empty panels.
 `site/assets/app.js` reads the route from the hash, `#<tab>[/<entry or
 section>]` (`site/assets/route.js`), and loads a tab's code the first time
 it opens (`import()`), so the 435 KB anatomy data is only fetched for the
@@ -261,7 +274,8 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   species of the taxonomy, the eleven German/English/French terms are
   present and sourced, and the Steinkern, Samenobst, cupule and juglone
   corrections are checked.
-- `tests/route.test.mjs`: parsing and writing the routes.
+- `tests/route.test.mjs`: parsing and writing the routes, including the eleven-tab order and Plantation links.
+- `tests/plantation.test.mjs`: the three plantation records are bilingual, sourced and linked to taxonomy; regional, general, supplier and missing information stay distinct; key orchard values match the cited documents.
 - `tests/microscope.test.mjs`: resolution and useful magnification against
   the MicroscopyU tables and Bresser's 650× example, the screen scale, every
   source cited, every structure sized and sourced (ER, plasmodesmata,
@@ -270,7 +284,7 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
 - `python3 -I scripts/microscope/check_optics.py`: the transfer function and
   the Airy pattern are a Fourier pair, first dark ring at 0.61 λ/NA, a
   blurred point matches the Airy pattern.
-- `scripts/e2e.mjs`: screenshots of the ten tabs (desktop and phone,
+- `scripts/e2e.mjs`: screenshots of the eleven tabs (desktop and phone,
   light and dark, French and English, into `/tmp/plantes-shots`); the tab
   bar (ARIA, keyboard, lazy loading, history, language switch keeps the
   route, old addresses, no request to another site); every anatomy entry

@@ -8,6 +8,7 @@ import { taxonomyId } from '../../assets/species-links.js';
 import { h, citer, printNode } from '../../assets/ui.js';
 import { DORMANCY, TREATMENTS, SPECIES, STEPS, CONFUSIONS, CORRECTIONS } from './data.js';
 import { SOURCES } from './sources.js';
+import { VENDOR_NOTES, VENDOR_DISPUTES, VENDOR_QUALITY } from './vendor-data.js';
 import { seedAnatomy, epiHypo, timeline } from './draw.js';
 
 const T = (en, fr) => (lang() === 'fr' ? fr : en);
@@ -85,6 +86,12 @@ const STR = {
   recoDuration: { en: 'Duration', fr: 'Durée' },
   recoLight: { en: 'Light', fr: 'Lumière' },
   recoNote: { en: 'Where sources diverge', fr: 'Là où les sources divergent' },
+  vendors: { en: 'Seed vendors consulted', fr: 'Vendeurs de semences consultés' },
+  vendorMethod: {
+    en: 'For each species, vendor pages that were actually checked are listed. Commercial instructions are practice, not trial evidence: a detailed species or variety protocol carries more weight than a general tip or a sales listing. Quinta dos Ouriques is especially useful when its page is dedicated and gives a complete protocol, but it is still not a scientific source. Quinta dos Ouriques, Semi Sauvage, Graines de Folie, Boutique Végétale, Semences du Puy, Graines de Bambous and Promesse de Fleurs are included where a seed page was verified. Disagreements are kept visible. No note does not prove that a vendor does not sell the species; catalogues change.',
+    fr: 'Pour chaque espèce, les pages vendeurs réellement consultées sont listées. Les instructions commerciales sont une pratique, pas un essai : un protocole détaillé par espèce ou variété pèse plus qu’un conseil général ou une simple fiche de vente. Quinta dos Ouriques est particulièrement utile lorsque sa page est dédiée et donne un protocole complet, mais ce n’est toujours pas une source scientifique. Quinta dos Ouriques, Semi Sauvage, Graines de Folie, Boutique Végétale, Semences du Puy, Graines de Bambous et Promesse de Fleurs sont inclus lorsqu’une page de semences a été vérifiée. Les désaccords restent visibles. L’absence de note ne prouve pas qu’un vendeur ne vend pas l’espèce : les catalogues changent.',
+  },
+  vendorDisputes: { en: 'Disagreements and limitations', fr: 'Désaccords et limites' },
   protocol: { en: 'Protocol', fr: 'Protocole' },
   sowing: { en: 'Sowing', fr: 'Semis' },
   view: { en: 'View', fr: 'Affichage' },
@@ -161,6 +168,8 @@ const HAY = new Map(SPECIES.map((s) => {
     L(d.name), L(d.short),
     ...s.treatments.map((id) => `${L(TREAT.get(id).name)} ${L(TREAT.get(id).short)}`),
     L(s.recommendation.treatment), L(s.recommendation.note),
+    ...(VENDOR_NOTES[s.id] ?? []).map((n) => n.vendor),
+    ...VENDOR_DISPUTES.filter((d) => d.species === s.id).map((d) => d.vendor),
   ];
   return [s.id, norm(words.join(' '))];
 }));
@@ -263,6 +272,29 @@ function recommendationBlock(s) {
     h('p', { class: 'gm-src' }, ...srcRefs(r.sources)));
 }
 
+function vendorMethodSection() {
+  return h('section', { class: 'gm-section', 'aria-labelledby': 'gm-vendors-h' },
+    h('h2', { id: 'gm-vendors-h', text: L(STR.vendors) }),
+    h('p', { class: 'lead gm-lead', text: L(STR.vendorMethod) }));
+}
+
+function vendorBlock(s) {
+  const notes = VENDOR_NOTES[s.id] ?? [];
+  const disputes = VENDOR_DISPUTES.filter((d) => d.species === s.id);
+  if (!notes.length && !disputes.length) return null;
+  return h('div', { class: 'gm-vendors' },
+    h('h3', { text: L(STR.vendors) }),
+    h('ul', { class: 'gm-vendor-list' }, ...notes.map((n) => h('li', {},
+      h('strong', { text: n.vendor }), ' ',
+      h('span', { class: `gm-vendor-quality gm-vendor-${n.quality}`, text: L(VENDOR_QUALITY[n.quality]) }),
+      n.label ? ` — ${n.label}` : '',
+      ' ', ...srcRefs([n.src])))),
+    disputes.length ? h('div', { class: 'gm-vendor-disputes' },
+      h('h4', { text: L(STR.vendorDisputes) }),
+      ...disputes.map((d) => h('p', { class: 'gm-reco-note' },
+        h('strong', { text: d.vendor }), ' ', L(d.text), ' ', ...srcRefs([d.src])))) : null);
+}
+
 function speciesCard(s) {
   const d = DORM.get(s.dormancy);
   const taxId = taxonomyId('germination', s.id);
@@ -287,6 +319,7 @@ function speciesCard(s) {
         }), ' ',
         L(s.hardiness.text), ' ', ...srcRefs(s.hardiness.sources)),
       recommendationBlock(s),
+      vendorBlock(s),
       h('h3', { text: L(STR.protocol) }),
       h('p', { text: L(s.protocol) }),
       h('h3', { text: L(STR.sowing) }),
@@ -488,6 +521,7 @@ export function mount(panel, sub) {
     figures(),
     dormancySection(),
     treatmentsSection(),
+    vendorMethodSection(),
     speciesPart.section,
     stepsSection(),
     confusionsSection(),

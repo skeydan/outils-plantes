@@ -55,7 +55,10 @@ a cited source, listed at the bottom of each tab.
   Poncirus, cherry plum, two currants, two brambles, Schisandra, dragon
   fruit, plus the lemon-scented gum, flooded gum, forest red gum, twin-leaf
   mallee, rough-barked manna gum, Grampians gum, valerian and paulownia,
-  buckwheat, soursop, sweet basil, cornelian cherry and goji); three original drawings (seed section, epigeal vs hypogeal,
+  buckwheat, soursop, sweet basil, cornelian cherry and goji). Checked seed-vendor
+  pages are listed with a quality weight based on their observable detail;
+  commercial advice and disagreements with scientific sources stay separate;
+  three original drawings (seed section, epigeal vs hypogeal,
   dormancy timelines); eight practical steps; seven common confusions; and
   ten corrections to the course PDF it started from, whose per-species DOIs
   were checked and found largely invented. A link per species
@@ -135,18 +138,25 @@ a cited source, listed at the bottom of each tab.
   berry (kiwifruit) and the aggregate (blackberry), with a slider and one
   drawing per stage.
 - **Plantation** (`#plantation`, code in `site/plantation/`): establishment
-  guidance for almond (*Prunus dulcis*), kiwifruit (*Actinidia deliciosa*) and
-  sea buckthorn (*Hippophae rhamnoides*), in French and English. Soil and
-  drainage, amendments, planting dates, plants per hectare, spacing, pruning
-  and water are separated by source and geographical scope. The almond sheet
-  uses the Occitanie chamber of agriculture's 2021 conventional-orchard
-  reference, which names the Aude chamber as a technical partner. Kiwifruit
-  combines GAB/FRAB technical guidance with a clearly labelled Econome à
-  Légumes/Kiwiverse supplier calendar. Sea buckthorn uses PFAF as a secondary
-  general source; missing amendment rates, density and spacing are marked
-  **not found**, not inferred. Aude/Pouzols-Minervois limitations are stated
-  explicitly. Links: `#plantation/prunus-dulcis`,
-  `#plantation/actinidia-deliciosa`, `#plantation/hippophae-rhamnoides`.
+  guidance for almond (*Prunus dulcis*), kiwifruit (*Actinidia deliciosa*),
+  sea buckthorn (*Hippophae rhamnoides*) and dragon fruit (*Selenicereus
+  undatus*), in French and English. Soil and drainage, amendments, planting
+  dates, plants per hectare, spacing, pruning and water are separated by source
+  and geographical scope. The almond sheet uses the Occitanie chamber's 2021
+  conventional and 2017 organic references, which name the Aude chamber as a
+  technical partner. Kiwifruit combines GAB/FRAB, Tarn-et-Garonne 2025,
+  Nouvelle-Aquitaine 2021 and a clearly labelled Econome à Légumes/Kiwiverse
+  supplier calendar. Sea buckthorn uses PFAF and Ecophytopic, with PACA density
+  examples explicitly not presented as Aude prescriptions; the Bairiverse –
+  Econome à Légumes collection is separately labelled as a commercial plant
+  offer, and missing amendment rates are marked **not found**. Dragon fruit now
+  compares general/commercial advice with scientific trials in Italy and
+  southeastern Spain (2022 and 2025), plus a 2026 Iberian review of soil, pH,
+  salinity, protected cultivation and frost-prone sites; no Occitanie
+  open-field protocol or orchard density is invented. Aude/Pouzols-Minervois
+  limitations are stated explicitly. Links: `#plantation/prunus-dulcis`,
+  `#plantation/actinidia-deliciosa`, `#plantation/hippophae-rhamnoides`,
+  `#plantation/selenicereus-undatus`.
 - **Microscope** (`#microscope`, code in `site/microscope/`): a simulated
   student microscope (the objectives, eyepieces and Barlow lens of the
   Bresser Biorit SE 1600x: 4x, 10x, 40x; WF10x, WF20x; 40× to 1600×) on
@@ -275,7 +285,7 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   present and sourced, and the Steinkern, Samenobst, cupule and juglone
   corrections are checked.
 - `tests/route.test.mjs`: parsing and writing the routes, including the eleven-tab order and Plantation links.
-- `tests/plantation.test.mjs`: the three plantation records are bilingual, sourced and linked to taxonomy; regional, general, supplier and missing information stay distinct; key orchard values match the cited documents.
+- `tests/plantation.test.mjs`: the four plantation records are bilingual, sourced and linked to taxonomy; regional, general, supplier and missing information stay distinct; key orchard values match the cited documents.
 - `tests/microscope.test.mjs`: resolution and useful magnification against
   the MicroscopyU tables and Bresser's 650× example, the screen scale, every
   source cited, every structure sized and sourced (ER, plasmodesmata,
@@ -378,7 +388,7 @@ site/
   anatomy/                anatomy tab (js/entries.js, notes.js, drawings.js, sources.js, tree.js)
   plant-water/            water tab (js/physics.js, sources.js)
   seeds/                  breeding tab (js/taxa.js, concepts.js, breeding.js, sources.js)
-  germination/            germination tab (js/data.js, sources.js, draw.js)
+  germination/            germination tab (js/data.js, recommendations.js, vendor-data.js, sources.js, draw.js)
   bouturage/              cuttings and layering tab (js/data.js, sources.js, draw.js)
   graft/                  grafting tab (js/graft.js data, grafting.js logic, sources.js; reuses seeds/js/taxa.js)
   taxonomy/               taxonomy tab (js/taxa.js, flower.js, sources.js)

@@ -1,3 +1,5 @@
+import { VENDOR_SOURCES } from './vendor-data.js';
+
 // Sources of the germination tab. One entry per reference; every claim in
 // data.js points here by id. DOIs and pages were checked one by one.
 export const SOURCES = [
@@ -114,4 +116,5 @@ export const SOURCES = [
   // Annona muricata (corossolier).
   { id: 'annona-germination', text: 'Research on Annona muricata seed germination: morphophysiological dormancy with physical component (hard seed coat); scarification with warm water 40–50 °C for 20–24 h; GA₃ at 1000 mg/L for 48 h; germination 2–4 weeks at above 24 °C; recalcitrant seeds.', url: 'https://www.researchgate.net/publication/262543614_Categorization_of_germination_and_dormancy_of_cherimoya_Annona_cherimola_L_and_soursop_Annona_muricata_L_seeds_as_a_support_for_germplasm_conservation_programs' },
   { id: 'tradewinds-soursop', text: 'Tradewinds Fruit. Soursop (Annona muricata) seeds: fresh, dark, heavy seeds; remove pulp; soak in warm water; plant 1/2 inch deep in well-draining mix; keep warm above 75 °F (24 °C).', url: 'https://www.tradewindsfruit.com/content/soursop.htm' },
+  ...VENDOR_SOURCES,
 ];

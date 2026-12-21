@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DORMANCY, TREATMENTS, SPECIES, STEPS, CONFUSIONS, CORRECTIONS } from '../site/germination/js/data.js';
 import { SOURCES } from '../site/germination/js/sources.js';
+import { VENDOR_NOTES, VENDOR_DISPUTES, VENDOR_QUALITY } from '../site/germination/js/vendor-data.js';
 
 const SOURCE_IDS = new Set(SOURCES.map((s) => s.id));
 const DORM_IDS = new Set(DORMANCY.map((d) => d.id));
@@ -131,9 +132,28 @@ test('every source is cited somewhere', () => {
     add(s.ecology?.sources);
     add(s.recommendation?.sources);
   });
+  Object.values(VENDOR_NOTES).flat().forEach((n) => add([n.src]));
+  VENDOR_DISPUTES.forEach((d) => add([d.src]));
   CONFUSIONS.forEach((c) => add(c.src));
   CORRECTIONS.forEach((c) => add(c.src));
   assert.deepEqual([...SOURCE_IDS].filter((id) => !used.has(id)), [], 'uncited sources');
+});
+
+test('vendor observations are sourced, classified and bilingual where they explain a disagreement', () => {
+  const speciesIds = new Set(SPECIES.map((s) => s.id));
+  for (const [speciesId, notes] of Object.entries(VENDOR_NOTES)) {
+    assert.ok(speciesIds.has(speciesId), `${speciesId} vendor notes belong to a species`);
+    for (const n of notes) {
+      assert.ok(n.vendor && n.src, `${speciesId} vendor and source are named`);
+      assert.ok(VENDOR_QUALITY[n.quality], `${speciesId}/${n.vendor} has a known quality`);
+      assert.ok(SOURCE_IDS.has(n.src), `${speciesId}/${n.vendor} cites ${n.src}`);
+    }
+  }
+  for (const d of VENDOR_DISPUTES) {
+    assert.ok(speciesIds.has(d.species), `${d.species} dispute belongs to a species`);
+    assert.ok(hasBoth(d.text), `${d.species}/${d.vendor} disagreement is bilingual`);
+    assert.ok(SOURCE_IDS.has(d.src), `${d.species}/${d.vendor} dispute cites ${d.src}`);
+  }
 });
 
 test('steps and confusions are bilingual and complete', () => {

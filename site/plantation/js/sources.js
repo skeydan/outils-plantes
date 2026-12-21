@@ -22,4 +22,69 @@ export const SOURCES = [
     text: 'Plants For A Future, base de plantes, fiche « Hippophae rhamnoides », sections « Cultivation details », « Physical Characteristics » et « Plant Propagation ». Base secondaire avec références bibliographiques ; ce n’est pas une fiche de chambre d’agriculture.',
     url: 'https://www.pfaf.org/user/Plant.aspx?LatinName=Hippophae+rhamnoides',
   },
+  {
+    id: 'bio-occitanie-amandier',
+    text: 'Chambre régionale d’agriculture Occitanie et Bio Occitanie, L’amandier en culture biologique — références technico-économiques en densité classique avec irrigation en Occitanie, avril 2017. Sections choix de la parcelle, climat/altitude et éléments techniques pour 1 ha.',
+    url: 'https://www.bio-occitanie.org/content/uploads/sites/3/2020/04/fiche_technique_amandes20bio_crao_sud20et20bio_2017.pdf',
+  },
+  {
+    id: 'tarn-et-garonne-kiwi',
+    text: 'Chambre d’agriculture de Tarn-et-Garonne, Jean-François Larrieu, Fiche « Se diversifier en kiwi bio », octobre 2025. Sections choix de la parcelle, amendements, matériel végétal et pollinisation ; données Occitanie 2024.',
+    url: 'https://agri82.chambres-agriculture.fr/fileadmin/user_upload/285_chambre_dagriculture_-_tarn_et_garonne/Interface/1-S_informer/Productions_vegetales/Arboriculture/fiche_Kiwi_anim_bio-2025_ver_fin3.pdf',
+  },
+  {
+    id: 'nouvelle-aquitaine-kiwi',
+    text: 'Chambres d’agriculture Nouvelle-Aquitaine, Guide technique 2021 « Conversion & conduite du kiwi en agriculture biologique dans le Sud-Ouest », sections plantation, choix des plants, palissage et pollinisation. Références Sud-Ouest, non propres à l’Aude.',
+    url: 'https://nouvelle-aquitaine.chambres-agriculture.fr/fileadmin/user_upload/251_chambre_regionale_dagriculture_nouvelle-aquitaine/PRODUIRE/AB/publication_bio_arboriculture/GUIDE_KIWI_BIO_CHAMBRES_NOUVELLE-AQUITAINE_OCT_2021__2_.pdf',
+  },
+  {
+    id: 'ecophytopic-argousier',
+    text: 'Ecophytopic / projet DiversiGO, Didier Legaré, Fiche technique « Argousier », janvier 2022. Sections identification, gestion, densité de plantation (exemples PACA), récolte et multiplication. Source technique générale avec exemples régionalisés, pas une prescription Aude.',
+    url: 'https://ecophytopic.fr/sites/default/files/2024-11/Fiche_technique_Argousier.pdf',
+  },
+  {
+    id: 'bairiverse-argousier',
+    text: 'Bairiverse – Econome à Légumes, collection « Nos argousiers / nos plants d’argousiers » et fiches produits associées. L’offre identifie des plants bio en godet de 9 cm et des fiches Moldovia femelle/mâle ainsi que Pollmix. Source commerciale de matériel végétal, sans protocole de plantation.',
+    url: 'https://plantspetitsfruits.com/collections/nos-argousiers-nos-plants-dargousiers',
+  },
+  {
+    id: 'jardiner-malin-pitaya',
+    text: 'Jardiner Malin, fiche « Pitaya, fruit du dragon : culture, entretien et récolte » (Hylocereus undatus, synonyme commercial de Selenicereus undatus), sections semis, substrat, exposition, hivernage et récolte. Source de jardinage générale, pas une référence agricole occitane.',
+    url: 'https://www.jardiner-malin.fr/fiche/hylocereus-undatus-pitaya.html',
+  },
+  {
+    id: 'ma-pepiniere-pitaya',
+    text: 'Ma Pépinière, fiche commerciale « Fruit du dragon (Selenicereus undatus) », sections fiche technique et conseils de plantation : grand pot, tuteur, substrat drainant et hivernage hors gel. Source commerciale, à distinguer des références techniques.',
+    url: 'https://ma-pepiniere.fr/fr/produit/fruit-du-dragon',
+  },
+  {
+    id: 'uog-dragon-fruit',
+    text: 'University of Guam Cooperative Extension & Outreach, FS 5-21, « Growing Dragon Fruit », sections généralités, propagation/plantation, entretien, irrigation et nutrition. Espacement de 9–15 pieds, irrigation deux fois par semaine en période sèche et NPK 1:1:2 ; contexte tropical de Guam, pas une référence occitane.',
+    url: 'https://www.uog.edu/_resources/files/extension/publications/Dragon_Fruit.pdf',
+  },
+  {
+    id: 'assofwi-pitaya',
+    text: 'ASSOFWI (Julie), fiche technique « La culture du Pitaya », PDF de 2013 : supports treillis/T, distances de plantation, climat tropical, auto-incompatibilité et pollinisation croisée, taille après récolte et irrigation en saison sèche. Fiche technique associative ancienne, à comparer sans la généraliser.',
+    url: 'https://assofwi.fr/wp-content/uploads/2018/06/pitaya-technique.pdf',
+  },
+  {
+    id: 'mdpi-italy-pitaya',
+    text: 'Trivellini et al., Agronomy 2020, 10(8), 1065, DOI 10.3390/agronomy10081065, « Pitaya, an Attractive Alternative Crop for Mediterranean Region ». Essai en serre en Italie : substrats, irrigation/fertigation, supports et taille, pollinisation auto/croisée. Résultats de serre, pas de protocole de pleine terre occitan.',
+    url: 'https://doi.org/10.3390/agronomy10081065',
+  },
+  {
+    id: 'mdpi-spain-pitaya',
+    text: 'Rodríguez-Garrido, Chiamolera et Cuevas, Horticulturae 2025, 11(8), 919, DOI 10.3390/horticulturae11080919. Essais 2023–2024 en serres non chauffées d’Almería (sud-est de l’Espagne), cultivar ‘Korean White’ : sol, palissage en double rideau, fertigation, pollinisation manuelle et date de taille. Contexte méditerranéen proche, mais pas une recommandation Pouzols.',
+    url: 'https://doi.org/10.3390/horticulturae11080919',
+  },
+  {
+    id: 'mdpi-iberia-pitaya',
+    text: 'Pitaya as a New Alternative Crop for Iberian Peninsula: Cultural Practices, Plants 2026, 15(5), 807, DOI 10.3390/plants15050807. Revue des pratiques culturales en péninsule Ibérique : sols drainants, pH, salinité, cultures protégées et limites du gel en pleine terre. Elle synthétise la littérature et ne fournit pas de protocole occitan validé.',
+    url: 'https://doi.org/10.3390/plants15050807',
+  },
+  {
+    id: 'mdpi-pruning-pitaya',
+    text: 'Comparing Different Methods for Pruning Pitaya (Hylocereus undatus), Horticulturae 2022, 8(7), 661, DOI 10.3390/horticulturae8070661. Essai à Almería (sud-est de l’Espagne) sur le cultivar ‘Korean White’ : taille à coursons, à canne et taille combinée, floraison et renouvellement des pousses. Résultats d’un verger espagnol, pas d’une règle pour Pouzols.',
+    url: 'https://doi.org/10.3390/horticulturae8070661',
+  },
 ];

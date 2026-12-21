@@ -68,6 +68,44 @@
 .pl-table tbody th { font-weight: 650; }
 .pl-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+.pl-comparisons {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+}
+.pl-comparisons h3 { font-size: 1.02rem; margin-bottom: .35rem; }
+.pl-compare-note { color: var(--ink-2); font-size: .88rem; }
+.pl-compare-list {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: .75rem;
+}
+.pl-compare {
+  padding: .75rem .85rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.pl-compare-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; }
+.pl-compare h4 { margin: 0; font-size: .92rem; color: var(--green-ink); }
+.pl-compare-kind {
+  display: inline-block;
+  padding: .08rem .45rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: var(--surface);
+  font-size: .68rem;
+  line-height: 1.4;
+}
+.pl-compare-different { border-color: var(--clay); color: var(--clay); }
+.pl-compare-same { border-color: var(--green); color: var(--green-ink); }
+.pl-compare-partial { border-color: var(--sand); }
+.pl-compare-gap { border-color: var(--clay); }
+.pl-compare p { font-size: .86rem; }
+.pl-compare p:last-child { margin-bottom: 0; }
+
 .pl-region {
   margin-top: 1rem;
   padding: .75rem .9rem;
@@ -83,5 +121,5 @@
 
 @media (max-width: 600px) {
   .pl-species { padding: 14px; }
-  .pl-facts { grid-template-columns: 1fr; }
+  .pl-facts, .pl-compare-list { grid-template-columns: 1fr; }
 }

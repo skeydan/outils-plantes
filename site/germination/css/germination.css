@@ -225,6 +225,15 @@
 .gm-reco-note strong { color: var(--ink); }
 .gm-reco .gm-src { margin-top: .45rem; }
 
+/* Commercial vendor practice is visibly separate from the scientific protocol. */
+.gm-vendors { margin: .9rem 0 .2rem; padding: .8rem .95rem; border: 1px dashed var(--border); border-radius: 10px; }
+.gm-vendors h3, .gm-vendors h4 { margin: 0 0 .45rem; font-size: .95rem; color: var(--green-ink); }
+.gm-vendor-list { margin: 0; padding-left: 1.2rem; }
+.gm-vendor-list li { margin: .3rem 0; font-size: .88rem; }
+.gm-vendor-quality { font-size: .8rem; color: var(--ink-2); }
+.gm-vendor-detailed { font-weight: 650; }
+.gm-vendor-disputes { margin-top: .65rem; }
+
 .gm-actions {
   display: flex; flex-wrap: wrap; align-items: center; gap: .55rem;
   margin-top: 1rem; padding-top: .85rem; border-top: 1px dashed var(--hairline);
@@ -298,7 +307,9 @@
 @media (max-width: 700px) {
   .gm-stats { gap: .4rem; }
   .gm-stats li { padding: .3rem .65rem; }
-  .gm-fig-grid, .gm-grid, .gm-steps { grid-template-columns: 1fr; }
+  .gm-fig-grid, .gm-grid, .gm-steps { grid-template-columns: minmax(0, 1fr); }
+  .gm-dorm, .gm-vendors { min-width: 0; }
+  .gm-dorm-spp .gm-chip, .gm-vendor-list { white-space: normal; overflow-wrap: anywhere; }
   .gm-controls { align-items: stretch; }
   .gm-field, .gm-field-select { flex: 1 1 100%; }
   .gm-sp > summary { grid-template-columns: auto 1fr; padding: 12px 13px; }

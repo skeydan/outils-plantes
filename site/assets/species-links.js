@@ -91,6 +91,7 @@ export const SPECIES_LINKS = {
     seeds: 'selenicereus-undatus',
     germination: 'selenicereus-undatus',
     bouturage: 'selenicereus-undatus',
+    plantation: 'selenicereus-undatus',
   },
   'fagopyrum-esculentum': { germination: 'fagopyrum-esculentum' },
   'annona-muricata': { germination: 'annona-muricata' },

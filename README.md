@@ -145,8 +145,9 @@ a cited source, listed at the bottom of each tab.
   and geographical scope. The almond sheet uses the Occitanie chamber's 2021
   conventional and 2017 organic references, which name the Aude chamber as a
   technical partner. Kiwifruit combines GAB/FRAB, Tarn-et-Garonne 2025,
-  Nouvelle-Aquitaine 2021 and a clearly labelled Econome à Légumes/Kiwiverse
-  supplier calendar. Sea buckthorn uses PFAF and Ecophytopic, with PACA density
+  Nouvelle-Aquitaine 2021, the Tarn-et-Garonne 2023 planting-cost sheet
+  (labour vs mechanisation hours) and a clearly labelled Econome à
+  Légumes/Kiwiverse supplier calendar. Sea buckthorn uses PFAF and Ecophytopic, with PACA density
   examples explicitly not presented as Aude prescriptions; the Bairiverse –
   Econome à Légumes collection is separately labelled as a commercial plant
   offer, and missing amendment rates are marked **not found**. Dragon fruit now

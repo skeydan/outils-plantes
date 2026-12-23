@@ -87,4 +87,9 @@ export const SOURCES = [
     text: 'Comparing Different Methods for Pruning Pitaya (Hylocereus undatus), Horticulturae 2022, 8(7), 661, DOI 10.3390/horticulturae8070661. Essai à Almería (sud-est de l’Espagne) sur le cultivar ‘Korean White’ : taille à coursons, à canne et taille combinée, floraison et renouvellement des pousses. Résultats d’un verger espagnol, pas d’une règle pour Pouzols.',
     url: 'https://doi.org/10.3390/horticulturae8070661',
   },
+  {
+    id: 'tarn-et-garonne-couts-2023',
+    text: 'Chambre d’agriculture de Tarn-et-Garonne, plaquette « Coûts de plantation en arboriculture fruitière », 2023 (première livraison du 01/12/2023) — fiche « Kiwi T bar filets grêle » p. 18 (5 × 2,5 m, 800 plants/ha) et fiche « Prunier domestique gobelet filets grêle » p. 14 (5 × 5 m, 400 plants/ha). Chaque fiche distingue les heures de main-d’œuvre (15 €/h) et les heures de mécanisation (21,43 €/h) ; les coûts publiés sont hors mécanisation.',
+    url: 'https://agri82.chambres-agriculture.fr/fileadmin/user_upload/285_chambre_dagriculture_-_tarn_et_garonne/Interface/1-S_informer/Productions_vegetales/Arboriculture/coutsdeplantation_arboraisin_2023.pdf',
+  },
 ];

@@ -185,6 +185,16 @@ export const SPECIES = [
         ),
         src: ['gab-kiwi'],
       },
+      {
+        id: 'labor',
+        label: b('Temps de plantation : main-d’œuvre et mécanisation', 'Planting time: labour and mechanisation'),
+        status: 'regional',
+        text: b(
+          'La plaquette Tarn-et-Garonne 2023 (fiche kiwi T-bar, 5 × 2,5 m, 800 plants/ha) chiffre chaque poste en heures de main-d’œuvre et en heures de mécanisation séparées. Poste « Plantation » : 54 h de main-d’œuvre/ha et 0 h de mécanisation — jalonnage et tuteurage 10 h, plantation (trous + plants) 36 h, protection des troncs 8 h : la plantation y est comptée comme du travail manuel. Des heures machine sont comptées sur d’autres postes : piquets 53 h de MO + 8 h de mécanisation/ha, T-bar 88 h de MO, fils de fer 50 h de MO + 2 h de mécanisation, goutte-à-goutte 40 h de MO, installation d’irrigation 60 h de MO + 12 h de mécanisation. Ce sont les temps d’un verger type de 1 ha du Sud-Ouest, pas un chronométrage de Pouzols.',
+          'The 2023 Tarn-et-Garonne cost sheet (kiwi T-bar fiche, 5 × 2.5 m, 800 plants/ha) gives each item in separate labour hours and mechanisation hours. “Planting” item: 54 labour hours/ha and 0 mechanisation hours — staking and tutoring 10 h, planting (holes + plants) 36 h, trunk protection 8 h: planting is counted there as manual work. Machine hours are counted on other items: stakes 53 h labour + 8 h mechanisation/ha, T-bar 88 h labour, wires 50 h labour + 2 h mechanisation, drip irrigation 40 h labour, irrigation installation 60 h labour + 12 h mechanisation. These are the times of a 1 ha model orchard in the South-West, not a timing of Pouzols.'
+        ),
+        src: ['tarn-et-garonne-couts-2023'],
+      },
     ],
     region: {
       title: b('Focus Aude / Pouzols-Minervois', 'Aude / Pouzols-Minervois focus'),

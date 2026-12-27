@@ -9,14 +9,14 @@ a cited source, listed at the bottom of each tab.
 ## The eleven tabs
 
 - **Anatomy** (`#anatomy`, code in `site/anatomy/`): a drill-down tree from
-  the whole plant to organs, tissues, cells and cell parts (325 entries),
+  the whole plant to organs, tissues, cells and cell parts (336 entries),
   names in French, German and English with the source of each name,
   search in all three (accents, umlauts, one typo forgiven), a link per entry
   (`#anatomy/bordered-pit`), translation-pitfall notes (Tüpfel and its
   family, Protoplast vs Protoplasma, Rinde/Borke/Bast, écorce and liber,
   cortex vs bark, Porus, Aleuron, Trachee, albumen, microphyll and
-  macrophyll...) and 33 drawings of our own, labelled in the chosen
-  language, covering 251 entries: the plant, stem, bark, periderm, leaf,
+  macrophyll...) and 36 drawings of our own, labelled in the chosen
+  language, covering 257 entries: the plant, stem, bark, periderm, leaf,
   stoma, root tip and section, flower, ovule, seed, drupe, cell, pits,
   bordered pits (torus, margo), growth rings (conifer vs ring-porous
   hardwood), conducting cells, ground tissues,
@@ -44,39 +44,27 @@ a cited source, listed at the bottom of each tab.
   seed-trade « variété ») explained. Names follow POWO and WFO, with their
   disagreements.
 - **Germination** (`#germination`, code in `site/germination/`): seed
-  dormancy and how to break it. The five Baskin–Baskin classes (non-dormant,
-  physiological, morphophysiological, physical, combinational) with the
-  species concerned; eleven treatments (cold, cool, warm, warm then cold,
-  mechanical, acid, hot water, soak, GA₃, light, fresh seed) and what each
-  actually does; forty species with a sourced protocol, sowing depth,
-  temperature, light, germination time and a frost/hardiness note (Acacia,
-  kiwifruit, citrus, Eucalyptus, sea buckthorn, Nyctanthes, olive,
-  terebinth and pistachio,
-  Poncirus, cherry plum, two currants, two brambles, Schisandra, dragon
-  fruit, plus the lemon-scented gum, flooded gum, forest red gum, twin-leaf
-  mallee, rough-barked manna gum, Grampians gum, valerian and paulownia,
-  buckwheat, soursop, sweet basil, cornelian cherry and goji). Checked seed-vendor
-  pages are listed with a quality weight based on their observable detail;
-  commercial advice and disagreements with scientific sources stay separate;
-  three original drawings (seed section, epigeal vs hypogeal,
-  dormancy timelines); eight practical steps; seven common confusions; and
-  ten corrections to the course PDF it started from, whose per-species DOIs
-  were checked and found largely invented. A link per species
-  (`#germination/olea-europaea`).
+  dormancy and how to break it. The five Baskin–Baskin classes and twelve
+  treatments (cold, cool, warm, warm then cold, mechanical, acid, hot water,
+  soak, GA₃, smoke, light, fresh seed) are explained with their sources.
+  Forty-two species appear in alphabetical order, including four
+  *Selenicereus*. Each card opens on an ordered protocol table: required,
+  optional, alternative, hypothetical and avoid steps, named routes where the
+  order differs, ranges and sources for each step. Reciprocal links join
+  `#germination/<id>/protocol` and `#germination/<id>/discussion`; the
+  collapsible discussion keeps the seed description, ecology, hardiness, full
+  protocol, recommendations and vendor observations. Three drawings, eight
+  practical steps, seven common confusions and eleven sourced practical
+  cautions complete the tab. Example: `#germination/olea-europaea/protocol`.
 - **Cuttings and layering** (`#bouturage`, code in `site/bouturage/`):
   how a plant becomes a clone. The five kinds of cutting (softwood,
   semi-hardwood, hardwood, root, cactus stem segment), the six factors that
-  actually decide rooting (juvenility first, auxin fourth), four layering
-  methods (simple, tip, air, mound), and sixteen species with a sourced
-  cutting protocol, a layering method or the reason there is none, and the
-  grafting alternative where it matters (sweet orange, Poncirus, olive,
-  pistachio, cherry plum, kiwifruit, sea buckthorn, two currants, two
-  brambles, Eucalyptus, Scots pine, dragon fruit). Three original drawings
-  (prepared cutting, five cutting types, four layering methods); six
-  practical steps; eight common confusions; eleven corrections to the course
-  PDF it started from, whose newspaper and blog sources were replaced and
-  whose two unresolvable DOIs are documented. A link per species
-  (`#bouturage/olea-europaea`).
+  decide rooting (juvenility first, auxin fourth), four layering methods
+  (simple, tip, air, mound), and seventeen species with a sourced cutting
+  protocol, a layering method or the reason there is none, and the grafting
+  alternative where it matters. Three drawings, six practical steps, eight
+  common confusions and eleven standalone sourced cautions, collapsed by
+  default. A link per species (`#bouturage/olea-europaea`).
 - **Grafting** (`#graft`, code in `site/graft/`): the same plants as the
   breeding tab, from family to cultivar (the taxa are read from
   `site/seeds/js/taxa.js`), each grafted plant branching into the
@@ -140,22 +128,20 @@ a cited source, listed at the bottom of each tab.
 - **Plantation** (`#plantation`, code in `site/plantation/`): establishment
   guidance for almond (*Prunus dulcis*), kiwifruit (*Actinidia deliciosa*),
   sea buckthorn (*Hippophae rhamnoides*) and dragon fruit (*Selenicereus
-  undatus*), in French and English. Soil and drainage, amendments, planting
-  dates, plants per hectare, spacing, pruning and water are separated by source
-  and geographical scope. The almond sheet uses the Occitanie chamber's 2021
-  conventional and 2017 organic references, which name the Aude chamber as a
-  technical partner. Kiwifruit combines GAB/FRAB, Tarn-et-Garonne 2025,
-  Nouvelle-Aquitaine 2021, the Tarn-et-Garonne 2023 planting-cost sheet
-  (labour vs mechanisation hours) and a clearly labelled Econome à
-  Légumes/Kiwiverse supplier calendar. Sea buckthorn uses PFAF and Ecophytopic, with PACA density
-  examples explicitly not presented as Aude prescriptions; the Bairiverse –
-  Econome à Légumes collection is separately labelled as a commercial plant
-  offer, and missing amendment rates are marked **not found**. Dragon fruit now
-  compares general/commercial advice with scientific trials in Italy and
-  southeastern Spain (2022 and 2025), plus a 2026 Iberian review of soil, pH,
-  salinity, protected cultivation and frost-prone sites; no Occitanie
-  open-field protocol or orchard density is invented. Aude/Pouzols-Minervois
-  limitations are stated explicitly. Links: `#plantation/prunus-dulcis`,
+  undatus*), in French and English. **Facts** are visible when a species card
+  opens; a collapsible **Discussion** links back to them instead of repeating
+  their figures, and old anchors resolve to the canonical facts. Soil,
+  drainage, amendments, dates, density, spacing, pruning and water retain
+  their documented context. The almond sheet uses the Occitanie chamber's
+  2021 conventional and 2017 organic references, which name the Aude chamber
+  as a technical partner. Kiwifruit combines GAB/FRAB, Tarn-et-Garonne,
+  Nouvelle-Aquitaine and Kiwiverse cultivation, fertilization and pollination
+  pages, including green manures between rows. Sea buckthorn combines PFAF,
+  Ecophytopic and the Bairiverse collection for plant material, varieties,
+  sex ratios and harvest; missing amendment rates are marked **not found**.
+  Dragon fruit separates pot, greenhouse and open-field evidence from
+  general advice and trials in Italy and southeastern Spain, plus a 2026
+  Iberian review. Links: `#plantation/prunus-dulcis`,
   `#plantation/actinidia-deliciosa`, `#plantation/hippophae-rhamnoides`,
   `#plantation/selenicereus-undatus`.
 - **Microscope** (`#microscope`, code in `site/microscope/`): a simulated
@@ -255,22 +241,21 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   taxa are where they should be, search on old names and common names,
   italics of scientific names, the S-allele rule against the published
   self-compatibility of almond cultivars, who needs a partner.
-- `tests/germination.test.mjs`: the five dormancy classes and eleven
+- `tests/germination.test.mjs`: the five dormancy classes and twelve
   treatments are bilingual and sourced, each treatment is used by a
-  species, the thirty-five species have a binomial, author, family, seed
-  description, protocol, sowing data, a bilingual frost/hardiness field and
-  sources, every source is cited, and the corrections to the PDF are present
-  and sourced.
+  species, the forty-two alphabetical species have complete bilingual records
+  and ordered protocol tables, routes and sources resolve, and the standalone
+  practical cautions are sourced.
 - `tests/bouturage.test.mjs`: the five cutting types, six factors and four
   layering methods are bilingual, sourced and used by a species; the
-  sixteen species have a binomial, author, family, difficulty, cut and
+  seventeen species have a binomial, author, family, difficulty, cut and
   layer decision, note and sources; every source is cited; the eleven
-  corrections to the PDF are present and sourced.
+  standalone practical cautions are present and sourced.
 - `tests/graft.test.mjs`: the grafting data are valid and sourced, the
   tree is the breeding tab's with the rootstocks under their plants, every
   species has a grafting answer (own or inherited), plants grown from
   cuttings or seed say so, every criterion has its card.
-- `tests/taxonomy.test.mjs`: the taxonomy tree is valid and sourced, all 49
+- `tests/taxonomy.test.mjs`: the taxonomy tree is valid and sourced, all 55
   species are under their genus (four to six levels), each has a complete
   and consistent flower (parts per whorl, symmetry, ovary including the
   gymnosperm `naked` state, sexuality, formula, phyllotaxy, inflorescence,
@@ -286,7 +271,7 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   present and sourced, and the Steinkern, Samenobst, cupule and juglone
   corrections are checked.
 - `tests/route.test.mjs`: parsing and writing the routes, including the eleven-tab order and Plantation links.
-- `tests/plantation.test.mjs`: the four plantation records are bilingual, sourced and linked to taxonomy; regional, general, supplier and missing information stay distinct; key orchard values match the cited documents.
+- `tests/plantation.test.mjs`: the four plantation records are bilingual, sourced and linked to taxonomy; canonical facts, collapsible discussions, aliases and old anchors resolve; regional, general and missing information stay distinct; Kiwiverse and Bairiverse values match the cited pages.
 - `tests/microscope.test.mjs`: resolution and useful magnification against
   the MicroscopyU tables and Bresser's 650× example, the screen scale, every
   source cited, every structure sized and sourced (ER, plasmodesmata,
@@ -364,8 +349,9 @@ Credits with links are in the tab.
 
 ## Deploy
 
-Published at <https://plantes.divergences.xyz/>: every push to `main` publishes `site/` on GitHub Pages
-(`.github/workflows/publish.yml`, no build step).
+The GitHub Pages workflow publishes `site/` on every push to `main`
+(`.github/workflows/publish.yml`, no build step); configure the Pages source
+in the repository settings.
 
 Locally, either way from "Run locally":
 
@@ -378,10 +364,10 @@ Locally, either way from "Run locally":
 
 ```
 site/
-  index.html              the page: header, tab bar, ten panels
+  index.html              the page: header, tab bar, eleven panels
   assets/app.js           tabs, hash routing, lazy loading, in-page anchors
   assets/route.js         routes (#tab/sub), no side effects
-  assets/species-links.js cross-tab species ids (taxonomy ↔ seeds, germination, bouturage)
+  assets/species-links.js cross-tab species ids (taxonomy ↔ seeds, germination, bouturage, plantation)
   assets/site.js          language and theme shell
   assets/site.css         shared tokens (light/dark, validated palettes), layout, tab bar
   assets/ui.js            small DOM helpers (elements, numbers, citations)
@@ -389,12 +375,13 @@ site/
   anatomy/                anatomy tab (js/entries.js, notes.js, drawings.js, sources.js, tree.js)
   plant-water/            water tab (js/physics.js, sources.js)
   seeds/                  breeding tab (js/taxa.js, concepts.js, breeding.js, sources.js)
-  germination/            germination tab (js/data.js, recommendations.js, vendor-data.js, sources.js, draw.js)
+  germination/            germination tab (js/data.js, protocols.js, recommendations.js, vendor-data.js, sources.js, draw.js)
   bouturage/              cuttings and layering tab (js/data.js, sources.js, draw.js)
   graft/                  grafting tab (js/graft.js data, grafting.js logic, sources.js; reuses seeds/js/taxa.js)
   taxonomy/               taxonomy tab (js/taxa.js, flower.js, sources.js)
   fruits/                 fruit types, terminology and corrections (js/sources.js, css/fruits.css)
   development/            flower-to-fruit stages (js/app.js, sources.js)
+  plantation/             canonical facts and linked discussions (js/data.js, comparison-data.js, sources.js)
   microscope/             microscope tab (js/optics.js, specimens.js, structures.js, sources.js; img/)
   */index.html            redirects from the old addresses
 deploy/default.conf.template   nginx config
@@ -403,23 +390,19 @@ scripts/e2e.mjs           browser checks
 scripts/microscope/       offline image build for the microscope tab (manifest, fetch, degrade, checks)
 ```
 
-## Sources and respect
+## Sources and accessibility
 
-Texts and drawings are original. Facts come from the documents listed at the
-bottom of each tab, each one opened while writing it; numbers are copied
-with unit conversions only, and calculations of our own (for example the
-compartment equilibrium or the xylem-sap conversion) are labelled as such.
-Nothing was copied from other online tools.
+Facts come from the documents listed at the bottom of each tab. Numbers are
+copied with unit conversions only; calculated values, such as compartment
+equilibrium or xylem-sap conversion, are labelled as calculations.
 
 Colours are checked for contrast and colour-vision deficiency: three hues
 in the drawings (blue xylem, orange phloem, aqua photosynthetic tissue),
 everything else neutral with direct labels; status colours (the almond pair
 check) always come with a symbol and a sentence.
 
-## Licence and credits
+## Source licences and credits
 
-Code: MIT, see [LICENSE](LICENSE). Text, data tables and our own drawings:
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), unless
-stated otherwise. Third-party images keep their own licence as credited.
-The microscope tab's photographs are by Josef Reischig and by Jon Houseman and Matthew Ford (Wikimedia Commons, CC BY-SA 3.0 or 4.0). Our blurred, cropped and resampled versions are shared under the same CC BY-SA licence as each original; the tab's credits list gives author, licence and changes for every photograph.
+Third-party images keep their own licence as credited.
+The microscope tab's photographs are by Josef Reischig and by Jon Houseman and Matthew Ford (Wikimedia Commons, CC BY-SA 3.0 or 4.0). Blurred, cropped and resampled versions are shared under the same CC BY-SA licence as each original; the tab's credits list gives author, licence and changes for every photograph.
 The taxonomy tab's new species photographs are from Wikimedia Commons and credited per species in its Sources: *Ribes rubrum* by Hedwig Storch (CC BY-SA 3.0; the same image is used by Plants For A Future), *Ribes nigrum* by Aiwok (CC BY-SA 3.0), *Ribes uva-crispa* and *Rubus idaeus* by Krzysztof Ziarnek, Kenraiz (CC BY-SA 4.0). They are reduced in size and shared under the same CC BY-SA licence as each original.

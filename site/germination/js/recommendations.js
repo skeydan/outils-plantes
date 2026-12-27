@@ -1,12 +1,7 @@
 // Dormancy-breaking recommendations, one block per species of data.js.
-//
-// The course notes from which this tab started mixed laboratory protocols,
-// nursery practice and merchant instructions. Here each species gets a
-// structured recommendation — treatment, temperature, duration, light — plus a
-// note where the sources disagree, and the sources themselves. Ecology is the
-// natural-history summary that was in the notes but not yet in the tab; the
-// false-precision coat table of the PDF is still not reproduced (see the
-// corrections in data.js).
+// Each species gets a structured recommendation — treatment, temperature,
+// duration, light — plus a note where the sources disagree, and the sources
+// themselves. Ecology is the natural-history summary.
 //
 // Fields are bilingual {en, fr}. Every id in `sources` exists in sources.js.
 
@@ -76,8 +71,8 @@ export const RECOMMENDATIONS = {
       duration: { en: '2–4 weeks.', fr: '2–4 semaines.' },
       light: { en: 'Not required.', fr: 'Non nécessaire.' },
       note: {
-        en: 'The course notes’ 3 % H₂O₂ for 5 min is a disinfection practice, not a dormancy treatment, and its cited DOI does not resolve; it is not relied on here.',
-        fr: 'Le bain de H₂O₂ à 3 % pendant 5 min des notes de cours est une désinfection, pas un traitement de dormance, et le DOI cité ne se résout pas ; il n’est pas retenu ici.',
+        en: 'A 3 % H₂O₂ dip for 5 min is a disinfection practice, not a dormancy treatment; its cited DOI does not resolve. It is not used to break dormancy.',
+        fr: 'Un bain de H₂O₂ à 3 % pendant 5 min est une désinfection, pas un traitement de dormance ; le DOI cité ne se résout pas. Il n’est pas utilisé pour lever la dormance.',
       },
       sources: ['luro2023', 'saipari1998'],
     },
@@ -244,8 +239,8 @@ export const RECOMMENDATIONS = {
       duration: { en: '2–4 weeks.', fr: '2–4 semaines.' },
       light: { en: 'Not required.', fr: 'Non nécessaire.' },
       note: {
-        en: 'Semences du Puy: no stratification, 20–25 °C, about 50 % laboratory germination. The course notes’ 4–6 weeks cold and morphological dormancy are wrong.',
-        fr: 'Semences du Puy : pas de stratification, 20–25 °C, environ 50 % de germination en laboratoire. Les 4–6 semaines de froid et la dormance morphologique des notes de cours sont fausses.',
+        en: 'Semences du Puy: no stratification, 20–25 °C, about 50 % laboratory germination. A 4–6 week cold period and morphological dormancy do not match the cited sources: the embryo is developed and the seed is non-dormant and desiccation-sensitive.',
+        fr: 'Semences du Puy : pas de stratification, 20–25 °C, environ 50 % de germination en laboratoire. Un froid de 4–6 semaines et une dormance morphologique ne correspondent pas aux sources citées : l’embryon est développé et la graine est non dormante et sensible au dessèchement.',
       },
       sources: ['cabi-poncirus', 'luro2023', 'sdp-poncirus'],
     },
@@ -316,8 +311,8 @@ export const RECOMMENDATIONS = {
       duration: { en: '1 month warm + 3–5 months cold; 2–6 weeks.', fr: '1 mois de chaud + 3 à 5 mois de froid ; 2–6 semaines.' },
       light: { en: 'Light improves; surface sow.', fr: 'La lumière améliore ; semer en surface.' },
       note: {
-        en: 'MPD: one cold period alone is often insufficient. A merchant protocol quoted in the course notes (Vielajoie) gives 1 month at 15–20 °C then 90 days at 1–4 °C.',
-        fr: 'MPD : une seule période de froid ne suffit souvent pas. Un protocole de semencier cité dans les notes de cours (Vielajoie) donne 1 mois à 15–20 °C puis 90 jours à 1–4 °C.',
+        en: 'MPD: one cold period alone is often insufficient. A Vielajoie merchant protocol is reported as 1 month at 15–20 °C then 90 days at 1–4 °C; no primary page is included in the consulted sources, so it is not used in the ordered protocol.',
+        fr: 'MPD : une seule période de froid ne suffit souvent pas. Un protocole du semencier Vielajoie est rapporté comme 1 mois à 15–20 °C puis 90 jours à 1–4 °C ; aucune page primaire ne figure dans les sources consultées, donc il n’est pas utilisé dans le protocole ordonné.',
       },
       sources: ['ribes2020', 'wpsm'],
     },
@@ -398,48 +393,96 @@ export const RECOMMENDATIONS = {
   'selenicereus-undatus': {
     ecology: {
       text: {
-        en: 'Native to Central America, Mexico and the Caribbean; a tropical, climbing or epiphytic cactus. The night flowers are pollinated by bats and moths, the fleshy fruit is dispersed by birds and mammals, and the tiny seeds are non-dormant.',
-        fr: 'Originaire d’Amérique centrale, du Mexique et des Caraïbes ; cactus tropical grimpant ou épiphyte. Les fleurs nocturnes sont pollinisées par les chauves-souris et les papillons de nuit, le fruit charnu est dispersé par les oiseaux et les mammifères, et les graines minuscules ne sont pas dormantes.',
+        en: 'Native to Central America, Mexico and the Caribbean; a tropical, climbing or epiphytic cactus. The night flowers are pollinated by bats and moths, the fleshy fruit is dispersed by birds and mammals, and the tiny seeds are orthodox in the Ruths lot.',
+        fr: 'Originaire d’Amérique centrale, du Mexique et des Caraïbes ; cactus tropical grimpant ou épiphyte. Les fleurs nocturnes sont pollinisées par les chauves-souris et les papillons de nuit, le fruit charnu est dispersé par les oiseaux et les mammifères, et les graines minuscules sont orthodoxes dans le lot de Ruths.',
       },
-      sources: ['biotecnia2025', 'hylocereus2007'],
+      sources: ['biotecnia2025', 'hylocereus2007', 'ruths2019', 'uog-dragon-fruit'],
     },
     recommendation: {
       treatment: {
-        en: 'Fresh seed: wash off the pulp, surface-sow; no cold and no scarification. A 100 ppm GA₃ soak is optional.',
-        fr: 'Graines fraîches : laver la pulpe, semer en surface ; ni froid, ni scarification. Un trempage à 100 ppm de GA₃ est facultatif.',
+        en: 'Separate the Ruths and Lone preparation routes; surface-sow on moist paper in those trials or on a draining substrate in the cultivation guides. A 100 ppm GA₃ soak before sowing improved germination in Anagha et al.; it is a separate option, with duration unspecified.',
+        fr: 'Séparer les préparations de Ruths et de Lone ; semer en surface sur papier humidifié dans ces essais ou sur substrat drainant dans les guides de culture. Un trempage à 100 ppm de GA₃ avant semis a amélioré la germination chez Anagha et al. ; c’est une option distincte, sans durée précisée.',
       },
-      temperature: { en: '25–30 °C.', fr: '25–30 °C.' },
-      duration: { en: '1–3 weeks (2–4 with a merchant).', fr: '1–3 semaines (2–4 chez un semencier).' },
-      light: { en: 'Surface sowing, exposed to light.', fr: 'Semis en surface, à la lumière.' },
+      temperature: { en: 'Ruths: 25 °C or 20–30 °C alternating; Lone: 25 or 30 °C constant, or 20–30 °C alternating; 25–30 °C in the other cultivation guides.', fr: 'Ruths : 25 °C ou 20–30 °C alternés ; Lone : 25 ou 30 °C constants, ou 20–30 °C alternés ; 25–30 °C dans les autres guides de culture.' },
+      duration: { en: '1–3 weeks in the cultivation guides and 2–4 at one vendor; within 3 weeks (Guam); day-11 count (Ruths) or 30-day follow-up (Lone).', fr: '1–3 semaines dans les guides de culture et 2–4 chez un semencier ; en au plus 3 semaines (Guam) ; comptage au 11e jour (Ruths) ou suivi de 30 jours (Lone).' },
+      light: { en: '12 h photoperiod in the thermal trials; 75% with light versus 46% without after long storage in Ruths.', fr: 'Photopériode de 12 h dans les essais thermiques ; 75 % avec lumière contre 46 % sans après un long stockage chez Ruths.' },
       note: {
-        en: 'S. costaricensis, S. megalanthus and S. purpusii share the same non-dormant, surface-sow treatment. Part of the light evidence comes from the related Hylocereus setaceus.',
-        fr: 'S. costaricensis, S. megalanthus et S. purpusii partagent le même traitement non dormant, en surface. Une partie des données sur la lumière provient de l’espèce voisine Hylocereus setaceus.',
+        en: 'Ruths gives 94% at 25 °C and 89% at 20–30 °C; Lone gives 98% at 25 °C, 92% at 30 °C and 93% at 20–30 °C. These are different lots and counting protocols, not values to average. The Hylocereus setaceus light evidence remains separate from the direct H. undatus results.',
+        fr: 'Ruths donne 94 % à 25 °C et 89 % à 20–30 °C ; Lone donne 98 % à 25 °C, 92 % à 30 °C et 93 % à 20–30 °C. Ce sont des lots et des comptages différents, pas des valeurs à moyenner. Les données de lumière sur Hylocereus setaceus restent séparées des résultats directs sur H. undatus.',
       },
-      sources: ['biotecnia2025', 'ijas2024', 'hylocereus2007'],
+      sources: ['biotecnia2025', 'ijas2024', 'hylocereus2007', 'ruths2019', 'lone2014', 'uog-dragon-fruit', 'vendor-085', 'vendor-117'],
     },
   },
 
   'selenicereus-costaricensis': {
     ecology: {
       text: {
-        en: 'Native to Central America and the Caribbean; a tropical, climbing or epiphytic cactus. The night flowers are pollinated by bats and moths, the red-fleshed fruit is dispersed by birds and mammals, and the tiny seeds are non-dormant.',
-        fr: 'Originaire d’Amérique centrale et des Caraïbes ; cactus tropical grimpant ou épiphyte. Les fleurs nocturnes sont pollinisées par les chauves-souris et les papillons de nuit, le fruit à chair rouge est dispersé par les oiseaux et les mammifères, et les graines minuscules ne sont pas dormantes.',
+        en: 'A tropical, climbing or epiphytic cactus with red- to magenta-fleshed fruit. Quinta places its species page in Central America and northwestern South America; flesh colour alone does not separate it reliably from other red-fleshed pitayas.',
+        fr: 'Cactus tropical grimpant ou épiphyte à fruit à chair rouge ou magenta. Quinta situe sa page d’espèce en Amérique centrale et dans le nord-ouest de l’Amérique du Sud ; la couleur de la chair ne suffit pas à le distinguer des autres pitayas à chair rouge.',
       },
-      sources: ['biotecnia2025', 'hylocereus2007'],
+      sources: ['vendor-006', 'gbif-costaricensis', 'uog-dragon-fruit'],
     },
     recommendation: {
       treatment: {
-        en: 'Fresh seed: wash off the pulp, surface-sow; no cold and no scarification. A 100 ppm GA₃ soak is optional.',
-        fr: 'Graines fraîches : laver la pulpe, semer en surface ; ni froid, ni scarification. Un trempage à 100 ppm de GA₃ est facultatif.',
+        en: 'Quinta: soak for 24 h in room-temperature water, then sow lightly covered in a draining cactus mix. Pulp removal and a 100 ppm GA₃ soak are transfers from S. undatus; GA₃ is hypothetical for this species.',
+        fr: 'Quinta : tremper 24 h dans l’eau à température ambiante, puis semer légèrement couvert dans un mélange de cactus drainant. Le retrait de la pulpe et le trempage à 100 ppm de GA₃ sont des transferts depuis S. undatus ; le GA₃ est hypothétique pour cette espèce.',
       },
-      temperature: { en: '25–30 °C.', fr: '25–30 °C.' },
-      duration: { en: '1–3 weeks.', fr: '1–3 semaines.' },
-      light: { en: 'Surface sowing, exposed to light.', fr: 'Semis en surface, à la lumière.' },
+      temperature: { en: '20–30 °C, with 21 °C listed as ideal by Quinta; 25–30 °C in the transfer from S. undatus.', fr: '20–30 °C, avec 21 °C indiqué comme idéal par Quinta ; 25–30 °C dans le transfert depuis S. undatus.' },
+      duration: { en: '10–42 days (Quinta); 1–3 weeks in the transfer from S. undatus.', fr: '10–42 jours (Quinta) ; 1–3 semaines dans le transfert depuis S. undatus.' },
+      light: { en: 'Listed as indifferent; a warm location with indirect sunlight (Quinta).', fr: 'Dite indifférente ; emplacement chaud à lumière indirecte (Quinta).' },
       note: {
-        en: 'Same treatment as S. undatus; the two are separated only by the flesh colour (red vs white). Part of the light evidence comes from the related Hylocereus setaceus.',
-        fr: 'Même traitement que S. undatus ; les deux ne se distinguent que par la couleur de la chair (rouge contre blanche). Une partie des données sur la lumière provient de l’espèce voisine Hylocereus setaceus.',
+        en: 'Lone’s PH1 and PH2 lots are H. undatus × H. costaricensis hybrids in both directions, not pure S. costaricensis. Their germination percentages are not used as species values. The transfer from S. undatus also gives surface sowing, 25–30 °C and 1–3 weeks; these remain transfer values, not direct measurements. No direct GA₃ or scarification trial on a pure lot was found.',
+        fr: 'Les lots PH1 et PH2 de Lone sont des hybrides H. undatus × H. costaricensis dans les deux sens, pas des S. costaricensis purs. Leurs pourcentages de germination ne sont pas utilisés comme valeurs de l’espèce. Le protocole transferré de S. undatus indique aussi un semis en surface, 25–30 °C et 1–3 semaines ; ces valeurs restent des transferts, pas des mesures directes. Aucun essai direct de GA₃ ou de scarification sur lot pur n’a été trouvé.',
       },
-      sources: ['biotecnia2025', 'ijas2024', 'hylocereus2007'],
+      sources: ['vendor-006', 'biotecnia2025', 'ijas2024', 'lone2014', 'gbif-costaricensis'],
+    },
+  },
+
+  'selenicereus-megalanthus': {
+    ecology: {
+      text: {
+        en: 'A tropical, climbing or epiphytic cactus with a yellow, often spiny fruit and white flesh. The University of Guam lists H. megalanthus among the dragon fruits cultivated there; the accepted name used here is S. megalanthus.',
+        fr: 'Cactus tropical grimpant ou épiphyte à fruit jaune, souvent épineux, et à chair blanche. L’Université de Guam compte H. megalanthus parmi les fruits du dragon qui y sont cultivés ; le nom accepté utilisé ici est S. megalanthus.',
+      },
+      sources: ['uog-dragon-fruit', 'gbif-megalanthus', 'rahman2015'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Lone: fermentation for 48 h in water + 2.5% sugar, rinsing and shade-drying for 48 h, followed by the lot’s 20-day storage at 6–9 °C and 75% RH; storage was not compared as a treatment. Onszaden says no pretreatment is required. The 25% sucrose route remains hypothetical because Sorace’s table, text and figure disagree.',
+        fr: 'Lone : fermentation 48 h dans eau + sucre à 2,5 %, rinçage et séchage à l’ombre 48 h, puis stockage du lot 20 jours à 6–9 °C et 75 % HR ; ce stockage n’est pas comparé comme traitement. Onszaden indique qu’aucun prétraitement n’est requis. La voie avec saccharose à 25 % reste hypothétique car le tableau, le texte et la figure de Sorace se contredisent.',
+      },
+      temperature: { en: '25 °C in Lone; 20–25 °C in Onszaden; 21–29 °C in Whimsy and Wonder.', fr: '25 °C chez Lone ; 20–25 °C chez Onszaden ; 21–29 °C chez Whimsy and Wonder.' },
+      duration: { en: 'Mean 5.28 days at 25 °C with 30 days of counts in Lone; several weeks to months in Whimsy and Wonder.', fr: 'Temps moyen de 5,28 jours à 25 °C avec 30 jours de comptages chez Lone ; plusieurs semaines à plusieurs mois chez Whimsy and Wonder.' },
+      light: { en: '12 h photoperiod in Lone; bright and out of direct sun after germination in Onszaden.', fr: 'Photopériode de 12 h chez Lone ; lumière vive hors soleil direct après la germination chez Onszaden.' },
+      note: {
+        en: 'Maximum 88% at 25 °C in Lone. Rahman reports 90% in vitro, a different system. Sorace’s Table 1 gives 71% with sucrose versus 79% without at 21 days and IVG 1.36 versus 2.10, but the text and figure caption reverse the groups; no effect is assigned. No GA₃ or scarification dose is validated for this species.',
+        fr: 'Maximum de 88 % à 25 °C chez Lone. Rahman rapporte 90 % in vitro, dans un autre système. Le tableau 1 de Sorace donne 71 % avec saccharose contre 79 % sans à 21 jours et un IVG de 1,36 contre 2,10, mais le texte et la légende de la figure inversent les groupes ; aucun effet n’est attribué. Aucune dose de GA₃ ou de scarification n’est validée pour cette espèce.',
+      },
+      sources: ['lone2014', 'rahman2015', 'sorace2016', 'uog-dragon-fruit', 'vendor-120', 'vendor-121'],
+    },
+  },
+
+  'selenicereus-monacanthus': {
+    ecology: {
+      text: {
+        en: 'A tropical, climbing or epiphytic cactus with red flesh; Hylocereus polyrhizus is a synonym of S. monacanthus. The University of Guam includes H. monacanthus in its table of dragon-fruit colours.',
+        fr: 'Cactus tropical grimpant ou épiphyte à chair rouge ; Hylocereus polyrhizus est un synonyme de S. monacanthus. L’Université de Guam inclut H. monacanthus dans son tableau des couleurs de fruits du dragon.',
+      },
+      sources: ['gbif-monacanthus', 'uog-dragon-fruit', 'ruths2019'],
+    },
+    recommendation: {
+      treatment: {
+        en: 'Ruths: sieve under running water and shade-dry for 48 h. Lone: ferment for 48 h in water + 2.5% sugar, rinse, dry for 48 h and store the lot for 20 days at 6–9 °C and 75% RH. These are separate experimental preparations, not steps to combine. No GA₃ or scarification is documented.',
+        fr: 'Ruths : tamis sous eau courante et séchage à l’ombre 48 h. Lone : fermentation 48 h dans eau + sucre à 2,5 %, rinçage, séchage 48 h et stockage du lot 20 jours à 6–9 °C et 75 % HR. Ce sont des préparations expérimentales séparées, pas des étapes à combiner. Aucun GA₃ ni scarification n’est documenté.',
+      },
+      temperature: { en: '25 °C or 20–30 °C alternating in Ruths; 20, 25 and 30 °C favourable in Lone, with a numerical maximum at 20 and 25 °C.', fr: '25 °C ou 20–30 °C alternés chez Ruths ; 20, 25 et 30 °C favorables chez Lone, avec un maximum numérique à 20 et 25 °C.' },
+      duration: { en: 'Day-11 count in Ruths; daily counts for 30 days in Lone. T50 2.44 days at 25 °C and 2.56 days at 20–30 °C in Ruths.', fr: 'Comptage au 11e jour chez Ruths ; comptages quotidiens pendant 30 jours chez Lone. T50 de 2,44 jours à 25 °C et 2,56 jours à 20–30 °C chez Ruths.' },
+      light: { en: '12 h photoperiod; after about one year at 10 ± 2 °C, 69% with light versus 7% without at 25 °C on day 11 in Ruths.', fr: 'Photopériode de 12 h ; après environ un an à 10 ± 2 °C, 69 % avec lumière contre 7 % sans à 25 °C au 11e jour chez Ruths.' },
+      note: {
+        en: 'Ruths reaches 97% at 25 and 30 °C and 94% at 20–30 °C; Lone reaches 91% at 20 and 25 °C. Do not average the lots. Burial depth in compost and the precise alternation rhythm remain unknown; no GA₃ or scarification dose is validated.',
+        fr: 'Ruths atteint 97 % à 25 et 30 °C et 94 % à 20–30 °C ; Lone atteint 91 % à 20 et 25 °C. Ne pas moyenner les lots. La profondeur en terreau et le rythme précis des alternances restent inconnus ; aucune dose de GA₃ ou de scarification n’est validée.',
+      },
+      sources: ['ruths2019', 'lone2014', 'gbif-monacanthus', 'uog-dragon-fruit'],
     },
   },
 

@@ -129,7 +129,7 @@
 }
 .gm-count { margin: 0 0 .35rem; flex: 1 1 100%; }
 
-.gm-sp-list { display: grid; gap: .7rem; }
+.gm-sp-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
 .gm-sp { padding: 0; overflow: clip; }
 .gm-sp > summary {
   display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .65rem;
@@ -201,6 +201,8 @@
 .gm-tag-wrong { color: var(--danger); border-color: color-mix(in oklab, var(--danger) 45%, var(--border)); }
 .gm-tag-right { color: var(--green-ink); border-color: color-mix(in oklab, var(--green) 45%, var(--border)); }
 
+.gm-corrections > summary { cursor: pointer; color: var(--green-ink); font-size: 1.3rem; font-weight: 650; }
+.gm-corrections[open] > summary { margin-bottom: 1rem; }
 .gm-corr { display: grid; gap: .8rem; max-width: 62rem; }
 .gm-corr-item { padding: 15px 16px; }
 .gm-corr-item h3 { font-size: .98rem; display: flex; gap: .55rem; align-items: flex-start; }
@@ -303,6 +305,41 @@
 .gm-table .gm-badge { vertical-align: middle; margin-right: .1rem; }
 .gm-table .src { white-space: nowrap; }
 
+/* ---------------------------------------------------------------- ordered protocols */
+.gm-protocol-wrap, .gm-discussion { scroll-margin-top: calc(var(--tabs-h) + 14px); }
+.gm-protocol { width: 100%; min-width: 48rem; border-collapse: collapse; font-size: .88rem; }
+.gm-protocol-routed { min-width: 60rem; }
+.gm-protocol-caption { overflow-wrap: anywhere; }
+.gm-protocol thead th { padding: .55rem .65rem; background: var(--surface-2); text-align: left; font-size: .8rem; }
+.gm-protocol tbody th, .gm-protocol tbody td { padding: .6rem .65rem; border-top: 1px solid var(--hairline); text-align: left; vertical-align: top; }
+.gm-protocol tbody th { width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
+.gm-protocol tbody td:nth-child(2) { min-width: 10rem; font-weight: 650; }
+.gm-protocol tbody td:nth-child(3) { min-width: 8rem; }
+.gm-step-link { color: var(--green-ink); }
+.gm-step-status {
+  display: inline-block; padding: .12rem .45rem; border: 1px solid var(--border);
+  border-radius: 999px; background: var(--surface); font-size: .72rem; line-height: 1.35;
+}
+.gm-status-required { border-color: var(--green); color: var(--green-ink); }
+.gm-status-optional { border-color: var(--sand); }
+.gm-status-alternative { border-color: var(--cyan); color: var(--ink-2); }
+.gm-route-cell { min-width: 10rem; color: var(--ink-2); font-size: .8rem; }
+.gm-status-hypothetical { border-color: var(--clay); color: var(--clay); }
+.gm-status-avoid { border-color: var(--danger); color: var(--danger); }
+.gm-row-hypothetical, .gm-row-avoid { background: color-mix(in oklab, var(--surface-2) 65%, var(--surface)); }
+.gm-range-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.gm-ranges { min-width: 0; padding: .8rem .9rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.gm-ranges h3 { margin-top: 0; }
+.gm-ranges .gm-table-wrap { margin-bottom: 0; }
+.gm-ranges .gm-kv { max-width: none; background: var(--surface); }
+.gm-protocol-links { margin: .8rem 0 0; }
+.gm-protocol-links .gm-chip { white-space: normal; }
+.gm-discussion { margin-top: 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.gm-discussion > summary { padding: .75rem .9rem; cursor: pointer; color: var(--green-ink); font-weight: 650; }
+.gm-discussion[open] > summary { border-bottom: 1px solid var(--hairline); }
+.gm-discussion-body { padding: .2rem .9rem .9rem; }
+.gm-discussion-body > h3 { margin-top: 1rem; color: var(--green-ink); font-size: .95rem; }
+
 /* ---------------------------------------------------------------- small screens */
 @media (max-width: 700px) {
   .gm-stats { gap: .4rem; }
@@ -321,4 +358,8 @@
   .gm-reco-list dt { margin-top: .35rem; }
   .gm-toolbar { align-items: stretch; }
   .gm-toolbar .gm-print { width: 100%; justify-content: center; }
+  .gm-protocol { min-width: 42rem; }
+  .gm-protocol-routed { min-width: 50rem; }
+  .gm-range-grid { grid-template-columns: minmax(0, 1fr); }
+  .gm-step-status { white-space: normal; }
 }

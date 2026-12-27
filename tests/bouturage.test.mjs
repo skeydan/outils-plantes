@@ -1,7 +1,6 @@
 // Cuttings and layering: types, factors, layering methods, species protocols
-// and sources are internally consistent, bilingual and complete, and every
-// correction of the starting PDF is sourced. The protocols were checked by
-// hand against the cited manuals and trials; this test keeps the data honest.
+// and sources are internally consistent, bilingual and complete. Practical
+// cautions are standalone and sourced; this test keeps the data honest.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CUT_TYPES, FACTORS, LAYERS, SPECIES, STEPS, CONFUSIONS, CORRECTIONS } from '../site/bouturage/js/data.js';
@@ -48,7 +47,7 @@ test('six factors, four layering methods, all bilingual and sourced', () => {
   }
 });
 
-test('species: sixteen complete bilingual records with a cut and a layer', () => {
+test('species: seventeen complete bilingual records with a cut and a layer', () => {
   assert.equal(SP_IDS.size, SPECIES.length, 'species ids are unique');
   assert.equal(SPECIES.length, 17, '17 species');
   for (const s of SPECIES) {
@@ -102,12 +101,12 @@ test('steps and confusions are bilingual, complete and sourced', () => {
   }
 });
 
-test('the corrections to the PDF are present, bilingual and sourced', () => {
+test('practical cautions are standalone, bilingual and sourced', () => {
   assert.equal(CORRECTIONS.length, 11);
   for (const c of CORRECTIONS) {
-    assert.ok(hasBoth(c.title) && hasBoth(c.body), 'correction bilingual');
+    assert.ok(hasBoth(c.title) && hasBoth(c.body), 'caution bilingual');
     assert.ok(c.src?.length, `${c.title.en} is sourced`);
-    for (const id of c.src) assert.ok(SOURCE_IDS.has(id), `correction cites ${id}`);
+    for (const id of c.src) assert.ok(SOURCE_IDS.has(id), `caution cites ${id}`);
   }
 });
 

@@ -11,6 +11,9 @@
 
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
+import { TREATMENTS as GERMI_TREATMENTS, SPECIES as GERMI_SPECIES, CORRECTIONS as GERMI_CAUTIONS } from '../site/germination/js/data.js';
+import { SPECIES as CUT_SPECIES, CORRECTIONS as CUT_CAUTIONS } from '../site/bouturage/js/data.js';
+import { SPECIES as PLANT_SPECIES } from '../site/plantation/js/data.js';
 
 const BASE = process.env.BASE || 'http://localhost:9417';
 const SHOTS = process.env.SHOTS || '/tmp/plantes-shots';
@@ -41,7 +44,9 @@ const opened = (page, tab) => page.waitForFunction((tab) => {
 }, tab);
 const current = (page) => page.evaluate(() => document.querySelector('#a-tree a[aria-current="true"]')?.dataset.id);
 const waitCurrent = (page, id) => page.waitForFunction((id) => document.querySelector('#a-tree a[aria-current="true"]')?.dataset.id === id, id);
-const overflowOf = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+// clientWidth stays at the device width on mobile; innerWidth can expand to
+// the overflowing content and otherwise hide the very overflow being tested.
+const overflowOf = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const hashOf = (page) => new URL(page.url()).hash;
 
 // ---------------------------------------------------------------- screenshots
@@ -227,16 +232,25 @@ for (const device of Object.keys(devices)) {
   ok(ids.length > 250, `anatomy: ${ids.length} entries rendered`);
   // Drawings: every label stays inside its drawing, in the three languages.
   const { clipped, drawn, keys } = await page.evaluate(async () => {
-    const { DRAWINGS } = await import('./anatomy/js/drawings.js');
+    const { DRAWINGS, drawingFor } = await import('./anatomy/js/drawings.js');
+    const { ENTRIES } = await import('./anatomy/js/entries.js');
+    const entries = new Map(ENTRIES.map((e) => [e.id, e]));
     const out = [];
     let drawn = 0;
     for (const [key, d] of Object.entries(DRAWINGS)) {
+      // An entry may explicitly override the first drawing associated with it.
+      // Check each drawing on an entry where it is actually the selected one.
+      const entryId = d.for.find((id) => {
+        const e = entries.get(id);
+        return e && (e.draw ?? drawingFor(id)) === key;
+      });
+      if (!entryId) { out.push(`${key}: no entry selects this drawing`); continue; }
       for (const l of ['fr', 'de', 'en']) {
         document.querySelectorAll('#a-labels button').forEach((b) => { if (b.dataset.l === l) b.click(); });
-        location.hash = `anatomy/${d.for[0]}`;
+        location.hash = `anatomy/${entryId}`;
         await new Promise((r) => setTimeout(r, 60));
         const svg = document.querySelector(`.a-fig[data-drawing="${key}"] svg`);
-        if (!svg) { out.push(`${key}: not shown for ${d.for[0]}`); continue; }
+        if (!svg) { out.push(`${key}: not shown for ${entryId}`); continue; }
         drawn++;
         const vb = svg.viewBox.baseVal;
         for (const t of svg.querySelectorAll('text')) {
@@ -351,22 +365,30 @@ for (const device of Object.keys(devices)) {
   ok((await page.locator('.gm-stats li').count()) === 4, 'germination: four key figures');
   ok((await page.locator('.gm-fig-grid svg').count()) === 3, 'germination: three drawings');
   ok((await page.locator('.gm-dorm').count()) === 5, 'germination: five dormancy cards');
-  ok((await page.locator('.gm-treat').count()) === 11, 'germination: eleven treatments');
-  ok((await page.locator('.gm-sp').count()) === 28, 'germination: twenty-eight species');
-  ok((await page.locator('.gm-sp .gm-sp-tax').count()) === 28, 'germination: every species links to taxonomy');
+  ok((await page.locator('.gm-treat').count()) === GERMI_TREATMENTS.length, `germination: ${GERMI_TREATMENTS.length} treatments`);
+  ok((await page.locator('.gm-sp').count()) === GERMI_SPECIES.length, `germination: ${GERMI_SPECIES.length} species`);
+  ok((await page.locator('.gm-sp .gm-sp-tax').count()) === GERMI_SPECIES.length, 'germination: every species links to taxonomy');
   ok((await page.locator('#sp-olea-europaea .gm-sp-tax').getAttribute('href')) === '#taxonomy/olea-europaea',
     'germination: olive links to its taxonomy entry');
   // Search by common name, then an empty result.
   await page.fill('#gm-search', 'olive');
   ok((await page.locator('.gm-sp').count()) === 1, 'germination: "olive" narrows to one species');
   ok(await page.isVisible('#sp-olea-europaea'), 'germination: the olive is the match');
+  await page.fill('#gm-search', 'Selenicereus');
+  const selenicereusIds = GERMI_SPECIES.filter((s) => s.id.startsWith('selenicereus-')).map((s) => s.id);
+  ok(selenicereusIds.length === 4 && (await page.locator('.gm-sp').count()) === 4, 'germination: four Selenicereus are present');
+  for (const id of selenicereusIds) {
+    ok(await page.isVisible(`#sp-${id}`), `germination: ${id} is visible`);
+    ok((await page.getAttribute(`#sp-${id} .gm-sp-tax`, 'href')) === `#taxonomy/${id}`, `germination: ${id} links to taxonomy`);
+  }
   await page.fill('#gm-search', 'zzzz');
   ok(await page.isVisible('.gm-empty'), 'germination: empty search gives a message');
   await page.fill('#gm-search', '');
-  // Filter by dormancy: PY+PD has four species here.
+  // Filter by dormancy and compare with the canonical data.
+  const pypdCount = GERMI_SPECIES.filter((s) => s.dormancy === 'pypd').length;
   await page.selectOption('#gm-filter', 'pypd');
-  ok((await page.locator('.gm-sp').count()) === 4, 'germination: PY+PD filters to four species');
-  ok((await page.textContent('.gm-count')).includes('4 / 28'), `germination: live count: ${await page.textContent('.gm-count')}`);
+  ok((await page.locator('.gm-sp').count()) === pypdCount, `germination: PY+PD filters to ${pypdCount} species`);
+  ok((await page.textContent('.gm-count')).includes(`${pypdCount} / ${GERMI_SPECIES.length}`), `germination: live count: ${await page.textContent('.gm-count')}`);
   await page.selectOption('#gm-filter', 'all');
   // A species route opens its entry and clears a stale search.
   await page.fill('#gm-search', 'zzzz');
@@ -375,14 +397,41 @@ for (const device of Object.keys(devices)) {
   ok((await page.inputValue('#gm-search')) === '', 'germination: route clears the search');
   ok(hashOf(page) === '#germination/olea-europaea', `germination: species route: ${page.url()}`);
   ok((await page.textContent('#sp-olea-europaea')).includes('Olea europaea'), 'germination: olive entry open');
+  // Protocol and discussion are direct, reciprocal routes.
+  await page.evaluate(() => { location.hash = 'germination/olea-europaea/discussion'; });
+  await page.waitForFunction(() => document.getElementById('sp-olea-europaea-discussion')?.open === true);
+  ok(hashOf(page) === '#germination/olea-europaea/discussion', 'germination: direct discussion route');
+  await page.locator('#sp-olea-europaea-discussion a[href="#germination/olea-europaea/protocol"]').click();
+  await page.waitForFunction(() => document.getElementById('sp-olea-europaea-discussion')?.open === false);
+  ok(hashOf(page) === '#germination/olea-europaea/protocol', 'germination: discussion links back to protocol');
+  ok(await page.isVisible('#sp-olea-europaea-protocol .gm-protocol'), 'germination: ordered protocol table visible');
+  ok(await page.isVisible('#sp-olea-europaea-protocol > .gm-protocol-caption'), 'germination: protocol heading stays outside the wide table');
+  ok((await page.getAttribute('#sp-olea-europaea-protocol .gm-protocol', 'aria-labelledby')) === 'sp-olea-europaea-protocol-title', 'germination: protocol table is labelled by its heading');
+  ok((await page.locator('#sp-olea-europaea-protocol a[href="#germination/olea-europaea/discussion"]').count()) === 1, 'germination: protocol links to discussion');
+  for (const id of selenicereusIds) {
+    await page.evaluate((id) => { location.hash = `germination/${id}/protocol`; }, id);
+    await page.waitForFunction((id) => document.getElementById(`sp-${id}`)?.open === true && location.hash === `#germination/${id}/protocol`, id);
+    ok(await page.isVisible(`#sp-${id}-protocol .gm-protocol`), `germination: ${id} direct protocol route`);
+    const lastStep = await page.locator(`#sp-${id}-protocol .gm-protocol > tbody > tr`).last().locator('td').first().textContent();
+    ok(/Sowing and germination/.test(lastStep), `germination: ${id} ends with sowing`);
+    const storageRow = page.locator(`#sp-${id}-protocol .gm-protocol > tbody > tr`).filter({ hasText: 'Experimental storage' });
+    ok((await storageRow.count()) === 1, `germination: ${id} storage has a neutral label`);
+    ok((await storageRow.locator('a[href="#t-cold"]').count()) === 0, `germination: ${id} storage does not link to stratification`);
+  }
+  await page.evaluate(() => { location.hash = 'germination/olea-europaea'; });
   // Treatments are native details, open and close with the keyboard.
   const treat = page.locator('#t-cold');
   await treat.locator('summary').click();
   ok(await treat.evaluate((d) => d.open), 'germination: treatment opens');
   await treat.locator('summary').press('Enter');
   ok(!(await treat.evaluate((d) => d.open)), 'germination: treatment closes with Enter');
-  // The corrections of the PDF are listed and sourced.
-  ok((await page.locator('.gm-corr-item').count()) >= 10, 'germination: corrections listed');
+  // Standalone practical cautions are collapsed by default and sourced.
+  const gmCautions = page.locator('.gm-corrections');
+  ok((await page.locator('.gm-corr-item').count()) === GERMI_CAUTIONS.length, 'germination: practical cautions listed');
+  ok(!(await gmCautions.evaluate((d) => d.open)), 'germination: cautions collapsed by default');
+  await gmCautions.locator('summary').click();
+  ok(await gmCautions.evaluate((d) => d.open), 'germination: cautions open');
+  await gmCautions.locator('summary').click();
   ok((await page.locator('#src-wpsm').count()) === 1, 'germination: WPSM in the sources');
   // Language switch keeps the species route and rebuilds the tab.
   await page.click('[data-lang-btn="fr"]');
@@ -405,8 +454,8 @@ for (const device of Object.keys(devices)) {
   ok((await page.locator('.bt-type').count()) === 5, 'cuttings: five cutting types');
   ok((await page.locator('.bt-factor').count()) === 6, 'cuttings: six factors');
   ok((await page.locator('.bt-layer').count()) === 4, 'cuttings: four layering methods');
-  ok((await page.locator('.bt-sp').count()) === 16, 'cuttings: sixteen species');
-  ok((await page.locator('.bt-sp .bt-sp-tax').count()) === 16, 'cuttings: every species links to taxonomy');
+  ok((await page.locator('.bt-sp').count()) === CUT_SPECIES.length, `cuttings: ${CUT_SPECIES.length} species`);
+  ok((await page.locator('.bt-sp .bt-sp-tax').count()) === CUT_SPECIES.length, 'cuttings: every species links to taxonomy');
   ok((await page.locator('#sp-olea-europaea .bt-sp-tax').getAttribute('href')) === '#taxonomy/olea-europaea',
     'cuttings: olive links to its taxonomy entry');
   // Search by common name and by scientific name, then an empty result.
@@ -418,10 +467,11 @@ for (const device of Object.keys(devices)) {
   await page.fill('#bt-search', 'zzzz');
   ok(await page.isVisible('.bt-empty'), 'cuttings: empty search gives a message');
   await page.fill('#bt-search', '');
-  // Difficulty filter: three difficult species here.
+  // Difficulty filter agrees with the canonical data.
+  const difficultCount = CUT_SPECIES.filter((s) => s.difficulty === 'difficult').length;
   await page.selectOption('#bt-filter', 'difficult');
-  ok((await page.locator('.bt-sp').count()) === 3, 'cuttings: difficult filters to three species');
-  ok((await page.textContent('.bt-count')).includes('3 / 14'), `cuttings: live count: ${await page.textContent('.bt-count')}`);
+  ok((await page.locator('.bt-sp').count()) === difficultCount, `cuttings: difficult filters to ${difficultCount} species`);
+  ok((await page.textContent('.bt-count')).includes(`${difficultCount} / ${CUT_SPECIES.length}`), `cuttings: live count: ${await page.textContent('.bt-count')}`);
   await page.selectOption('#bt-filter', 'all');
   // A species route opens its entry and clears a stale search.
   await page.fill('#bt-search', 'zzzz');
@@ -441,8 +491,13 @@ for (const device of Object.keys(devices)) {
   await page.evaluate(() => { location.hash = 'bouturage/hippophae-rhamnoides'; });
   await page.waitForFunction(() => document.getElementById('sp-hippophae-rhamnoides')?.open === true);
   ok((await page.textContent('#sp-hippophae-rhamnoides')).includes('No layering'), 'cuttings: no-layering explanation');
-  // The corrections of the PDF are listed and sourced.
-  ok((await page.locator('.bt-corr-item').count()) === 11, 'cuttings: eleven corrections');
+  // Standalone practical cautions are collapsed by default and sourced.
+  const btCautions = page.locator('.bt-corrections');
+  ok((await page.locator('.bt-corr-item').count()) === CUT_CAUTIONS.length, `cuttings: ${CUT_CAUTIONS.length} practical cautions`);
+  ok(!(await btCautions.evaluate((d) => d.open)), 'cuttings: cautions collapsed by default');
+  await btCautions.locator('summary').click();
+  ok(await btCautions.evaluate((d) => d.open), 'cuttings: cautions open');
+  await btCautions.locator('summary').click();
   ok((await page.locator('#src-bhusal2003').count()) === 1, 'cuttings: Bhusal in the sources');
   // Language switch keeps the species route and rebuilds the tab.
   await page.click('[data-lang-btn="fr"]');
@@ -518,7 +573,7 @@ for (const device of Object.keys(devices)) {
   }
   ok(taxa.length >= 8, `taxonomy: ${taxa.length} taxa rendered`);
   const spCount = await page.evaluate(async () => (await import('./taxonomy/js/taxa.js')).TAXA.filter((t) => t.rank === 'species').length);
-  ok(spCount === 46, `taxonomy: ${spCount} species (all propagation species included)`);
+  ok(spCount === 55, `taxonomy: ${spCount} species (all propagation species included)`);
   // A gymnosperm has no ovary: the row says “naked”, with no anatomy link.
   await page.evaluate(() => { location.hash = 'taxonomy/pinus-sylvestris'; });
   await page.waitForFunction(() => /Pinus sylvestris/.test(document.querySelector('.taxo-name')?.textContent ?? ''));
@@ -582,6 +637,37 @@ for (const device of Object.keys(devices)) {
   ok(await page.isVisible('#drupe .dv-stage svg'), 'development: a stage drawing is shown');
   // The processes cover the three categories we draw.
   ok((await page.locator('#panel-development section[id] h2').count()) === 3, 'development: three processes (drupe, berry, aggregate)');
+  await ctx.close();
+}
+
+// ---------------------------------------------------------------- plantation
+{
+  const { ctx, page } = await newPage('desktop', 'light', 'en');
+  await page.goto(`${BASE}/#plantation/actinidia-deliciosa`, { waitUntil: 'networkidle' });
+  await opened(page, 'plantation');
+  ok((await page.locator('.pl-species').count()) === PLANT_SPECIES.length, `plantation: ${PLANT_SPECIES.length} species`);
+  ok(await page.locator('#actinidia-deliciosa').evaluate((d) => d.open), 'plantation: species route opens the card');
+  ok(await page.isVisible('#actinidia-deliciosa-facts'), 'plantation: facts visible first');
+  ok(!(await page.locator('#actinidia-deliciosa-discussion').evaluate((d) => d.open)), 'plantation: discussion collapsed by default');
+  ok(/between kiwifruit rows/.test(await page.textContent('#actinidia-deliciosa-green-manure')), 'plantation: green manures between rows');
+  ok(/1,000 kg\/ha/.test(await page.textContent('#actinidia-deliciosa-fertilization-production')), 'plantation: Kiwiverse production fertilizer');
+  await page.locator('#actinidia-deliciosa-discussion > summary').click();
+  ok(await page.locator('#actinidia-deliciosa-discussion').evaluate((d) => d.open), 'plantation: discussion opens');
+  ok((await page.locator('#actinidia-deliciosa-discussion a[href="#actinidia-deliciosa-facts"]').count()) === 1, 'plantation: discussion links back to facts');
+  // Old anchors resolve to canonical facts.
+  await page.evaluate(() => { location.hash = 'plantation/hippophae-rhamnoides-spacing'; });
+  await page.waitForFunction(() => document.getElementById('hippophae-rhamnoides')?.open === true);
+  ok(await page.isVisible('#hippophae-rhamnoides-density'), 'plantation: spacing alias resolves to density');
+  await page.evaluate(() => { location.hash = 'plantation/hippophae-rhamnoides-supplier-plants'; });
+  await page.waitForFunction(() => document.getElementById('hippophae-rhamnoides')?.open === true);
+  ok(/9 cm pots/.test(await page.textContent('#hippophae-rhamnoides-supplier-plants')), 'plantation: Bairiverse plant material');
+  ok(/77-cell/.test(await page.textContent('#hippophae-rhamnoides-supplier-plants')), 'plantation: Bairiverse trays');
+  await page.click('[data-lang-btn="fr"]');
+  await page.waitForFunction(() => document.documentElement.lang === 'fr');
+  await page.evaluate(() => { location.hash = 'plantation/actinidia-deliciosa-green-manure'; });
+  await page.waitForFunction(() => document.getElementById('actinidia-deliciosa')?.open === true);
+  ok(/entre les rangs/.test(await page.textContent('#actinidia-deliciosa-green-manure')), 'plantation: French green-manure text');
+  ok((await overflowOf(page)) <= 0, 'plantation: no horizontal overflow');
   await ctx.close();
 }
 

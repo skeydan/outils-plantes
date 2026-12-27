@@ -1,12 +1,12 @@
 // Germination: dormancy types, treatments, species protocols and sources are
-// internally consistent, bilingual and complete, and every correction of the
-// starting PDF is sourced. The protocols themselves were checked by hand
-// against the cited manuals; this test keeps the data honest.
+// internally consistent, bilingual and complete. Practical cautions are
+// standalone and sourced; this test keeps the data honest.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DORMANCY, TREATMENTS, SPECIES, STEPS, CONFUSIONS, CORRECTIONS } from '../site/germination/js/data.js';
 import { SOURCES } from '../site/germination/js/sources.js';
 import { VENDOR_NOTES, VENDOR_DISPUTES, VENDOR_QUALITY } from '../site/germination/js/vendor-data.js';
+import { PROTOCOL_STEPS, STEP_LABELS, STEP_STATUS, SOWING_TEMP } from '../site/germination/js/protocols.js';
 
 const SOURCE_IDS = new Set(SOURCES.map((s) => s.id));
 const DORM_IDS = new Set(DORMANCY.map((d) => d.id));
@@ -48,7 +48,19 @@ test('treatments: bilingual, sourced, and every one is used by a species', () =>
 
 test('species: unique ids, complete bilingual records, known dormancy and treatments', () => {
   assert.equal(SP_IDS.size, SPECIES.length, 'species ids are unique');
-  assert.equal(SPECIES.length, 40, '40 species');
+  assert.deepEqual(SPECIES.map((s) => s.id), [
+    'acacia-baileyana', 'actinidia-chinensis', 'actinidia-deliciosa', 'annona-muricata',
+    'citrus-sinensis', 'cornus-mas', 'corymbia-citriodora', 'diospyros-kaki',
+    'eucalyptus-alpina', 'eucalyptus-deglupta', 'eucalyptus-gamophylla', 'eucalyptus-grandis',
+    'eucalyptus-gunnii', 'eucalyptus-tereticornis', 'eucalyptus-viminalis-subsp-cygnetensis',
+    'fagopyrum-esculentum', 'hippophae-rhamnoides', 'lycium-barbarum', 'marrubium-vulgare',
+    'nyctanthes-arbor-tristis', 'ocimum-basilicum', 'olea-europaea', 'paulownia-elongata',
+    'pinus-halepensis', 'pistacia-terebinthus', 'pistacia-vera', 'poncirus-trifoliata',
+    'prunus-avium', 'prunus-cerasifera', 'prunus-domestica', 'rheum-rhabarbarum',
+    'ribes-rubrum', 'ribes-uva-crispa', 'rubus-fruticosus', 'rubus-idaeus',
+    'schisandra-chinensis', 'selenicereus-costaricensis', 'selenicereus-megalanthus',
+    'selenicereus-monacanthus', 'selenicereus-undatus', 'solanum-betaceum', 'valeriana-officinalis',
+  ], 'the complete alphabetical species list, including eight eucalypt/corymbia taxa and four Selenicereus');
   for (const s of SPECIES) {
     assert.match(s.id, /^[a-z0-9-]+$/, `${s.id} is kebab-case`);
     assert.match(s.name, /^[A-Z][a-z]+ (?:[a-z-]+|× [a-z-]+)(?: subsp\. [a-z-]+)?$/, `${s.name} is a binomial (or infraspecific/hybrid)`);
@@ -79,16 +91,21 @@ test('each species has a bilingual frost/hardiness field with a clear flag', () 
       for (const id of s.hardiness.sources) assert.ok(SOURCE_IDS.has(id), `${s.id} hardiness cites ${id}`);
     }
   }
-  // The cold-stratifying species tolerate light frost while dormant; the
-  // no-cold species must stay frost-free and warm.
+  // Cold-stratifying species tolerate light frost while dormant. Tropical
+  // species stay frost-free even when a row documents experimental storage.
+  const frostFree = [
+    'citrus-sinensis', 'poncirus-trifoliata', 'olea-europaea',
+    'selenicereus-costaricensis', 'selenicereus-megalanthus',
+    'selenicereus-monacanthus', 'selenicereus-undatus',
+  ];
   for (const s of SPECIES) {
     const cold = s.treatments.includes('cold');
     const wc = s.treatments.includes('warmcold') || s.treatments.includes('cool');
-    if (cold && !wc && !['citrus-sinensis', 'poncirus-trifoliata', 'olea-europaea'].includes(s.id)) {
+    if (cold && !wc && !frostFree.includes(s.id)) {
       assert.equal(s.hardiness.frostSafe, true, `${s.id} cold treatment is frost-safe`);
     }
   }
-  for (const id of ['citrus-sinensis', 'poncirus-trifoliata', 'olea-europaea']) {
+  for (const id of frostFree) {
     assert.equal(SPECIES.find((s) => s.id === id).hardiness.frostSafe, false, `${id} keeps frost-free`);
   }
 });
@@ -167,13 +184,12 @@ test('steps and confusions are bilingual and complete', () => {
   }
 });
 
-test('the corrections to the PDF are present, bilingual and mostly sourced', () => {
-  assert.ok(CORRECTIONS.length >= 10, `${CORRECTIONS.length} corrections`);
+test('practical cautions are standalone, bilingual and mostly sourced', () => {
+  assert.equal(CORRECTIONS.length, 11, `${CORRECTIONS.length} cautions`);
   for (const c of CORRECTIONS) {
-    assert.ok(hasBoth(c.title) && hasBoth(c.body), 'correction bilingual');
-    if (c.src) for (const id of c.src) assert.ok(SOURCE_IDS.has(id), `correction cites ${id}`);
+    assert.ok(hasBoth(c.title) && hasBoth(c.body), 'caution bilingual');
+    if (c.src) for (const id of c.src) assert.ok(SOURCE_IDS.has(id), `caution cites ${id}`);
   }
-  // At least the eight species-level corrections must carry a source.
   assert.ok(CORRECTIONS.filter((c) => c.src?.length).length >= 8);
 });
 
@@ -185,4 +201,107 @@ test('the species cover all five dormancy types and a range of families', () => 
   assert.ok(SPECIES.filter((s) => s.dormancy === 'mpd').length >= 2);
   assert.ok(SPECIES.filter((s) => s.dormancy === 'py').length >= 1);
   assert.ok(SPECIES.filter((s) => s.dormancy === 'pypd').length >= 2);
+});
+
+test('ordered protocol views are complete, bilingual, alphabetical and explicit about timing', () => {
+  const ids = new Set(SPECIES.map((s) => s.id));
+  assert.deepEqual(Object.keys(PROTOCOL_STEPS).sort(), [...ids].sort());
+  assert.ok(SPECIES.every((s, i, all) => i === 0 || all[i - 1].name.localeCompare(s.name, 'en') <= 0), 'species are alphabetical');
+  const statuses = new Set();
+  for (const s of SPECIES) {
+    const steps = PROTOCOL_STEPS[s.id];
+    assert.ok(steps.length >= 2, `${s.id} has an ordered protocol`);
+    assert.equal(steps.filter((st) => st.id === 'sow').length, 1, `${s.id} has one sowing row`);
+    assert.equal(steps.at(-1).id, 'sow', `${s.id} ends with sowing`);
+    for (const st of steps) {
+      assert.ok(STEP_LABELS[st.id], `${s.id} known step ${st.id}`);
+      assert.ok(STEP_STATUS[st.status], `${s.id} known status ${st.status}`);
+      assert.ok(hasBoth(st.detail), `${s.id}/${st.id} detail bilingual`);
+      if (st.route) assert.ok(hasBoth(st.route), `${s.id}/${st.id} route bilingual`);
+      for (const id of st.sources ?? []) assert.ok(SOURCE_IDS.has(id), `${s.id}/${st.id} cites ${id}`);
+      statuses.add(st.status);
+    }
+    if (s.treatments.some((id) => ['mechanical', 'acid', 'hotwater'].includes(id))) {
+      assert.ok(steps.some((st) => ['mechanical', 'acid', 'hotwater'].includes(st.id)), `${s.id} makes scarification visible`);
+    }
+    if (s.treatments.includes('ga')) assert.ok(steps.some((st) => st.id === 'ga'), `${s.id} places GA₃ explicitly`);
+    if (s.treatments.includes('warmcold')) {
+      assert.ok(steps.some((st) => st.id === 'warm') && steps.some((st) => st.id === 'cold'), `${s.id} splits warm then cold`);
+    }
+  }
+  for (const status of ['required', 'optional', 'alternative', 'hypothetical', 'avoid']) {
+    assert.ok(statuses.has(status), `${status} is used`);
+  }
+  assert.equal(PROTOCOL_STEPS['nyctanthes-arbor-tristis'].filter((st) => st.id === 'soak').length, 2, 'two distinct soaking moments');
+  assert.equal(PROTOCOL_STEPS['olea-europaea'].filter((st) => st.id === 'soak').length, 2, 'main and alternative olive soaking routes');
+  const schisandraGa = PROTOCOL_STEPS['schisandra-chinensis'].filter((st) => st.id === 'ga');
+  assert.equal(schisandraGa.length, 2);
+  assert.match(schisandraGa[0].detail.fr, /Avant le froid/);
+  assert.match(schisandraGa[1].detail.fr, /Après le froid/);
+  assert.match(PROTOCOL_STEPS['prunus-avium'].find((st) => st.id === 'ga').detail.fr, /après 120 jours de froid/);
+  assert.equal(PROTOCOL_STEPS['rheum-rhabarbarum'].find((st) => st.id === 'ga').status, 'hypothetical');
+  assert.equal(PROTOCOL_STEPS['selenicereus-costaricensis'].find((st) => st.id === 'ga').status, 'hypothetical');
+  assert.equal(PROTOCOL_STEPS['olea-europaea'][3].route.fr, 'Variante au jardin');
+  assert.equal(PROTOCOL_STEPS['olea-europaea'][4].route.fr, 'Variante au jardin');
+  assert.match(PROTOCOL_STEPS['prunus-avium'][5].detail.fr, /unité de durée/);
+  assert.doesNotMatch(PROTOCOL_STEPS['prunus-avium'][5].detail.fr, /8 jours/);
+  assert.match(PROTOCOL_STEPS['prunus-avium'][6].detail.fr, /unité de durée/);
+  assert.doesNotMatch(PROTOCOL_STEPS['prunus-avium'][6].detail.fr, /2 jours/);
+  assert.ok(PROTOCOL_STEPS['hippophae-rhamnoides'][2].sources.includes('vendor-021'));
+  assert.ok(PROTOCOL_STEPS['hippophae-rhamnoides'][2].sources.includes('vendor-070'));
+  assert.ok(PROTOCOL_STEPS['rubus-fruticosus'][4].sources.includes('vendor-024'));
+  assert.equal(PROTOCOL_STEPS['eucalyptus-alpina'].at(-1).status, 'hypothetical');
+  assert.equal(PROTOCOL_STEPS['eucalyptus-viminalis-subsp-cygnetensis'].at(-1).status, 'hypothetical');
+  for (const [id, steps] of Object.entries(PROTOCOL_STEPS)) {
+    for (const st of steps.filter((st) => st.id === 'mechanical' && st.status === 'avoid')) {
+      assert.doesNotMatch(st.detail.fr, /froid|fumée|eau chaude/i, `${id} keeps avoid treatments in separate rows`);
+    }
+  }
+  for (const [id, temp] of Object.entries(SOWING_TEMP)) {
+    assert.ok(ids.has(id), `${id} temperature belongs to a species`);
+    assert.ok(hasBoth(temp), `${id} sowing temperature bilingual`);
+  }
+});
+
+test('four Selenicereus keep taxa, experimental lots and hypothetical treatments distinct', () => {
+  const ids = ['selenicereus-costaricensis', 'selenicereus-megalanthus', 'selenicereus-monacanthus', 'selenicereus-undatus'];
+  assert.equal(SPECIES.length, 42);
+  assert.deepEqual(SPECIES.filter((s) => s.id.startsWith('selenicereus-')).map((s) => s.id), ids);
+  for (const id of ids) {
+    const species = SPECIES.find((s) => s.id === id);
+    const steps = PROTOCOL_STEPS[id];
+    assert.equal(steps.at(-1).id, 'sow', `${id} ends with sowing`);
+    assert.ok(steps.some((st) => st.id === 'mechanical'), `${id} makes scarification visibility explicit`);
+    const storage = steps.find((st) => st.id === 'storage');
+    assert.ok(storage, `${id} labels experimental storage neutrally`);
+    assert.ok(!TREAT_IDS.has(storage.id), `${id} storage does not link to the stratification protocol`);
+    assert.ok(!steps.some((st) => st.id === 'cold'), `${id} does not mislabel storage as stratification`);
+    assert.ok(!species.treatments.includes('cold') && !species.treatments.includes('fresh'), `${id} has no unsupported cold or recalcitrant tag`);
+    assert.ok(steps.every((st) => (st.sources ?? []).length > 0), `${id} sources every ordered row`);
+  }
+  for (const id of ids.slice(0, 3)) assert.equal(PROTOCOL_STEPS[id].find((st) => st.id === 'ga').status, 'hypothetical', `${id} does not invent a GA₃ dose`);
+  assert.equal(PROTOCOL_STEPS['selenicereus-undatus'].find((st) => st.id === 'ga').status, 'optional');
+  assert.match(PROTOCOL_STEPS['selenicereus-costaricensis'].at(-1).detail.fr, /10–42 jours/);
+  assert.match(SPECIES.find((s) => s.id === 'selenicereus-costaricensis').note.fr, /hybrides PH1\/PH2/);
+  assert.match(PROTOCOL_STEPS['selenicereus-megalanthus'].at(-1).detail.fr, /88 %/);
+  assert.match(PROTOCOL_STEPS['selenicereus-megalanthus'].find((st) => st.id === 'soak').detail.fr, /71 % avec contre 79 % sans/);
+  assert.match(PROTOCOL_STEPS['selenicereus-monacanthus'].at(-1).detail.fr, /97 % à 25 et 30 °C/);
+  assert.match(PROTOCOL_STEPS['selenicereus-monacanthus'].at(-1).detail.fr, /91 % à 20 et 25 °C/);
+  assert.match(PROTOCOL_STEPS['selenicereus-undatus'].at(-1).detail.fr, /94 % à 25 °C/);
+  assert.match(PROTOCOL_STEPS['selenicereus-undatus'].at(-1).detail.fr, /98 % à 25 °C/);
+  assert.deepEqual(PROTOCOL_STEPS['selenicereus-costaricensis'][1].sources, ['vendor-006']);
+  assert.deepEqual(PROTOCOL_STEPS['selenicereus-costaricensis'][2].sources, ['ijas2024']);
+  assert.equal(PROTOCOL_STEPS['selenicereus-costaricensis'][1].route.fr, 'Voie Quinta — avant semis');
+  assert.deepEqual(PROTOCOL_STEPS['selenicereus-undatus'][1].sources, ['lone2014', 'ruths2019']);
+  assert.equal(PROTOCOL_STEPS['selenicereus-undatus'][1].route.fr, 'Stockages expérimentaux');
+  assert.deepEqual(PROTOCOL_STEPS['selenicereus-undatus'][2].sources, ['ijas2024']);
+  assert.match(SOWING_TEMP['selenicereus-monacanthus'].fr, /20, 25 et 30 °C constants favorables/);
+  assert.match(SOWING_TEMP['selenicereus-monacanthus'].en, /constant 20, 25 and 30 °C favourable/);
+  assert.match(PROTOCOL_STEPS['selenicereus-monacanthus'].at(-1).detail.fr, /91\/91\/86 %/);
+  assert.match(SOWING_TEMP['selenicereus-undatus'].fr, /Lone : 25 ou 30 °C constants/);
+  assert.match(PROTOCOL_STEPS['selenicereus-undatus'].at(-1).detail.fr, /92 % à 30 °C/);
+  const costaricensis = SPECIES.find((s) => s.id === 'selenicereus-costaricensis');
+  assert.ok(!costaricensis.sources.includes('hylocereus2007'), 'no orphan setaceus citation on the pure-species record');
+  assert.match(costaricensis.note.en, /flesh colour is not a sufficient identification criterion/i);
+  for (const id of ids.slice(1)) assert.match(PROTOCOL_STEPS[id].at(-1).detail.fr, /ne pas moyenner/i);
 });

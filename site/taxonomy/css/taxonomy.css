@@ -66,9 +66,10 @@
 .taxo-sources h2 { font-size: 1.05rem; }
 .taxo-sources ol { padding-left: 1.3rem; margin: .4rem 0 0; color: var(--muted); font-size: .92rem; }
 .taxo-sources li { margin: .3rem 0; }
+.taxo-sources li, .taxo-sources a { overflow-wrap: anywhere; }
 
 @media (max-width: 720px) {
-  .taxo-body { grid-template-columns: 1fr; }
+  .taxo-body { grid-template-columns: minmax(0, 1fr); }
   .taxo-tree-card { position: static; max-height: none; }
 }
 

@@ -1,8 +1,6 @@
 // Cuttings and layering: the five kinds of cutting, the factors that decide
-// success, four layering methods, and fourteen species with a protocol each.
-// The starting PDF was treated as untrusted data: every protocol is rebuilt
-// from the cited manuals, extension guides and papers, and the corrections
-// section lists what the PDF got wrong. Route: #bouturage[/<species>].
+// success, four layering methods, seventeen species with a protocol each, and
+// sourced practical cautions. Route: #bouturage[/<species>].
 import { lang } from '../../assets/site.js';
 import { routeHref } from '../../assets/route.js';
 import { taxonomyId } from '../../assets/species-links.js';
@@ -28,8 +26,8 @@ const DIFF = {
 const STR = {
   title: { en: 'Cuttings and layering: how a plant becomes a clone', fr: 'Bouturage et marcottage : comment une plante devient un clone' },
   lead: {
-    en: 'A cutting is a piece separated from its mother and made to root on its own. A layer is a shoot made to root while still attached. Neither is magic: juvenility, the right wood, water, heat and oxygen decide far more than a jar of hormone. This tab gives the five kinds of cutting, the factors that actually matter, four layering methods, and a sourced protocol for fourteen species — with the corrections to the course notes it started from.',
-    fr: 'Une bouture est un fragment séparé de sa plante mère et amené à s’enraciner seul. Une marcotte est une pousse enracinée encore attachée. Ni l’une ni l’autre n’est magique : juvénilité, bois adapté, eau, chaleur et oxygène décident bien plus qu’un pot d’hormone. Cet onglet donne les cinq types de bouture, les facteurs qui comptent vraiment, quatre méthodes de marcottage, et un protocole sourcé pour quatorze espèces — avec les corrections des notes de cours dont il part.',
+    en: 'A cutting is a piece separated from its mother plant and rooted on its own; a layer roots while still attached. Juvenility, suitable wood, water, heat and oxygen strongly influence success. This tab covers five cutting types, six success factors, four layering methods, protocols for seventeen species, and sourced practical cautions.',
+    fr: 'Une bouture est un fragment séparé de sa plante mère et enraciné seul ; une marcotte s’enracine encore attachée. La juvénilité, le bois adapté, l’eau, la chaleur et l’oxygène influencent fortement la réussite. Cet onglet présente cinq types de bouture, six facteurs de réussite, quatre méthodes de marcottage, des protocoles pour dix-sept espèces et des points de vigilance sourcés.',
   },
   stats: {
     cut: { en: 'kinds of cutting', fr: 'types de bouture' },
@@ -127,17 +125,17 @@ const STR = {
   confusions: { en: 'Eight confusions to drop', fr: 'Huit confusions à abandonner' },
   wrong: { en: 'Often said', fr: 'On lit souvent' },
   right: { en: 'What actually happens', fr: 'Ce qui se passe réellement' },
-  corrections: { en: 'Corrections to the starting document', fr: 'Corrections du document de départ' },
+  corrections: { en: 'Sourced practical cautions', fr: 'Points de vigilance sourcés' },
   correctionsLead: {
-    en: 'The PDF this tab started from is unreliable. It cites newspaper articles, blogs and ResearchGate, two of its DOIs do not resolve, and several protocols are single trials presented as rules. Each correction below is sourced; the protocols above follow the sources, not the PDF.',
-    fr: 'Le PDF dont part cet onglet n’est pas fiable. Il cite des articles de presse, des blogs et ResearchGate, deux de ses DOI ne se résolvent pas, et plusieurs protocoles sont des essais uniques présentés comme des règles. Chaque correction ci-dessous est sourcée ; les protocoles ci-dessus suivent les sources, pas le PDF.',
+    en: 'Practical limits and protocol choices supported by the cited manuals, extension guides and trials. Single-trial results and horticultural practices are identified rather than presented as universal rules.',
+    fr: 'Limites pratiques et choix de protocoles étayés par les manuels, guides de vulgarisation et essais cités. Les résultats d’essais isolés et les pratiques horticoles sont identifiés comme tels, sans les présenter comme des règles universelles.',
   },
   empty: { en: 'No species matches this search.', fr: 'Aucune espèce ne correspond à cette recherche.' },
   count: { en: 'species shown', fr: 'espèces affichées' },
   sources: { en: 'Sources', fr: 'Sources' },
   sourcesNote: {
-    en: 'Every protocol is attached to a manual chapter, an extension guide or a peer-reviewed trial. Where the source gives a range, the range is kept; where it gives one trial result, the text says so. The drawings are our own schematics.',
-    fr: 'Chaque protocole est rattaché à un chapitre de manuel, un guide de vulgarisation ou un essai à comité de lecture. Quand la source donne une plage, la plage est conservée ; quand elle donne le résultat d’un seul essai, le texte le dit. Les dessins sont nos schémas.',
+    en: 'Every protocol is attached to a manual chapter, an extension guide or a peer-reviewed trial. Where the source gives a range, the range is kept; where it gives one trial result, the text says so. The drawings are schematic diagrams.',
+    fr: 'Chaque protocole est rattaché à un chapitre de manuel, un guide de vulgarisation ou un essai à comité de lecture. Quand la source donne une plage, la plage est conservée ; quand elle donne le résultat d’un seul essai, le texte le dit. Les dessins sont des schémas de principe.',
   },
 };
 
@@ -466,13 +464,14 @@ function confusionsSection() {
 
 function correctionsSection() {
   return h('section', { class: 'bt-section', 'aria-labelledby': 'bt-corr-h' },
-    h('h2', { id: 'bt-corr-h', text: L(STR.corrections) }),
-    h('p', { class: 'lead bt-lead' }, L(STR.correctionsLead)),
-    h('div', { class: 'bt-corr' }, ...CORRECTIONS.map((c, i) =>
-      h('article', { class: 'card bt-corr-item' },
-        h('h3', {}, h('span', { class: 'bt-corr-n', text: String(i + 1) }), L(c.title)),
-        h('p', { text: L(c.body) }),
-        c.src ? h('p', { class: 'bt-src' }, ...srcRefs(c.src)) : null))));
+    h('details', { class: 'bt-corrections' },
+      h('summary', {}, h('h2', { id: 'bt-corr-h', text: L(STR.corrections) })),
+      h('p', { class: 'lead bt-lead' }, L(STR.correctionsLead)),
+      h('div', { class: 'bt-corr' }, ...CORRECTIONS.map((c, i) =>
+        h('article', { class: 'card bt-corr-item' },
+          h('h3', {}, h('span', { class: 'bt-corr-n', text: String(i + 1) }), L(c.title)),
+          h('p', { text: L(c.body) }),
+          c.src ? h('p', { class: 'bt-src' }, ...srcRefs(c.src)) : null)))));
 }
 
 function sourcesSection() {

@@ -464,9 +464,9 @@ export function mount(panel) {
 
   panel.replaceChildren(
     h('header', { class: 'fv-head' }, h('h1', {}, L(STR.title)), h('p', { class: 'lead' }, L(STR.lead))),
-    table,
+    h('div', { class: 'fv-table-wrap', tabindex: '0' }, table),
     h('p', { class: 'lead fv-terms-lead' }, L(STR.termsLead)),
-    h('div', { class: 'fv-table-wrap' }, terms),
+    h('div', { class: 'fv-table-wrap', tabindex: '0' }, terms),
     ...CATS.map(catSection),
     h('footer', { class: 'fv-sources' }, h('h2', {}, L(STR.sources)), list()),
   );

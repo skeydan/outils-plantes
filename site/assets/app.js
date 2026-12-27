@@ -40,8 +40,8 @@ const DICT = {
   'shell.loading': { en: 'Loading…', fr: 'Chargement…' },
   'shell.failed': { en: 'This tab could not be loaded. Reload the page to try again.', fr: 'Cet onglet n’a pas pu être chargé. Rechargez la page pour réessayer.' },
   footer: {
-    en: 'Independent personal project, no tracking. Texts and drawings are original; facts come from the sources listed at the bottom of each tab.',
-    fr: 'Projet personnel indépendant, sans pistage. Textes et dessins originaux ; les faits viennent des sources citées en bas de chaque onglet.',
+    en: 'No tracking. Facts come from the sources listed at the bottom of each tab.',
+    fr: 'Sans pistage. Les faits viennent des sources citées en bas de chaque onglet.',
   },
 };
 const say = (k) => DICT[k][lang()] ?? DICT[k].en;

@@ -12,6 +12,7 @@
 /* The five-column vocabulary table is wide: scroll it on a phone rather than
    squeezing the German terms into unreadable columns. */
 .fv-table-wrap { margin: 0 0 2rem; overflow-x: auto; overscroll-behavior-x: contain; }
+.fv-table-wrap > .fv-table { margin-bottom: 0; }
 .fv-terms { min-width: 620px; margin-bottom: 0; }
 .fv-terms tbody th { white-space: normal; }
 .fv-terms td:first-of-type, .fv-terms td:nth-of-type(2) { white-space: normal; }
@@ -21,7 +22,14 @@
 .fv-cat { margin: 2.5rem 0; padding-top: 1rem; border-top: 1px solid var(--hairline); scroll-margin-top: 5rem; }
 .fv-cat-title { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .fv-cat-grid { display: grid; grid-template-columns: minmax(320px, 26rem) 1fr; gap: 1.5rem; align-items: start; }
-@media (max-width: 780px) { .fv-cat-grid { grid-template-columns: 1fr; } }
+@media (max-width: 780px) {
+  .fv-cat-grid { grid-template-columns: minmax(0, 1fr); }
+  .fv-table:not(.fv-terms) { min-width: 44rem; table-layout: fixed; }
+  .fv-table:not(.fv-terms) tbody th { white-space: normal; }
+  .fv-table:not(.fv-terms) :is(th, td):nth-child(1) { width: 34%; }
+  .fv-table:not(.fv-terms) :is(th, td):nth-child(2) { width: 36%; }
+  .fv-table:not(.fv-terms) :is(th, td):nth-child(3) { width: 30%; }
+}
 
 .fv-fig { margin: 0; }
 .fv-fig figcaption { font-size: .85rem; color: var(--muted); margin-bottom: .4rem; }
@@ -61,3 +69,4 @@
 a.fv-link { color: var(--green); }
 .fv-src { font-size: .82rem; color: var(--muted); margin-top: .8rem; }
 .fv-sources { margin-top: 3rem; border-top: 1px solid var(--hairline); padding-top: 1rem; }
+.fv-sources li, .fv-sources a { overflow-wrap: anywhere; }

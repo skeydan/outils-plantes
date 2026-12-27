@@ -85,8 +85,8 @@ export const SPECIES_LINKS = {
   'paulownia-elongata': { germination: 'paulownia-elongata' },
   'valeriana-officinalis': { germination: 'valeriana-officinalis' },
   'selenicereus-costaricensis': { seeds: 'selenicereus-costaricensis', germination: 'selenicereus-costaricensis', bouturage: 'selenicereus-costaricensis' },
-  'selenicereus-megalanthus': { seeds: 'selenicereus-megalanthus' },
-  'selenicereus-monacanthus': { seeds: 'selenicereus-monacanthus' },
+  'selenicereus-megalanthus': { seeds: 'selenicereus-megalanthus', germination: 'selenicereus-megalanthus' },
+  'selenicereus-monacanthus': { seeds: 'selenicereus-monacanthus', germination: 'selenicereus-monacanthus' },
   'selenicereus-undatus': {
     seeds: 'selenicereus-undatus',
     germination: 'selenicereus-undatus',

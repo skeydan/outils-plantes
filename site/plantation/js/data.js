@@ -1,8 +1,10 @@
-// Plantation data. Every factual statement carries source ids. `status`
-// distinguishes a regional reference, a general source, a supplier's
-// recommendation, and information that was not found in the consulted
-// documents. No missing value is filled by inference.
+// Canonical Plantation facts. Each subject appears once; the discussion file
+// links back to these records instead of repeating their numbers. `aliases`
+// keeps old deep links working after a small number of explicit merges.
 const b = (fr, en) => ({ fr, en });
+const f = (id, frLabel, enLabel, status, fr, en, src) => ({
+  id, label: b(frLabel, enLabel), status, text: b(fr, en), src,
+});
 
 export const SPECIES = [
   {
@@ -11,99 +13,40 @@ export const SPECIES = [
     taxonomyId: 'prunus-dulcis',
     common: b('Amandier', 'Almond'),
     summary: b(
-      'Repères pour un verger conventionnel en Occitanie : sol, implantation, densité et conduite. Ce sont des références de verger, pas des distances de jardin.',
-      'Reference points for a conventional orchard in Occitania: soil, establishment, density and training. These are orchard references, not garden spacings.'
+      'Repères de verger en Occitanie, en culture conventionnelle et biologique : sol, implantation, densité et conduite.',
+      'Orchard reference points in Occitania, for conventional and organic systems: soil, establishment, density and training.'
     ),
+    aliases: { spacing: 'density' },
     facts: [
-      {
-        id: 'soil',
-        label: b('Sol et drainage', 'Soil and drainage'),
-        status: 'regional',
-        text: b(
-          'La Chambre régionale d’Occitanie privilégie les sols drainants, profonds, meubles, caillouteux et légers, plats ou en coteau, avec une pente maximale de 10 % pour l’entretien et la récolte mécanique. Elle préfère un pH neutre ou alcalin (7 à 8,5) et déconseille les sols acides sans correction.',
-          'The Occitanie regional chamber favours well-drained, deep, loose, stony and light soils, on level ground or slopes, with a maximum slope of 10% for maintenance and mechanical harvest. It prefers neutral to alkaline pH (7–8.5) and advises against acid soils without correction.'
-        ),
-        src: ['occitanie-amandier'],
-      },
-      {
-        id: 'climate',
-        label: b('Climat et altitude', 'Climate and altitude'),
-        status: 'regional',
-        text: b(
-          'Les brochures Occitanie décrivent l’amandier comme adapté au climat méditerranéen. La version biologique signale un risque de gel sur fleur et juge la plantation au-delà de 450 m trop risquée ; ce repère ne vaut pas certification pour Pouzols-Minervois.',
-          'The Occitanie brochures describe almond as suited to a Mediterranean climate. The organic brochure warns of spring frost damage and considers planting above 450 m too risky; this is not a certification for Pouzols-Minervois.'
-        ),
-        src: ['occitanie-amandier', 'bio-occitanie-amandier'],
-      },
-      {
-        id: 'amendments',
-        label: b('Préparation et amendements', 'Preparation and amendments'),
-        status: 'regional',
-        text: b(
-          'Avant la plantation, la brochure recommande un sous-solage croisé à 40–60 cm ou un défonçage à 40 cm pendant l’automne précédent, puis une analyse de sol pour définir la fumure de fond. Le fumier est facultatif mais conseillé : 20–25 t/ha localisés sur une bande de 2 m, ou 40–50 t/ha en plein, enfouis sur 10 cm. Ces doses sont celles du protocole Occitanie, pas une prescription pour toute parcelle.',
-          'Before planting, the brochure recommends cross subsoiling at 40–60 cm or deep loosening at 40 cm in the previous autumn, followed by a soil analysis to determine basal fertilization. Manure is optional but recommended: 20–25 t/ha localized on a 2 m band, or 40–50 t/ha broadcast, incorporated to 10 cm. These are Occitanie protocol rates, not a prescription for every plot.'
-        ),
-        src: ['occitanie-amandier'],
-      },
-      {
-        id: 'date',
-        label: b('Date de plantation', 'Planting date'),
-        status: 'regional',
-        text: b(
-          'Plantation en janvier/février dans le protocole Occitanie. Les plants sont commandés un an à l’avance auprès d’un pépiniériste professionnel ; le plant est un scion d’un an rabattu au moment de la plantation.',
-          'Planting in January/February in the Occitanie protocol. Plants are ordered one year in advance from a professional nursery; the plant is a one-year scion cut back at planting.'
-        ),
-        src: ['occitanie-amandier'],
-      },
-      {
-        id: 'density',
-        label: b('Plants par hectare', 'Plants per hectare'),
-        status: 'regional',
-        text: b(
-          'Verger de basse densité : 238 à 280 arbres/ha ; la brochure mentionne aussi une densité moyenne de 250 arbres/ha. Ce chiffre concerne des vergers conventionnels adaptés à la récolte mécanique, pas un verger familial.',
-          'Low-density orchard: 238–280 trees/ha; the brochure also gives an average density of 250 trees/ha. This concerns conventional orchards adapted to mechanical harvest, not a family orchard.'
-        ),
-        src: ['occitanie-amandier'],
-      },
-      {
-        id: 'spacing',
-        label: b('Espacement', 'Spacing'),
-        status: 'regional',
-        text: b(
-          'Écartement entre rangs : 6–7 m ; écartement entre arbres : 6–7 m. Le protocole précise 6 m entre arbres pour obtenir 280 arbres/ha. Conduite en gobelet haut pour une récolte mécanique à la corolle.',
-          'Row spacing: 6–7 m; in-row spacing: 6–7 m. The protocol specifies 6 m between trees for 280 trees/ha. Training as a high goblet for mechanical corolla harvest.'
-        ),
-        src: ['occitanie-amandier'],
-      },
-      {
-        id: 'size',
-        label: b('Taille et port', 'Pruning and habit'),
-        status: 'regional',
-        text: b(
-          'Taille de formation en 3–4 ans et taille de fructification légère chaque année en hiver. La brochure déconseille un élagage sévère pour renouveler un arbre qui dépérit.',
-          'Formation pruning over 3–4 years and light fruiting pruning every winter. The brochure advises against severe pruning to rejuvenate a declining tree.'
-        ),
-        src: ['occitanie-amandier'],
-      },
-      {
-        id: 'water',
-        label: b('Eau', 'Water'),
-        status: 'regional',
-        text: b(
-          'L’irrigation est fortement recommandée, voire indispensable pour la régularité du rendement ; micro-aspersion ou goutte-à-goutte sont privilégiés. À la plantation, la brochure donne environ 25 litres par arbre, à renouveler en l’absence de pluie 15 jours plus tard.',
-          'Irrigation is strongly recommended, and often indispensable for regular yields; micro-sprinklers or drip are preferred. At planting, the brochure gives about 25 litres per tree, repeated after 15 days if there is no rain.'
-        ),
-        src: ['occitanie-amandier'],
-      },
+      f('soil', 'Sol et drainage', 'Soil and drainage', 'regional',
+        'Les références Occitanie 2021 (conventionnel) et 2017 (biologique) recommandent des sols drainants, profonds, meubles, caillouteux et légers, plats ou en coteau, avec une pente maximale de 10 % pour l’entretien et la récolte mécanique. Le pH visé est neutre ou alcalin, de 7 à 8,5 ; les sols acides sont déconseillés sans correction.',
+        'The 2021 conventional and 2017 organic Occitanie references recommend well-drained, deep, loose, stony and light soils, on level ground or slopes, with a maximum slope of 10% for maintenance and mechanical harvest. The target pH is neutral to alkaline, 7–8.5; acid soils are advised against without correction.',
+        ['occitanie-amandier', 'bio-occitanie-amandier']),
+      f('climate', 'Climat et altitude', 'Climate and altitude', 'regional',
+        'Les deux brochures décrivent l’amandier comme adapté au climat méditerranéen et signalent un risque de gel sur fleur. La version biologique juge la plantation au-delà de 450 m trop risquée.',
+        'Both brochures describe almond as suited to a Mediterranean climate and warn of frost damage to flowers. The organic version considers planting above 450 m too risky.',
+        ['occitanie-amandier', 'bio-occitanie-amandier']),
+      f('amendments', 'Préparation et amendements', 'Preparation and amendments', 'regional',
+        'Conventionnel 2021 : sous-solage croisé à 40–60 cm ou défonçage à 40 cm pendant l’automne précédent, puis analyse de sol pour définir la fumure de fond. Fumier facultatif mais conseillé : 20–25 t/ha localisés sur une bande de 2 m, ou 40–50 t/ha en plein, enfouis sur 10 cm. Biologique 2017 : compost incorporé et, la première année, un engrais N-P-K 30-30-0 à une dose moyenne de 30 unités/ha, modulable selon l’analyse de sol.',
+        'Conventional 2021: cross subsoiling at 40–60 cm or deep loosening at 40 cm in the previous autumn, then soil analysis to determine basal fertilization. Optional but advised manure: 20–25 t/ha localized on a 2 m band, or 40–50 t/ha broadcast, incorporated to 10 cm. Organic 2017: incorporated compost and, in year one, a 30-30-0 N-P-K fertilizer at an average of 30 units/ha, adjusted by soil analysis.',
+        ['occitanie-amandier', 'bio-occitanie-amandier']),
+      f('date', 'Date de plantation et matériel', 'Planting date and material', 'regional',
+        'Le protocole conventionnel 2021 indique janvier/février ; les plants sont commandés un an à l’avance auprès d’un pépiniériste professionnel et le plant est un scion d’un an rabattu à la plantation. Le protocole biologique 2017 indique généralement février ou avril lorsque les plants sont livrés en pots.',
+        'The 2021 conventional protocol says January/February; plants are ordered one year in advance from a professional nursery and the plant is a one-year scion cut back at planting. The 2017 organic protocol generally says February or April when plants are supplied in pots.',
+        ['occitanie-amandier', 'bio-occitanie-amandier']),
+      f('density', 'Densité et espacement', 'Density and spacing', 'regional',
+        'Conventionnel 2021 : 238–280 arbres/ha, avec une moyenne de 250 ; rangs à 6–7 m et arbres à 6–7 m, avec 6 m entre arbres pour obtenir 280 arbres/ha. Biologique 2017 : 238–333 arbres/ha, également avec une moyenne de 250 ; rangs à 6–7 m et 5–6 m entre arbres.',
+        'Conventional 2021: 238–280 trees/ha, with an average of 250; rows 6–7 m apart and trees 6–7 m apart, with 6 m between trees for 280 trees/ha. Organic 2017: 238–333 trees/ha, also averaging 250; rows 6–7 m apart and 5–6 m between trees.',
+        ['occitanie-amandier', 'bio-occitanie-amandier']),
+      f('size', 'Taille et port', 'Pruning and habit', 'regional',
+        'Les deux références partagent une taille de formation en 3–4 ans et une taille de fructification légère chaque hiver. Le conventionnel déconseille un élagage sévère pour renouveler un arbre qui dépérit et présente la conduite en gobelet haut pour une récolte mécanique à la corolle. Le biologique ajoute l’élimination des gourmands en fin de printemps et une restructuration possible vers la 14–15e feuille.',
+        'Both references share formation pruning over 3–4 years and light fruiting pruning every winter. The conventional reference advises against severe pruning to rejuvenate a declining tree and presents high-goblet training for mechanical corolla harvest. The organic reference adds late-spring sucker removal and possible restructuring around leaf 14–15.',
+        ['occitanie-amandier', 'bio-occitanie-amandier']),
+      f('water', 'Eau et irrigation', 'Water and irrigation', 'regional',
+        'Les deux documents donnent environ 25 litres par arbre à la plantation, à renouveler après 15 jours sans pluie. L’irrigation est fortement recommandée, voire indispensable pour la régularité du rendement : micro-aspersion ou goutte-à-goutte dans le conventionnel, micro-aspersion privilégiée dans le biologique, qui estime aussi les besoins d’un hectare à environ 300 mm d’eau/an.',
+        'Both documents give about 25 litres per tree at planting, repeated after 15 days without rain. Irrigation is strongly recommended, and often indispensable for regular yields: micro-sprinklers or drip in the conventional reference, preferred micro-sprinklers in the organic reference, which also estimates one hectare’s needs at about 300 mm of water/year.',
+        ['occitanie-amandier', 'bio-occitanie-amandier']),
     ],
-    region: {
-      title: b('Focus Aude / Pouzols-Minervois', 'Aude / Pouzols-Minervois focus'),
-      text: b(
-        'Les brochures sont des références Occitanie et citent la Chambre d’agriculture de l’Aude parmi leurs partenaires techniques. Elles ne donnent pas de recommandation propre à Pouzols-Minervois : vérifier localement l’altitude, l’exposition au gel et l’accès à l’irrigation avant d’implanter.',
-        'The brochures are Occitanie references and name the Aude chamber of agriculture among their technical partners. They do not give a Pouzols-Minervois-specific recommendation: check altitude, frost exposure and irrigation access locally before planting.'
-      ),
-      src: ['occitanie-amandier', 'bio-occitanie-amandier'],
-    },
   },
   {
     id: 'actinidia-deliciosa',
@@ -111,99 +54,67 @@ export const SPECIES = [
     taxonomyId: 'actinidia-deliciosa',
     common: b('Kiwi', 'Kiwifruit'),
     summary: b(
-      'Liane dioïque à palisser. Les sources donnent des fourchettes selon le système de culture ; les doses de fumier et les densités commerciales ne doivent pas être additionnées.',
-      'A dioecious vine to train on a support. Sources give ranges depending on the system; commercial densities and manure rates must not be added together.'
+      'Liane dioïque à palisser. Les faits sont répartis par source et par système de culture ; la discussion renvoie à ces fiches sans répéter les chiffres.',
+      'A dioecious vine to train on a support. Facts are organised by source and growing system; the discussion links to them without repeating the figures.'
     ),
     facts: [
-      {
-        id: 'soil',
-        label: b('Sol et drainage', 'Soil and drainage'),
-        status: 'general',
-        text: b(
-          'Le GAB/FRAB recommande de décompacter à 40 cm, de faire plusieurs faux semis et d’arracher les vivaces. La fiche Tarn-et-Garonne 2025 précise un sol profond, bien drainé, riche en matière organique, à pH 6–6,5, en évitant les sols calcaires ou trop compacts. Ce sont des références de verger, pas une analyse de la parcelle.',
-          'GAB/FRAB recommends decompaction to 40 cm, several false seedbeds and removal of perennial weeds. The 2025 Tarn-et-Garonne sheet specifies a deep, well-drained soil rich in organic matter, at pH 6–6.5, avoiding calcareous or too-compact soils. These are orchard references, not an analysis of the plot.'
-        ),
-        src: ['gab-kiwi', 'tarn-et-garonne-kiwi'],
-      },
-      {
-        id: 'amendments',
-        label: b('Amendements et fumure', 'Amendments and fertility'),
-        status: 'general',
-        text: b(
-          'Le GAB/FRAB donne 50–100 t/ha de compost mûr à la plantation, puis en moyenne 30 t/ha de compost de fumier à l’automne. Tarn-et-Garonne 2025 propose au minimum 40 t/ha de fumier bovin composté localisé sur le rang ; Nouvelle-Aquitaine 2021 place les plants dans des trous de 30–40 cm sur une couche de fumure. Kiwiverse indique 15 kg de compost mûr par plante dans les 20 premiers cm. Ce sont des systèmes différents : ne pas additionner les doses et faire valider la fumure par une analyse de sol.',
-          'The GAB/FRAB protocol gives 50–100 t/ha of mature compost at planting, then on average 30 t/ha of manure compost in autumn. Tarn-et-Garonne 2025 proposes at least 40 t/ha of composted bovine manure localized on the row; Nouvelle-Aquitaine 2021 places plants in 30–40 cm holes over a fertility layer. Kiwiverse instead gives 15 kg of mature compost per plant in the top 20 cm. These are different systems: do not add the rates and have fertility checked by a soil analysis.'
-        ),
-        src: ['gab-kiwi', 'kiwiverse-calendar', 'tarn-et-garonne-kiwi', 'nouvelle-aquitaine-kiwi'],
-      },
-      {
-        id: 'date',
-        label: b('Date de plantation', 'Planting date'),
-        status: 'general',
-        text: b(
-          'Nouvelle-Aquitaine 2021 situe la plantation de la fin de l’année à mars-avril selon le matériel végétal choisi. Kiwiverse indique automne ou printemps selon le matériel ; la fiche GAB/FRAB consultée ne donne pas de date. Ce sont des repères de verger, pas une règle propre à l’Aude.',
-          'Nouvelle-Aquitaine 2021 places planting from late in the year to March–April depending on the plant material chosen. Kiwiverse indicates autumn or spring depending on the material; the consulted GAB/FRAB sheet gives no date. These are orchard references, not an Aude-specific rule.'
-        ),
-        src: ['kiwiverse-calendar', 'gab-kiwi', 'nouvelle-aquitaine-kiwi'],
-      },
-      {
-        id: 'density',
-        label: b('Plants par hectare', 'Plants per hectare'),
-        status: 'general',
-        text: b(
-          'Kiwiverse annonce 300–800 pieds femelles/ha, avec 1 mâle pour 5–8 femelles. Nouvelle-Aquitaine 2021 donne environ 2 000 plants/ha et une pergola généralement à 6 × 6 m ; le GAB/FRAB donne d’autres distances et 20–25 % de mâles. Ces sources décrivent des systèmes de verger différents : ne pas en déduire une densité unique pour Pouzols.',
-          'Kiwiverse states 300–800 female vines/ha, with 1 male for 5–8 females. Nouvelle-Aquitaine 2021 gives about 2,000 plants/ha and a pergola generally at 6 × 6 m; GAB/FRAB gives other distances and 20–25% males. These sources describe different orchard systems: do not derive one density for Pouzols.'
-        ),
-        src: ['kiwiverse-calendar', 'gab-kiwi', 'nouvelle-aquitaine-kiwi'],
-      },
-      {
-        id: 'spacing',
-        label: b('Espacement et palissage', 'Spacing and support'),
-        status: 'general',
-        text: b(
-          'GAB/FRAB : 5–6 m entre rangs et 3–6 m sur la ligne selon le palissage ; en T-bar, 5 m entre rangs et 3–5 m sur le rang ; en pergola, 6 × 6 m. Nouvelle-Aquitaine 2021 confirme une pergola généralement à 6 × 6 m, avec des tournières d’au moins 7 m ; Kiwiverse donne 2,5–6 m sur le rang et 4–6 m entre rangs. Le choix dépend du support et de la récolte.',
-          'GAB/FRAB: 5–6 m between rows and 3–6 m in the row depending on the support; T-bar, 5 m between rows and 3–5 m in the row; pergola, 6 × 6 m. Nouvelle-Aquitaine 2021 confirms a pergola generally at 6 × 6 m, with turning areas of at least 7 m; Kiwiverse gives 2.5–6 m in the row and 4–6 m between rows. The choice depends on the support and harvest system.'
-        ),
-        src: ['gab-kiwi', 'kiwiverse-calendar', 'nouvelle-aquitaine-kiwi'],
-      },
-      {
-        id: 'sex',
-        label: b('Mâles et femelles', 'Male and female vines'),
-        status: 'general',
-        text: b(
-          'Actinidia deliciosa est dioïque : il faut des plants mâles et femelles pour les variétés non autofertiles. GAB/FRAB recommande 20–25 % de mâles ; Tarn-et-Garonne 2025 donne 1 mâle pour 6 femelles pour Hayward ; Nouvelle-Aquitaine 2021 donne 1 mâle pour 7 à 10 femelles ; Kiwiverse donne 1 pour 5–8. Les ratios ne sont pas identiques : choisir avec le conseiller et la variété.',
-          'Actinidia deliciosa is dioecious: male and female vines are needed for non-self-fertile varieties. GAB/FRAB recommends 20–25% males; Tarn-et-Garonne 2025 gives 1 male for 6 females for Hayward; Nouvelle-Aquitaine 2021 gives 1 male for 7–10 females; Kiwiverse gives 1 for 5–8. The ratios differ: choose with a local adviser and the variety.'
-        ),
-        src: ['gab-kiwi', 'kiwiverse-calendar', 'tarn-et-garonne-kiwi', 'nouvelle-aquitaine-kiwi'],
-      },
-      {
-        id: 'size',
-        label: b('Taille et conduite', 'Pruning and training'),
-        status: 'general',
-        text: b(
-          'Former une charpente sur arceau, tonnelle, pergola ou fil. Le GAB/FRAB recommande de renouveler les pousses latérales en hiver en conservant 3–4 latérales par mètre, de pincer en été, et de raccourcir les pousses vigoureuses à 50–60 cm ; le pied mâle peut être taillé sévèrement après floraison.',
-          'Form a framework on an arch, pergola, trellis or wires. GAB/FRAB recommends renewing lateral shoots in winter while keeping 3–4 laterals per metre, pinching in summer, and cutting vigorous shoots back to 50–60 cm; the male vine can be severely pruned after flowering.'
-        ),
-        src: ['gab-kiwi'],
-      },
-      {
-        id: 'labor',
-        label: b('Temps de plantation : main-d’œuvre et mécanisation', 'Planting time: labour and mechanisation'),
-        status: 'regional',
-        text: b(
-          'La plaquette Tarn-et-Garonne 2023 (fiche kiwi T-bar, 5 × 2,5 m, 800 plants/ha) chiffre chaque poste en heures de main-d’œuvre et en heures de mécanisation séparées. Poste « Plantation » : 54 h de main-d’œuvre/ha et 0 h de mécanisation — jalonnage et tuteurage 10 h, plantation (trous + plants) 36 h, protection des troncs 8 h : la plantation y est comptée comme du travail manuel. Des heures machine sont comptées sur d’autres postes : piquets 53 h de MO + 8 h de mécanisation/ha, T-bar 88 h de MO, fils de fer 50 h de MO + 2 h de mécanisation, goutte-à-goutte 40 h de MO, installation d’irrigation 60 h de MO + 12 h de mécanisation. Ce sont les temps d’un verger type de 1 ha du Sud-Ouest, pas un chronométrage de Pouzols.',
-          'The 2023 Tarn-et-Garonne cost sheet (kiwi T-bar fiche, 5 × 2.5 m, 800 plants/ha) gives each item in separate labour hours and mechanisation hours. “Planting” item: 54 labour hours/ha and 0 mechanisation hours — staking and tutoring 10 h, planting (holes + plants) 36 h, trunk protection 8 h: planting is counted there as manual work. Machine hours are counted on other items: stakes 53 h labour + 8 h mechanisation/ha, T-bar 88 h labour, wires 50 h labour + 2 h mechanisation, drip irrigation 40 h labour, irrigation installation 60 h labour + 12 h mechanisation. These are the times of a 1 ha model orchard in the South-West, not a timing of Pouzols.'
-        ),
-        src: ['tarn-et-garonne-couts-2023'],
-      },
+      f('soil', 'Sol et préparation', 'Soil and preparation', 'general',
+        'GAB/FRAB : sol filtrant et profond, pH neutre à légèrement acide, décompactage à 40 cm, plusieurs faux semis et arrachage des vivaces. Tarn-et-Garonne 2025 : sol profond, bien drainé, riche en matière organique, pH 6–6,5, en évitant les sols calcaires ou trop compacts. Nouvelle-Aquitaine 2021 : pH neutre à légèrement acide, calcaire actif limité à 4–5 %, décompactage jusqu’à 1 m et buttes de 40–50 cm.',
+        'GAB/FRAB: filtering, deep soil, neutral to slightly acidic pH, decompaction to 40 cm, several false seedbeds and perennial-weed removal. Tarn-et-Garonne 2025: deep, well-drained soil rich in organic matter, pH 6–6.5, avoiding calcareous or compacted soils. Nouvelle-Aquitaine 2021: neutral to slightly acidic pH, active lime limited to 4–5%, decompaction up to 1 m and 40–50 cm beds.',
+        ['gab-kiwi', 'tarn-et-garonne-kiwi', 'nouvelle-aquitaine-kiwi']),
+      f('amendments', 'Fumure — références techniques', 'Fertility — technical references', 'general',
+        'GAB/FRAB : 50–100 t/ha de compost mûr à la plantation, puis en moyenne 30 t/ha de compost de fumier à l’automne. Tarn-et-Garonne 2025 : au minimum 40 t/ha de fumier bovin composté localisé sur le rang. Nouvelle-Aquitaine 2021 : trous de 30–40 cm sur une couche de fumure, 50–100 t/ha de compost, au maximum 30 t/ha à l’automne et environ 150 unités d’azote/ha/an.',
+        'GAB/FRAB: 50–100 t/ha of mature compost at planting, then on average 30 t/ha of manure compost in autumn. Tarn-et-Garonne 2025: at least 40 t/ha of composted bovine manure localized on the row. Nouvelle-Aquitaine 2021: 30–40 cm holes over a fertility layer, 50–100 t/ha of compost, at most 30 t/ha in autumn and about 150 units of nitrogen/ha/year.',
+        ['gab-kiwi', 'tarn-et-garonne-kiwi', 'nouvelle-aquitaine-kiwi']),
+      f('amendments-kiwiverse', 'Fumure Kiwiverse — plantation et jeunes plants', 'Kiwiverse fertility — planting and young vines', 'general',
+        'Avant plantation, Kiwiverse indique 50–100 t/ha de compost mûr ajustés selon les analyses de sol, du compost ou du fumier bovin desséché, et de la poudre de corne ou d’os comme apports rapides de N et P. Son calendrier donne aussi 15 kg de compost mûr par plante dans les 20 premiers cm. Pour les jeunes plants : compost bien mûr au printemps dès mars, puis 640 kg/ha d’engrais UAB 6-3-3 début avril.',
+        'Before planting, Kiwiverse gives 50–100 t/ha of mature compost adjusted by soil analyses, compost or dried bovine manure, and horn or bone meal as rapid N and P inputs. Its calendar also gives 15 kg of mature compost per plant in the top 20 cm. For young vines: well-matured compost in spring from March, then 640 kg/ha of UAB 6-3-3 fertilizer in early April.',
+        ['kiwiverse-fertilization', 'kiwiverse-calendar']),
+      f('fertilization-production', 'Fumure Kiwiverse — production', 'Kiwiverse fertility — production', 'general',
+        'Pour les plants adultes, la page de fertilisation indique 150 unités d’azote/ha/an réparties : compost en automne, engrais organique mi-mars et UAB 6-4-3 à 1 000 kg/ha fin mai. Le calendrier Kiwiverse donne aussi 30 t/ha de compost à l’automne et un engrais au printemps avant le débourrement et juste avant la floraison. La page attribue à P la nouaison et la croissance des fruits, à K le taux de sucre et la fermeté, et à Ca la fermeté et la stabilisation du pH. Un excès de N favorise la végétation au détriment des fruits ; les apports sont ajustés par analyses de sol et de feuilles. La FAQ cite aussi guano, fientes de volailles, Patentkali (potasse et soufre) et des pulvérisations foliaires avant floraison pour corriger des carences.',
+        'For adult vines, the fertilization page gives 150 units of nitrogen/ha/year split between autumn compost, organic fertilizer in mid-March and UAB 6-4-3 at 1,000 kg/ha in late May. The Kiwiverse calendar also gives 30 t/ha of compost in autumn and fertilizer in spring before budbreak and just before flowering. The page attributes fruit set and growth to P, sugar content and firmness to K, and firmness and pH stabilisation to Ca. Excess N favours vegetation at the expense of fruit; inputs are adjusted by soil and leaf analyses. The FAQ also cites guano, poultry manure, Patentkali (potassium and sulfur) and pre-flowering foliar sprays to correct deficiencies.',
+        ['kiwiverse-fertilization', 'kiwiverse-calendar']),
+      f('green-manure', 'Engrais verts et couverts entre rangs', 'Green manures and cover crops between rows', 'general',
+        'Le calendrier Kiwiverse demande d’incorporer un engrais vert — luzerne, trèfle ou phacélie — avant la plantation. La page sur la pollinisation indique que ces trois cultures intermédiaires mellifères peuvent être cultivées entre les rangs. Elle propose aussi lavande, phacélie, trèfle ou sarrasin autour des parcelles, des haies de saule, aubépine ou noisetier, des bandes fleuries et des zones de nidification avec bois, pierres ou sable.',
+        'The Kiwiverse calendar calls for incorporating a green manure — alfalfa, clover or phacelia — before planting. Its pollination page says these three honey-producing cover crops can be grown between kiwifruit rows. It also suggests lavender, phacelia, clover or buckwheat around plots, willow, hawthorn or hazel hedges, flower strips and nesting areas with wood, stones or sand.',
+        ['kiwiverse-calendar', 'kiwiverse-pollination']),
+      f('date', 'Date de plantation', 'Planting date', 'general',
+        'Nouvelle-Aquitaine 2021 situe la plantation de la fin de l’année à mars-avril selon le matériel végétal. Kiwiverse indique automne ou printemps selon le matériel. La fiche GAB/FRAB consultée ne donne pas de date.',
+        'Nouvelle-Aquitaine 2021 places planting from late in the year to March–April depending on the plant material. Kiwiverse indicates autumn or spring depending on the material. The consulted GAB/FRAB sheet gives no date.',
+        ['kiwiverse-calendar', 'gab-kiwi', 'nouvelle-aquitaine-kiwi']),
+      f('density', 'Plants par hectare', 'Plants per hectare', 'general',
+        'Le calendrier Kiwiverse annonce 300–800 pieds femelles/ha et 100–160 pieds mâles/ha. Nouvelle-Aquitaine 2021 donne environ 2 000 plants/ha avec une pergola généralement à 6 × 6 m. La fiche de coûts Tarn-et-Garonne 2023 décrit un verger T-bar de 800 plants/ha à 5 × 2,5 m.',
+        'The Kiwiverse calendar gives 300–800 female vines/ha and 100–160 male vines/ha. Nouvelle-Aquitaine 2021 gives about 2,000 plants/ha with a pergola generally at 6 × 6 m. The 2023 Tarn-et-Garonne cost sheet describes an 800-plant/ha T-bar orchard at 5 × 2.5 m.',
+        ['kiwiverse-calendar', 'nouvelle-aquitaine-kiwi', 'tarn-et-garonne-couts-2023']),
+      f('spacing', 'Espacement et palissage', 'Spacing and support', 'general',
+        'GAB/FRAB : 5–6 m entre rangs et 3–6 m sur la ligne ; T-bar 5 × 3–5 m ; pergola 6 × 6 m. Tarn-et-Garonne 2025 : T-bar à 4,5 m (jusqu’à 5 m) entre rangs et 3 m (jusqu’à 4,5 m) sur le rang ; pergola à 4,5–5 m entre rangs avec plants tous les 3 m ou 1,5 m selon la charpentière. Nouvelle-Aquitaine 2021 : T-bar à 5 m d’inter-rang, pergola 6 × 6 m et tournières d’au moins 7 m. Kiwiverse : 2,5–6 m sur le rang et 4–6 m entre rangs ; T-bar à 5 m entre rangs avec poteaux de 2 m hors sol espacés de 3–5 m.',
+        'GAB/FRAB: 5–6 m between rows and 3–6 m in the row; T-bar 5 × 3–5 m; pergola 6 × 6 m. Tarn-et-Garonne 2025: T-bar rows 4.5 m (up to 5 m) apart and plants 3 m (up to 4.5 m) apart; pergola rows 4.5–5 m apart with plants every 3 m or 1.5 m depending on the framework. Nouvelle-Aquitaine 2021: T-bar at 5 m between rows, 6 × 6 m pergola and turning areas of at least 7 m. Kiwiverse: 2.5–6 m in the row and 4–6 m between rows; T-bar at 5 m between rows with 2 m above-ground posts spaced 3–5 m.',
+        ['gab-kiwi', 'tarn-et-garonne-kiwi', 'nouvelle-aquitaine-kiwi', 'kiwiverse-calendar']),
+      f('sex', 'Mâles, femelles et pollinisation', 'Male and female vines, pollination', 'general',
+        'Actinidia deliciosa est dioïque : les variétés non autofertiles demandent des plants mâles et femelles. GAB/FRAB recommande 20–25 % de mâles ; Tarn-et-Garonne 2025 donne 1 mâle pour 6 femelles pour Hayward ; Nouvelle-Aquitaine 2021 donne 1 pour 7–10, avec un autre passage à 1 pour 7 ; le calendrier Kiwiverse donne 1 pour 5–8. La page Kiwiverse sur la pollinisation donne 1 mâle pour 5–7 femelles, placés au centre ou à proximité immédiate, à environ 2 m d’espacement.',
+        'Actinidia deliciosa is dioecious: non-self-fertile varieties need male and female vines. GAB/FRAB recommends 20–25% males; Tarn-et-Garonne 2025 gives 1 male for 6 females for Hayward; Nouvelle-Aquitaine 2021 gives 1 for 7–10, with another passage at 1 for 7; the Kiwiverse calendar gives 1 for 5–8. The Kiwiverse pollination page gives 1 male for 5–7 females, placed centrally or nearby, about 2 m apart.',
+        ['gab-kiwi', 'tarn-et-garonne-kiwi', 'nouvelle-aquitaine-kiwi', 'kiwiverse-calendar', 'kiwiverse-pollination']),
+      f('pollinators', 'Pollinisateurs et aménagement', 'Pollinators and habitat', 'general',
+        'Kiwiverse indique 3–4 ruches par acre ou 7–8 ruches/ha, avec bourdons et insectes sauvages en complément ; il signale l’absence de nectar dans les fleurs de kiwi. La pollinisation manuelle se fait en deux passages à des moments différents, et la page donne une viabilité du pollen mâle maximale 2–3 jours après l’ouverture. Les couverts mellifères et habitats sont détaillés dans le fait « Engrais verts et couverts entre rangs ».',
+        'Kiwiverse gives 3–4 hives per acre or 7–8 hives/ha, with bumblebees and wild insects as complements; it notes the absence of nectar in kiwifruit flowers. Hand pollination uses two passes at different times, and the page gives maximum male-pollen viability 2–3 days after opening. Honey-producing covers and habitats are detailed in the “Green manures and cover crops between rows” fact.',
+        ['kiwiverse-pollination', 'kiwiverse-calendar']),
+      f('size', 'Taille et conduite', 'Pruning and training', 'general',
+        'GAB/FRAB : charpente sur arceau, tonnelle, pergola ou fil ; renouvellement hivernal en gardant 3–4 latérales/m, pincement en été, pousses vigoureuses raccourcies à 50–60 cm ; le mâle peut être taillé sévèrement après floraison. Nouvelle-Aquitaine 2021 : taille d’hiver de décembre à février et taille d’été de juin à septembre, avec les 6 premiers bourgeons fructifères. Kiwiverse : tige principale à 30 cm la première année, pousses à 50 cm la deuxième, charpentières à 50 cm avec 4–5 bourgeons la troisième. Tarn-et-Garonne signale la technicité des tailles d’hiver et en vert sans reprendre ces consignes chiffrées.',
+        'GAB/FRAB: framework on an arch, pergola, trellis or wires; winter renewal keeping 3–4 laterals/m, summer pinching, vigorous shoots cut to 50–60 cm; the male can be severely pruned after flowering. Nouvelle-Aquitaine 2021: winter pruning from December to February and summer pruning from June to September, mentioning the first six fruitful buds. Kiwiverse: main stem to 30 cm in year one, shoots to 50 cm in year two, framework to 50 cm with 4–5 buds in year three. Tarn-et-Garonne flags the technical need for winter and green pruning without repeating those numerical instructions.',
+        ['gab-kiwi', 'nouvelle-aquitaine-kiwi', 'kiwiverse-calendar', 'tarn-et-garonne-kiwi']),
+      f('water', 'Eau et irrigation', 'Water and irrigation', 'general',
+        'GAB/FRAB indique des besoins égaux ou supérieurs de 20 % à l’ETP pendant les six semaines après floraison. Tarn-et-Garonne 2025 propose du goutte-à-goutte à 1,6 L/h tous les 30 cm ou de la micro-aspersion à 35–40 L/h entre plants. Nouvelle-Aquitaine 2021 prévoit un arrosage quotidien sur la jeune plantation et un réseau de 40 L/h. Kiwiverse indique d’abord un arrosage quotidien puis 5 L/semaine/plant d’avril à octobre sans pluie ; son calendrier précise une micro-aspersion sous frondaison.',
+        'GAB/FRAB indicates water needs equal to or 20% above ETP during the six weeks after flowering. Tarn-et-Garonne 2025 proposes drip at 1.6 L/h every 30 cm or micro-sprinklers at 35–40 L/h between plants. Nouvelle-Aquitaine 2021 provides daily watering on the young planting and a 40 L/h network. Kiwiverse first indicates daily watering then 5 L/week/plant from April to October without rain; its calendar specifies micro-sprinklers under the canopy.',
+        ['gab-kiwi', 'tarn-et-garonne-kiwi', 'nouvelle-aquitaine-kiwi', 'kiwiverse-calendar']),
+      f('labor', 'Temps de plantation : main-d’œuvre et mécanisation', 'Planting time: labour and mechanisation', 'regional',
+        'La plaquette Tarn-et-Garonne 2023 (kiwi T-bar, 5 × 2,5 m, 800 plants/ha) chiffre chaque poste séparément. Poste « Plantation » : 54 h de main-d’œuvre/ha et 0 h de mécanisation — jalonnage et tuteurage 10 h, plantation (trous + plants) 36 h, protection des troncs 8 h. Autres postes : piquets 53 h de MO + 8 h de mécanisation/ha, T-bar 88 h de MO, fils de fer 50 h de MO + 2 h de mécanisation, goutte-à-goutte 40 h de MO, installation d’irrigation 60 h de MO + 12 h de mécanisation. Il s’agit des temps d’un verger type de 1 ha du Sud-Ouest.',
+        'The 2023 Tarn-et-Garonne cost sheet (kiwi T-bar, 5 × 2.5 m, 800 plants/ha) prices each item separately. “Planting”: 54 labour hours/ha and 0 mechanisation hours — staking and tutoring 10 h, planting (holes + plants) 36 h, trunk protection 8 h. Other items: stakes 53 h labour + 8 h mechanisation/ha, T-bar 88 h labour, wires 50 h labour + 2 h mechanisation, drip irrigation 40 h labour, irrigation installation 60 h labour + 12 h mechanisation. These are times for a model 1 ha orchard in the South-West.',
+        ['tarn-et-garonne-couts-2023']),
+      f('organic-context', 'Contexte bio régional', 'Regional organic context', 'regional',
+        'La fiche Tarn-et-Garonne 2025 indique 0 % des surfaces AB + conversion dans l’Aude en 2024.',
+        'The 2025 Tarn-et-Garonne sheet reports 0% of organic plus conversion surfaces in Aude in 2024.',
+        ['tarn-et-garonne-kiwi']),
     ],
-    region: {
-      title: b('Focus Aude / Pouzols-Minervois', 'Aude / Pouzols-Minervois focus'),
-      text: b(
-        'Les sources GAB/FRAB sont bretonnes, celles de Tarn-et-Garonne et Nouvelle-Aquitaine sont régionales Sud-Ouest, et Kiwiverse est commerciale. La fiche Tarn-et-Garonne indique 0 % des surfaces AB+conversion en Aude en 2024, sans que cela constitue une recommandation ou une interdiction. Aucun protocole Aude/Pouzols-Minervois n’a été vérifié : gel, vent, eau et calcaire restent à évaluer localement.',
-        'GAB/FRAB sources are from Brittany, Tarn-et-Garonne and Nouvelle-Aquitaine sources are regional South-West references, and Kiwiverse is commercial. The Tarn-et-Garonne sheet reports 0% of organic+conversion surfaces in Aude in 2024, which is neither a recommendation nor a prohibition. No Aude/Pouzols-Minervois protocol has been verified: frost, wind, water and lime remain local checks.'
-      ),
-      src: ['gab-kiwi', 'kiwiverse-calendar', 'tarn-et-garonne-kiwi', 'nouvelle-aquitaine-kiwi'],
-    },
   },
   {
     id: 'hippophae-rhamnoides',
@@ -211,99 +122,60 @@ export const SPECIES = [
     taxonomyId: 'hippophae-rhamnoides',
     common: b('Argousier', 'Sea buckthorn'),
     summary: b(
-      'Arbuste dioïque, épineux et pionnier. Ecophytopic donne des exemples de densité en PACA, mais aucune densité ou aucun espacement de verger validé pour l’Aude.',
-      'A dioecious, thorny pioneer shrub. Ecophytopic gives PACA density examples, but no validated orchard density or spacing for Aude.'
+      'Arbuste dioïque, épineux et pionnier. Les sources générales, les exemples PACA et les fiches Bairiverse sont présentés avec leurs valeurs propres.',
+      'A dioecious, thorny pioneer shrub. General sources, PACA examples and Bairiverse sheets are presented with their own values.'
     ),
+    aliases: { spacing: 'density' },
     facts: [
-      {
-        id: 'soil',
-        label: b('Sol, exposition et drainage', 'Soil, exposure and drainage'),
-        status: 'general',
-        text: b(
-          'PFAF indique que l’argousier réussit sur la plupart des sols, même pauvres, s’ils ne sont pas trop secs ; il apprécie le plein soleil et supporte la sécheresse une fois établi. Ecophytopic précise un sol perméable et bien drainé, de n’importe quel pH, avec une préférence pour les sols sablonneux ou calcaires. Ses nodosités fixent l’azote atmosphérique ; ce ne sont pas des doses de fumure.',
-          'PFAF states that sea buckthorn grows in most soils, including poor ones, provided they are not too dry; it needs full sun and tolerates drought once established. Ecophytopic specifies a permeable, well-drained soil of any pH, preferring sandy or calcareous soils. Root nodules fix atmospheric nitrogen; this does not establish a fertilizer rate.'
-        ),
-        src: ['pfaf-argousier', 'ecophytopic-argousier'],
-      },
-      {
-        id: 'amendments',
-        label: b('Amendements', 'Amendments'),
-        status: 'gap',
-        text: b(
-          'Aucun dosage d’amendement ou de fumure n’a été vérifié dans PFAF ou dans la fiche Ecophytopic consultée. La fixation d’azote ne permet pas de déduire qu’il faille fertilier ou non : ne pas inventer de dose.',
-          'No amendment or fertilizer rate was verified in the consulted PFAF or Ecophytopic sources. Nitrogen fixation does not establish whether fertilizer is needed: do not invent a rate.'
-        ),
-        src: ['pfaf-argousier', 'ecophytopic-argousier'],
-      },
-      {
-        id: 'date',
-        label: b('Dates liées à la multiplication', 'Propagation dates'),
-        status: 'general',
-        text: b(
-          'PFAF indique un semis au printemps sous châssis, des plants à mettre en place définitive à la fin du printemps, des boutures de bois mi-aoûté en juin/juillet et des rejets à diviser en hiver. Ecophytopic recommande le bouturage pour garantir le sexe et indique un semis tôt au printemps après que les graines se sont flétries. Ce sont des dates de multiplication, pas une date de plantation de verger validée pour l’Aude.',
-          'PFAF gives spring sowing in a cold frame, planting out in late spring, half-ripe cuttings in June/July and division of suckers in winter. Ecophytopic recommends cuttings to guarantee sex and early spring sowing after the seeds have dried. These are propagation dates, not a validated orchard planting date for Aude.'
-        ),
-        src: ['pfaf-argousier', 'ecophytopic-argousier'],
-      },
-      {
-        id: 'density',
-        label: b('Plants par hectare', 'Plants per hectare'),
-        status: 'general',
-        text: b(
-          'Ecophytopic donne des exemples de plantations en PACA à 4 × 1,5 m ou 4 × 1 m, soit environ 1 666 à 2 500 plants/ha. Ce sont des exemples régionales, pas une densité Aude validée ; ne pas transposer les densités de l’amandier ou du kiwi.',
-          'Ecophytopic gives examples of PACA plantings at 4 × 1.5 m or 4 × 1 m, or about 1,666 to 2,500 plants/ha. These are regional examples, not a validated Aude density; do not transfer almond or kiwifruit densities.'
-        ),
-        src: ['ecophytopic-argousier'],
-      },
-      {
-        id: 'spacing',
-        label: b('Espacement', 'Spacing'),
-        status: 'general',
-        text: b(
-          'Les exemples Ecophytopic en PACA sont 4 × 1,5 m et 4 × 1 m. Ils tiennent compte du port buissonnant et des rejets, mais ne constituent pas un espacement validé pour l’Aude.',
-          'The Ecophytopic examples in PACA are 4 × 1.5 m and 4 × 1 m. They account for the bushy habit and suckers, but are not a validated spacing for Aude.'
-        ),
-        src: ['ecophytopic-argousier'],
-      },
-      {
-        id: 'sex',
-        label: b('Mâles et femelles', 'Male and female plants'),
-        status: 'general',
-        text: b(
-          'Ecophytopic précise que l’argousier est dioïque : prévoir 1 pied mâle pour 6 à 9 femelles, les mâles plutôt en pourtour de parcelle car la pollinisation se fait principalement par le vent. Des variétés autofertiles existent ; le bouturage est recommandé pour connaître le sexe du plant.',
-          'Ecophytopic specifies that sea buckthorn is dioecious: plan 1 male for 6–9 females, with males preferably around the plot edge because pollination is mainly by wind. Self-fertile varieties exist; cuttings are recommended to know the plant’s sex.'
-        ),
-        src: ['ecophytopic-argousier'],
-      },
-      {
-        id: 'supplier-plants',
-        label: b('Offre de plants identifiables', 'Identifiable plant offer'),
-        status: 'supplier',
-        text: b(
-          'La collection Bairiverse – Econome à Légumes propose des plants d’argousier bio en godet de 9 cm et identifie notamment des fiches Moldovia femelle et mâle, ainsi que Pollmix. Cela documente une offre commerciale de plants identifiables par variété ou sexe ; cela ne fournit ni densité ni protocole de plantation occitan.',
-          'The Bairiverse – Econome à Légumes collection offers organic sea buckthorn plants in 9 cm pots and identifies Moldovia female and male listings as well as Pollmix. This documents a commercial offer of plants identifiable by variety or sex; it provides neither an Occitanie density nor a planting protocol.'
-        ),
-        src: ['bairiverse-argousier'],
-      },
-      {
-        id: 'size',
-        label: b('Taille et port', 'Size and habit'),
-        status: 'general',
-        text: b(
-          'PFAF le décrit comme un arbuste décidu, épineux, dioïque et buissonnant, avec un système racinaire traçant et des rejets abondants. Ecophytopic indique un port général de 2–3 m, parfois jusqu’à 10 m, très épineux et touffu ; il recommande une taille légère en août sur le bois de deux ans. Les hauteurs sources ne sont pas harmonisées : ne pas retenir une valeur unique.',
-          'PFAF describes a deciduous, thorny, dioecious, bushy shrub with a suckering root system and abundant suckers. Ecophytopic gives a general habit of 2–3 m, sometimes up to 10 m, very thorny and bushy, and recommends light pruning in August on two-year-old wood. Source heights are not harmonized: do not retain one value.'
-        ),
-        src: ['pfaf-argousier', 'ecophytopic-argousier'],
-      },
+      f('soil', 'Sol, exposition et drainage', 'Soil, exposure and drainage', 'general',
+        'PFAF accepte la plupart des sols, même pauvres, s’ils ne sont pas trop secs, et cite des textures sableuses, limoneuses et argileuses avec pH faiblement acide, neutre ou basique. Ecophytopic demande un sol perméable et bien drainé, de tout pH, avec préférence pour les sols sablonneux ou calcaires. Bairiverse recommande plein soleil sans ombre, sols bien drainés de type loam sableux et plutôt pauvres, avec un pH optimal de 6 à 7. Les nodosités fixent l’azote atmosphérique.',
+        'PFAF accepts most soils, even poor ones, provided they are not too dry, and lists sandy, loamy and clay textures with mildly acidic, neutral or basic pH. Ecophytopic requires permeable, well-drained soil of any pH, preferring sandy or calcareous soils. Bairiverse recommends full sun without shade, well-drained sandy-loam and rather poor soils, with an optimal pH of 6–7. Root nodules fix atmospheric nitrogen.',
+        ['pfaf-argousier', 'ecophytopic-argousier', 'bairiverse-argousier']),
+      f('climate', 'Rusticité et climat', 'Hardiness and climate', 'general',
+        'PFAF indique une rusticité UK zone 3 et environ −25 °C. Ecophytopic indique −45 °C et une présence jusqu’à 1 800 m dans les Alpes. Bairiverse donne une tolérance de −43 °C à +40 °C, ainsi que la tolérance à la sécheresse et aux embruns.',
+        'PFAF gives UK hardiness zone 3 and about −25 °C. Ecophytopic gives −45 °C and presence up to 1,800 m in the Alps. Bairiverse gives tolerance from −43 °C to +40 °C, plus drought and sea-spray tolerance.',
+        ['pfaf-argousier', 'ecophytopic-argousier', 'bairiverse-argousier']),
+      f('amendments', 'Amendements et fumure', 'Amendments and fertilizer', 'gap',
+        'Aucun dosage d’amendement ou de fumure n’a été vérifié dans PFAF, Ecophytopic ou la collection Bairiverse consultée. La fixation d’azote par les nodosités ne donne pas une dose de fertilisation.',
+        'No amendment or fertilizer rate was verified in the consulted PFAF, Ecophytopic or Bairiverse documents. Nitrogen fixation by root nodules does not provide a fertilizer rate.',
+        ['pfaf-argousier', 'ecophytopic-argousier', 'bairiverse-argousier']),
+      f('date', 'Semis, boutures et multiplication', 'Sowing, cuttings and propagation', 'general',
+        'PFAF indique un semis au printemps sous châssis et une mise en place définitive à la fin du printemps ; une stratification froide de 3 mois peut améliorer la germination, ou un semis sous châssis dès la maturité en automne suivi d’une mise en place au printemps suivant. PFAF donne aussi des boutures de bois mi-aoûté en juin/juillet et une division des rejets en hiver. Ecophytopic recommande le bouturage pour garantir le sexe et un semis tôt au printemps après que les graines se sont flétries.',
+        'PFAF gives spring sowing in a cold frame and planting out in late spring; three months of cold stratification can improve germination, or sowing in a cold frame as soon as seed is ripe in autumn followed by planting out the next spring. PFAF also gives half-ripe cuttings in June/July and sucker division in winter. Ecophytopic recommends cuttings to guarantee sex and early-spring sowing after the seeds have dried.',
+        ['pfaf-argousier', 'ecophytopic-argousier']),
+      f('planting-date', 'Plantation et choix du matériel', 'Planting and choice of material', 'general',
+        'Bairiverse situe la plantation optimale principalement de septembre à novembre, ou de mars à début avril. Les godets permettent une plantation toute l’année hors gel, avec un risque de chignon racinaire s’ils restent trop longtemps en conteneur. Pour une plantation extensive, racines nues et mini-mottes sont présentées comme économiques ; pour une petite échelle ou une mise à fruit plus rapide, godets et pots sont préférés.',
+        'Bairiverse places optimal planting mainly from September to November, or from March to early April. Pots allow planting year-round outside frosty periods, with a root-binding risk if plants stay too long in containers. For extensive planting, bare roots and mini-plugs are presented as economical; for smaller scale or faster fruiting, pots and containers are preferred.',
+        ['bairiverse-argousier']),
+      f('density', 'Densité et espacement', 'Density and spacing', 'general',
+        'Ecophytopic donne des exemples de plantations en PACA à 4 × 1,5 m ou 4 × 1 m, soit environ 1 666 à 2 500 plants/ha, en tenant compte du port buissonnant et des rejets. PFAF et Bairiverse ne donnent pas de densité de verger comparable dans les documents consultés.',
+        'Ecophytopic gives PACA planting examples at 4 × 1.5 m or 4 × 1 m, about 1,666 to 2,500 plants/ha, accounting for bushy habit and suckers. PFAF and Bairiverse give no comparable orchard density in the consulted documents.',
+        ['ecophytopic-argousier', 'pfaf-argousier', 'bairiverse-argousier']),
+      f('sex', 'Mâles, femelles et autofertilité', 'Male and female plants, self-fertility', 'general',
+        'PFAF décrit l’espèce comme dioïque et non autofertile. Ecophytopic donne 1 pied mâle pour 6–9 femelles, les mâles plutôt en pourtour car la pollinisation se fait principalement par le vent ; des variétés autofertiles existent et le bouturage garantit le sexe. Bairiverse donne 1 mâle pour 6–8 femelles, avec une rangée de mâles possible au début et à la fin, et présente ‘Friesdorfer Orange’ comme autofertile sans plant mâle séparé.',
+        'PFAF describes the species as dioecious and not self-fertile. Ecophytopic gives 1 male for 6–9 females, males preferably around the edge because pollination is mainly by wind; self-fertile varieties exist and cuttings guarantee sex. Bairiverse gives 1 male for 6–8 females, with a male row possible at the beginning and end, and presents ‘Friesdorfer Orange’ as self-fertile without a separate male plant.',
+        ['pfaf-argousier', 'ecophytopic-argousier', 'bairiverse-argousier']),
+      f('supplier-plants', 'Offre et matériel végétal Bairiverse', 'Bairiverse plant offer and material', 'general',
+        'La collection Bairiverse propose des argousiers bio et conventionnels en godets de 9 cm, mini-mottes en plateaux de 77 unités et racines nues. Les listings identifient notamment Moldovia femelle et mâle, Pollmix, Hergo, Masculi, Rockorange et l’argousier arborescent. La page recommande des plants certifiés, exempts de maladies et de parasites, et adaptés aux conditions pédoclimatiques.',
+        'The Bairiverse collection offers organic and conventional sea buckthorn in 9 cm pots, 77-cell mini-plug trays and bare roots. Listings identify Moldovia female and male, Pollmix, Hergo, Masculi, Rockorange and tree-type sea buckthorn among others. The page recommends certified plants free of diseases and pests and adapted to local soil and climate conditions.',
+        ['bairiverse-argousier']),
+      f('varieties', 'Variétés documentées par Bairiverse', 'Varieties documented by Bairiverse', 'general',
+        'Bairiverse présente ‘Leikora’ (aussi affichée « Leiokora » dans un listing) comme femelle, productive, à baies orange vif riches en vitamines et antioxydants ; ‘Pollmix’ comme mâle compatible avec la plupart des femelles ; ‘Hergo’, femelle allemande précoce et abondante, à fruits moyens faciles à récolter ; ‘Sirola’, issue de sous-espèces sibériennes et européennes, pour la qualité des fruits, la résistance aux maladies et une maturation tardive ; ‘Tatjana’, lettone, pour l’huile, à grappes denses et maturation tardive ; et ‘Friesdorfer Orange’ comme autofertile.',
+        'Bairiverse presents ‘Leikora’ (also displayed as “Leiokora” in one listing) as a productive female with bright-orange berries rich in vitamins and antioxidants; ‘Pollmix’ as a male compatible with most females; ‘Hergo’, a German female with early abundant production and medium, easy-to-harvest fruit; ‘Sirola’, from Siberian and European subspecies, for fruit quality, disease resistance and late maturation; ‘Tatjana’, Latvian, for oil, with dense clusters and late maturation; and ‘Friesdorfer Orange’ as self-fertile.',
+        ['bairiverse-argousier']),
+      f('size', 'Hauteur, port et taille', 'Height, habit and pruning', 'general',
+        'PFAF décrit un arbuste décidu, épineux, dioïque et buissonnant de 6 m sur 2,5 m, au système racinaire traçant avec des rejets abondants, et signale qu’il n’aime pas les tailles sévères. Ecophytopic donne généralement 2–3 m, parfois jusqu’à 10 m, un port très épineux et touffu, et recommande une taille légère en août sur le bois de deux ans, un arbre sur deux.',
+        'PFAF describes a deciduous, thorny, dioecious, bushy shrub 6 m high by 2.5 m wide, with a suckering root system and abundant suckers, and says it dislikes severe pruning. Ecophytopic generally gives 2–3 m, sometimes up to 10 m, a very thorny dense habit, and recommends light pruning in August on two-year-old wood, one tree in two.',
+        ['pfaf-argousier', 'ecophytopic-argousier']),
+      f('water', 'Eau et irrigation', 'Water and irrigation', 'general',
+        'Bairiverse indique un minimum de 400 mm d’eau par an pour une production optimale et recommande une irrigation surtout pendant la formation des fruits et les périodes sèches. PFAF et Ecophytopic décrivent aussi une tolérance à la sécheresse une fois l’arbuste établi.',
+        'Bairiverse gives a minimum of 400 mm of water per year for optimal production and recommends irrigation especially during fruit formation and dry periods. PFAF and Ecophytopic also describe drought tolerance once the shrub is established.',
+        ['bairiverse-argousier', 'pfaf-argousier', 'ecophytopic-argousier']),
+      f('harvest', 'Récolte et étalement', 'Harvest and spread', 'general',
+        'Bairiverse indique qu’il n’existe pas de variétés véritablement remontantes : la fructification a généralement lieu une fois par an, avec une récolte de fin août à octobre selon les variétés et les régions. ‘Orange Energy’ (aussi appelée ‘Habego’) est présentée comme vigoureuse, à fructification fiable et période de récolte légèrement plus étendue ; ‘Leikora’ peut aussi contribuer à étaler la récolte.',
+        'Bairiverse says there are no truly everbearing varieties: fruiting generally occurs once a year, with harvest from late August to October depending on varieties and regions. ‘Orange Energy’ (also called ‘Habego’) is presented as vigorous, reliably fruiting and with a slightly longer harvest period; ‘Leikora’ can also help spread harvest.',
+        ['bairiverse-argousier']),
     ],
-    region: {
-      title: b('Focus Aude / Pouzols-Minervois', 'Aude / Pouzols-Minervois focus'),
-      text: b(
-        'PFAF est une base générale et Ecophytopic une fiche technique avec des exemples PACA, pas une source Aude/Pouzols-Minervois. Bairiverse – Econome à Légumes est une source commerciale de plants, pas une référence technique locale. Les densités et espacements cités sont des exemples régionaux, pas des prescriptions locales ; la date de plantation du verger reste à faire valider.',
-        'PFAF is a general database and Ecophytopic a technical sheet with PACA examples, not an Aude/Pouzols-Minervois source. Bairiverse – Econome à Légumes is a commercial plant supplier, not a local technical reference. The densities and spacings quoted are regional examples, not local prescriptions; the orchard planting date still needs local validation.'
-      ),
-      src: ['pfaf-argousier', 'ecophytopic-argousier', 'bairiverse-argousier'],
-    },
   },
   {
     id: 'selenicereus-undatus',
@@ -311,148 +183,62 @@ export const SPECIES = [
     taxonomyId: 'selenicereus-undatus',
     common: b('Pitaya / fruit du dragon', 'Dragon fruit / pitaya'),
     summary: b(
-      'Cactus grimpant tropical, souvent vendu sous le synonyme Hylocereus undatus. Les essais en serre méditerranéenne sont comparés aux conseils généraux et commerciaux ; aucune densité de verger ou aucun seuil d’hivernage occitan n’est inventé.',
-      'A tropical climbing cactus, often sold under the synonym Hylocereus undatus. Mediterranean greenhouse experiments are compared with general and commercial advice; no Occitanie orchard density or overwintering threshold is invented.'
+      'Cactus grimpant tropical, souvent vendu sous le synonyme Hylocereus undatus. Les contextes en pot, en serre et en pleine terre sont distingués dans les faits.',
+      'A tropical climbing cactus, often sold under the synonym Hylocereus undatus. Pot, greenhouse and open-field contexts are distinguished in the facts.'
     ),
+    aliases: { 'technical-pollination': 'pollination' },
     facts: [
-      {
-        id: 'soil',
-        label: b('Substrat et drainage', 'Substrate and drainage'),
-        status: 'general',
-        text: b(
-          'Jardiner Malin recommande un substrat léger et drainant : 2/3 de terreau fin et 1/3 de sable de rivière ou de pouzzolane. Ma Pépinière recommande aussi un mélange drainant en grand pot. Ce sont des conseils généraux, pas une analyse de sol occitane.',
-          'Jardiner Malin recommends a light, draining substrate: 2/3 fine compost and 1/3 river sand or pumice. Ma Pépinière also recommends a draining mix in a large pot. These are general tips, not an Occitanie soil analysis.'
-        ),
-        src: ['jardiner-malin-pitaya', 'ma-pepiniere-pitaya'],
-      },
-      {
-        id: 'date',
-        label: b('Dates et hivernage', 'Dates and overwintering'),
-        status: 'general',
-        text: b(
-          'Jardiner Malin installe le pot dehors de mai à septembre et exige un hivernage à l’abri du gel, avec au moins 10 °C en hiver ; Ma Pépinière indique également un hivernage hors gel. Aucune date de plantation en pleine terre occitane n’a été validée.',
-          'Jardiner Malin puts the pot outside from May to September and requires frost-free overwintering with at least 10 °C in winter; Ma Pépinière also indicates frost-free overwintering. No Occitanie outdoor planting date has been validated.'
-        ),
-        src: ['jardiner-malin-pitaya', 'ma-pepiniere-pitaya'],
-      },
-      {
-        id: 'exposure',
-        label: b('Exposition', 'Exposure'),
-        status: 'general',
-        text: b(
-          'Jardiner Malin décrit une exposition ensoleillée à mi-ombre lumineuse ; dans le Sud ou pendant les fortes chaleurs, une mi-ombre claire limite les brûlures des tiges. Le pot peut sortir de mai à septembre, puis doit être rentré.',
-          'Jardiner Malin describes sunny to light-shade exposure; in the South or during strong heat, light shade limits stem scorch. The pot can go outside from May to September, then must be brought in.'
-        ),
-        src: ['jardiner-malin-pitaya'],
-      },
-      {
-        id: 'support',
-        label: b('Support et port', 'Support and habit'),
-        status: 'supplier',
-        text: b(
-          'Ma Pépinière décrit des tiges grimpantes pouvant atteindre plusieurs mètres et recommande un grand pot avec un solide tuteur. C’est une recommandation commerciale de fournisseur, pas un essai de conduite locale.',
-          'Ma Pépinière describes climbing stems reaching several metres and recommends a large pot with a sturdy support. This is a commercial supplier recommendation, not a local trial.'
-        ),
-        src: ['ma-pepiniere-pitaya'],
-      },
-      {
-        id: 'water',
-        label: b('Eau', 'Water'),
-        status: 'general',
-        text: b(
-          'Jardiner Malin insiste sur un substrat très aéré et l’absence d’humidité stagnante ; en hiver, il réduit fortement les arrosages tout en maintenant une légère humidification mensuelle. Ne pas transposer ces doses à une plantation en pleine terre sans source locale.',
-          'Jardiner Malin stresses a very aerated substrate and no stagnant moisture; in winter it greatly reduces watering while keeping slight monthly moisture. Do not transfer these rates to outdoor planting without a local source.'
-        ),
-        src: ['jardiner-malin-pitaya'],
-      },
-      {
-        id: 'density',
-        label: b('Plants par hectare et espacement', 'Plants per hectare and spacing'),
-        status: 'gap',
-        text: b(
-          'Aucune densité de verger ou aucun espacement fiable pour l’Occitanie n’a été vérifié. Ne pas transposer les densités du kiwi ou de l’argousier : les sources consultées décrivent plutôt une culture en pot ou sous abri.',
-          'No reliable orchard density or spacing for Occitanie has been verified. Do not transfer kiwifruit or sea buckthorn densities: the consulted sources describe pot or sheltered cultivation rather than an orchard.'
-        ),
-        src: ['jardiner-malin-pitaya'],
-      },
-      {
-        id: 'pollination',
-        label: b('Pollinisation', 'Pollination'),
-        status: 'supplier',
-        text: b(
-          'Ma Pépinière décrit Selenicereus undatus comme autofertile et indique qu’une pollinisation manuelle le soir améliore nettement la fructification. Cette affirmation commerciale n’est pas présentée comme un résultat d’essai occitan.',
-          'Ma Pépinière describes Selenicereus undatus as self-fertile and says evening hand pollination greatly improves fruit set. This commercial statement is not presented as an Occitanie trial result.'
-        ),
-        src: ['ma-pepiniere-pitaya'],
-      },
-      {
-        id: 'technical-soil',
-        label: b('Sources techniques : sol', 'Technical sources: soil'),
-        status: 'general',
-        text: b(
-          'Les sources techniques ne décrivent pas un sol unique : l’extension de Guam recommande des sols fertiles et bien drainés ; l’essai d’Almería 2025 a utilisé un sol sableux-argileux (46,4 % de sable, 20,6 % de limons, 33,0 % d’argile), la plupart des racines étant dans les 40 premiers cm ; l’essai italien en serre utilise de la pumice, de la perlite et un mélange tourbe/perlite. La revue ibérique 2026 recommande un sol sableux-limoneux bien drainé, un pH de 5,5 à 7,0, et déconseille les sols lourds, les zones engorgées et une salinité supérieure à 4 dS/m. Ce sont des contextes de culture différents, pas une analyse de Pouzols.',
-          'The technical sources do not describe one soil: Guam Extension recommends fertile, well-drained soils; the 2025 Almería trial used sandy-clay loam (46.4% sand, 20.6% silt, 33.0% clay), with most roots in the top 40 cm; the Italian greenhouse trial used pumice, perlite and a peat:perlite mix. The 2026 Iberian review recommends well-drained sandy-loam soil, pH 5.5–7.0, and advises against heavy soils, waterlogged areas and salinity above 4 dS/m. These are different growing contexts, not a soil analysis for Pouzols.'
-        ),
-        src: ['uog-dragon-fruit', 'mdpi-spain-pitaya', 'mdpi-italy-pitaya', 'mdpi-iberia-pitaya'],
-      },
-      {
-        id: 'technical-density',
-        label: b('Sources techniques : densité et palissage', 'Technical sources: density and support'),
-        status: 'general',
-        text: b(
-          'Exemples de systèmes, pas une densité unique : Guam recommande 9–15 pieds entre plants et rangs (environ 2,7–4,6 m) ; l’essai espagnol utilise deux rangs à 50 cm de distance dans chaque mur et des plants à 1 m dans la ligne, en double rideau ; la fiche ASSOFWI indique 3 m ou plus entre rangs et 80 cm sur le rang, avec aussi un schéma de 2,5 × 3 m et 3 boutures par support. Ces dispositifs ne sont pas transposables tels quels à l’Occitanie.',
-          'Examples of systems, not a single density: Guam recommends 9–15 ft between plants and rows (about 2.7–4.6 m); the Spanish trial uses two rows 50 cm apart within each wall and plants 1 m apart in the row, in a double-curtain system; the ASSOFWI sheet indicates 3 m or more between rows and 80 cm in the row, and also shows a 2.5 × 3 m diagram with 3 cuttings per support. These systems are not directly transferable to Occitanie.'
-        ),
-        src: ['uog-dragon-fruit', 'mdpi-spain-pitaya', 'assofwi-pitaya'],
-      },
-      {
-        id: 'technical-fertilizer',
-        label: b('Sources techniques : fertigation', 'Technical sources: fertigation'),
-        status: 'general',
-        text: b(
-          'Les recommandations chiffrées divergent : l’essai d’Almería 2025 applique 300 unités d’azote, 600 de phosphore et 900 de potassium par an, proportionnellement à 4 200–4 500 m³/ha d’eau de goutte-à-goutte ; l’essai d’Almería 2022 rapporte 146 UF d’azote, 100 UF de phosphore et 470 UF de potassium pour environ 3 000 m³/ha d’irrigation ; Guam recommande 1–1,5 once d’NPK au ratio 1:1:2 tous les 4 mois ; Ma Pépinière reste commerciale avec un engrais pauvre en azote au printemps et en été. Ne pas additionner ni transposer ces doses.',
-          'The numerical recommendations differ: the 2025 Almería trial applies 300 units of nitrogen, 600 of phosphorus and 900 of potassium per year, proportional to 4,200–4,500 m³/ha of drip irrigation water; the 2022 Almería trial reports 146 UF of nitrogen, 100 UF of phosphorus and 470 UF of potassium for about 3,000 m³/ha of irrigation; Guam recommends 1–1.5 oz of 1:1:2 NPK every 4 months; Ma Pépinière remains a commercial low-nitrogen spring/summer recommendation. Do not add or transfer these rates.'
-        ),
-        src: ['mdpi-spain-pitaya', 'mdpi-pruning-pitaya', 'uog-dragon-fruit', 'ma-pepiniere-pitaya'],
-      },
-      {
-        id: 'technical-pruning',
-        label: b('Sources techniques : taille', 'Technical sources: pruning'),
-        status: 'general',
-        text: b(
-          'Les sources techniques décrivent des conduites différentes : Guam recommande une taille initiale pour favoriser la croissance verticale, puis l’élimination des tiges mortes et une taille sélective pour la circulation de l’air ; l’essai d’Almería 2022 trouve une floraison sept fois moins élevée avec la taille à coursons et 8 % de pousses nouvelles de plus avec la taille à canne que le témoin ; l’essai d’Almería 2025 ne trouve pas d’effet cohérent et significatif de la taille en janvier plutôt qu’en mars sur la floraison, les fruits ou le rendement ; l’essai italien utilise la taille pour conduire les tiges sur les supports. Ma Pépinière recommande aussi de pincer l’extrémité, mais cette recommandation est commerciale.',
-          'The technical sources describe different management: Guam recommends initial pruning to encourage vertical growth, then removal of dead stems and selective pruning for airflow; the 2022 Almería trial found seven times less flowering with spur pruning and 8% more new shoots with cane pruning than the control; the 2025 Almería trial finds no consistent, significant effect of January rather than March pruning on flowering, fruit or yield; the Italian trial uses pruning to train stems on supports. Ma Pépinière also recommends pinching the tip, but that is a commercial recommendation.'
-        ),
-        src: ['uog-dragon-fruit', 'mdpi-pruning-pitaya', 'mdpi-spain-pitaya', 'mdpi-italy-pitaya', 'ma-pepiniere-pitaya'],
-      },
-      {
-        id: 'technical-pollination',
-        label: b('Sources techniques : pollinisation', 'Technical sources: pollination'),
-        status: 'general',
-        text: b(
-          'Les sources scientifiques nuancent l’autofertilité : l’essai italien 2020 trouve les deux clones auto-compatibles en pollinisation manuelle, avec des fruits plus gros en croisé ; l’essai espagnol 2025 décrit ‘Korean White’ comme partiellement auto-compatible mais nécessitant une pollinisation manuelle en l’absence de pollinisateurs naturels et à cause de la séparation spatiale des étamines et du stigmate ; la fiche ASSOFWI 2013 parle d’auto-incompatibilité entre variétés. Ma Pépinière affirme l’autofertilité : ces affirmations ne sont pas interchangeables.',
-          'The scientific sources nuance self-fertility: the 2020 Italian trial finds both clones self-compatible under hand pollination, with larger fruit after crossing; the 2025 Spanish trial describes ‘Korean White’ as partially self-compatible but requiring hand pollination without natural pollinators and because of spatial separation of anthers and stigma; the 2013 ASSOFWI sheet describes inter-variety self-incompatibility. Ma Pépinière asserts self-fertility: these claims are not interchangeable.'
-        ),
-        src: ['mdpi-italy-pitaya', 'mdpi-spain-pitaya', 'assofwi-pitaya', 'ma-pepiniere-pitaya'],
-      },
-      {
-        id: 'technical-climate',
-        label: b('Sources techniques : climat expérimental', 'Technical sources: experimental climate'),
-        status: 'general',
-        text: b(
-          'Contexte expérimental, pas seuil universel : Guam situe l’optimum tropical/subtropical à 65–77 °F (18–25 °C) et tolère des chaleurs sous 100 °F ; l’essai d’Almería 2025 rapporte des hivers trop froids pour stimuler la reprise, avec une température de base précise encore à déterminer et des valeurs de 29/19 °C citées comme minimum possible pour l’émergence des bourgeons chez les pitayas à chair blanche. La revue ibérique 2026 déconseille d’implanter en pleine terre dans les zones exposées au gel. Cela ne valide ni 0 °C, ni 5 °C, ni 10 °C comme règle occitane.',
-          'Experimental context, not a universal threshold: Guam places the tropical/subtropical optimum at 65–77 °F (18–25 °C) and tolerates temperatures below 100 °F; the 2025 Almería trial reports winters too cold to stimulate regrowth, with a precise base temperature still under study and 29/19 °C cited as a possible minimum for reproductive bud emergence in white-fleshed pitaya. The 2026 Iberian review advises against open-field planting in frost-prone areas. This validates neither 0 °C, 5 °C nor 10 °C as an Occitanie rule.'
-        ),
-        src: ['uog-dragon-fruit', 'mdpi-spain-pitaya', 'mdpi-iberia-pitaya', 'jardiner-malin-pitaya', 'ma-pepiniere-pitaya'],
-      },
+      f('soil', 'Substrat en pot et drainage', 'Pot substrate and drainage', 'general',
+        'Jardiner Malin recommande 2/3 de terreau fin et 1/3 de sable de rivière ou de pouzzolane. Ma Pépinière recommande un mélange drainant de cactée avec terreau allégé, sable grossier ou pouzzolane, sans donner le même ratio, dans un grand pot.',
+        'Jardiner Malin recommends 2/3 fine compost and 1/3 river sand or pumice. Ma Pépinière recommends a draining cactus mix with lightened compost, coarse sand or pumice, without the same ratio, in a large pot.',
+        ['jardiner-malin-pitaya', 'ma-pepiniere-pitaya']),
+      f('technical-soil', 'Sources techniques : sol', 'Technical sources: soil', 'general',
+        'L’extension de Guam recommande des sols fertiles et bien drainés. L’essai d’Almería 2025 a utilisé un sol sableux-argileux (46,4 % de sable, 20,6 % de limons, 33,0 % d’argile), la plupart des racines étant dans les 40 premiers cm. L’essai italien en serre utilise pumice, perlite et un mélange tourbe/perlite. La revue ibérique 2026 recommande un sol sableux-limoneux bien drainé, un pH de 5,5 à 7,0, et déconseille les sols lourds, les zones engorgées et une salinité supérieure à 4 dS/m.',
+        'Guam Extension recommends fertile, well-drained soils. The 2025 Almería trial used sandy-clay loam (46.4% sand, 20.6% silt, 33.0% clay), with most roots in the top 40 cm. The Italian greenhouse trial used pumice, perlite and a peat:perlite mix. The 2026 Iberian review recommends well-drained sandy-loam soil, pH 5.5–7.0, and advises against heavy soils, waterlogged areas and salinity above 4 dS/m.',
+        ['uog-dragon-fruit', 'mdpi-spain-pitaya', 'mdpi-italy-pitaya', 'mdpi-iberia-pitaya']),
+      f('date', 'Dates et hivernage en pot', 'Dates and overwintering in pots', 'general',
+        'Jardiner Malin installe le pot dehors de mai à septembre puis le rentre pour un hivernage hors gel ; Ma Pépinière indique également un hivernage hors gel.',
+        'Jardiner Malin puts the pot outside from May to September then brings it in for frost-free overwintering; Ma Pépinière also indicates frost-free overwintering.',
+        ['jardiner-malin-pitaya', 'ma-pepiniere-pitaya']),
+      f('exposure', 'Exposition', 'Exposure', 'general',
+        'Jardiner Malin décrit une exposition ensoleillée à mi-ombre lumineuse ; dans le Sud ou pendant les fortes chaleurs, une mi-ombre claire limite les brûlures des tiges.',
+        'Jardiner Malin describes sunny to light-shade exposure; in the South or during strong heat, light shade limits stem scorch.',
+        ['jardiner-malin-pitaya']),
+      f('support', 'Support et port', 'Support and habit', 'general',
+        'Ma Pépinière décrit des tiges grimpantes pouvant atteindre plusieurs mètres et recommande un grand pot avec un solide tuteur, un treillis ou un mur. Elle conseille aussi de pincer l’extrémité pour favoriser les ramifications.',
+        'Ma Pépinière describes climbing stems reaching several metres and recommends a large pot with a sturdy support, trellis or wall. It also advises pinching the tip to encourage branching.',
+        ['ma-pepiniere-pitaya']),
+      f('water', 'Arrosage en pot', 'Pot watering', 'general',
+        'Jardiner Malin et Ma Pépinière recommandent d’éviter l’humidité stagnante et de réduire l’eau en hiver. Jardiner Malin précise un substrat très aéré et une légère humidification mensuelle pendant cette période.',
+        'Jardiner Malin and Ma Pépinière both advise avoiding stagnant moisture and reducing water in winter. Jardiner Malin specifies a very aerated substrate and slight monthly moisture during that period.',
+        ['jardiner-malin-pitaya', 'ma-pepiniere-pitaya']),
+      f('technical-water', 'Sources techniques : irrigation', 'Technical sources: irrigation', 'general',
+        'Guam recommande deux arrosages par semaine en période sèche. ASSOFWI indique au maximum deux fois par semaine le matin en saison sèche. L’essai italien arrose une fois par semaine au printemps/début d’été, deux fois en été chaud et tous les 10–15 jours en automne/hiver. L’essai espagnol utilise 4 200–4 500 m³/ha d’eau de goutte-à-goutte selon la saison.',
+        'Guam recommends twice-weekly watering in dry periods. ASSOFWI gives at most twice a week in the morning in the dry season. The Italian trial waters once a week in spring/early summer, twice in hot summer and every 10–15 days in autumn/winter. The Spanish trial uses 4,200–4,500 m³/ha of drip irrigation water depending on season.',
+        ['uog-dragon-fruit', 'assofwi-pitaya', 'mdpi-italy-pitaya', 'mdpi-spain-pitaya']),
+      f('technical-density', 'Sources techniques : densité et palissage', 'Technical sources: density and support', 'general',
+        'Guam recommande 9–15 pieds entre plants et rangs (environ 2,7–4,6 m). L’essai espagnol utilise deux rangs à 50 cm de distance dans chaque mur et des plants à 1 m dans la ligne, en double rideau. ASSOFWI indique 3 m ou plus entre rangs et 80 cm sur le rang, avec aussi un schéma de 2,5 × 3 m et 3 boutures par support.',
+        'Guam recommends 9–15 ft between plants and rows (about 2.7–4.6 m). The Spanish trial uses two rows 50 cm apart within each wall and plants 1 m apart in the row, in a double-curtain system. ASSOFWI indicates 3 m or more between rows and 80 cm in the row, and also shows a 2.5 × 3 m diagram with 3 cuttings per support.',
+        ['uog-dragon-fruit', 'mdpi-spain-pitaya', 'assofwi-pitaya']),
+      f('pollination', 'Pollinisation et autofertilité', 'Pollination and self-fertility', 'general',
+        'Ma Pépinière décrit S. undatus comme autofertile et indique qu’une pollinisation manuelle le soir améliore nettement la fructification. L’essai italien 2020 trouve les deux clones auto-compatibles en pollinisation manuelle, avec des fruits plus gros en croisé. L’essai espagnol 2025 décrit ‘Korean White’ comme partiellement auto-compatible mais nécessitant une pollinisation manuelle en l’absence de pollinisateurs naturels et à cause de la séparation spatiale des étamines et du stigmate. ASSOFWI 2013 parle d’auto-incompatibilité entre variétés.',
+        'Ma Pépinière describes S. undatus as self-fertile and says evening hand pollination greatly improves fruit set. The 2020 Italian trial finds both clones self-compatible under hand pollination, with larger fruit after crossing. The 2025 Spanish trial describes ‘Korean White’ as partially self-compatible but requiring hand pollination without natural pollinators and because of spatial separation of anthers and stigma. ASSOFWI 2013 describes inter-variety self-incompatibility.',
+        ['ma-pepiniere-pitaya', 'mdpi-italy-pitaya', 'mdpi-spain-pitaya', 'assofwi-pitaya']),
+      f('technical-fertilizer', 'Sources techniques : fertigation', 'Technical sources: fertigation', 'general',
+        'L’essai d’Almería 2025 applique 300 unités d’azote, 600 de phosphore et 900 de potassium par an, proportionnellement à 4 200–4 500 m³/ha d’eau de goutte-à-goutte. L’essai d’Almería 2022 rapporte 146 UF d’azote, 100 UF de phosphore et 470 UF de potassium pour environ 3 000 m³/ha d’irrigation. Guam recommande 1–1,5 once d’NPK au ratio 1:1:2 tous les 4 mois. Ma Pépinière conseille un engrais pauvre en azote au printemps et en été, sans dose comparable.',
+        'The 2025 Almería trial applies 300 units of nitrogen, 600 of phosphorus and 900 of potassium per year, proportional to 4,200–4,500 m³/ha of drip irrigation water. The 2022 Almería trial reports 146 UF of nitrogen, 100 UF of phosphorus and 470 UF of potassium for about 3,000 m³/ha of irrigation. Guam recommends 1–1.5 oz of 1:1:2 NPK every 4 months. Ma Pépinière advises a low-nitrogen fertilizer in spring and summer, without a comparable rate.',
+        ['mdpi-spain-pitaya', 'mdpi-pruning-pitaya', 'uog-dragon-fruit', 'ma-pepiniere-pitaya']),
+      f('technical-pruning', 'Sources techniques : taille', 'Technical sources: pruning', 'general',
+        'Guam recommande une taille initiale pour favoriser la croissance verticale, puis l’élimination des tiges mortes et une taille sélective pour la circulation de l’air. L’essai d’Almería 2022 trouve une floraison sept fois moins élevée avec la taille à coursons et 8 % de pousses nouvelles de plus avec la taille à canne que le témoin. L’essai d’Almería 2025 ne trouve pas d’effet cohérent et significatif de la taille en janvier plutôt qu’en mars sur la floraison, les fruits ou le rendement. L’essai italien utilise la taille pour conduire les tiges sur les supports et ASSOFWI recommande une taille après récolte.',
+        'Guam recommends initial pruning to encourage vertical growth, then removal of dead stems and selective pruning for airflow. The 2022 Almería trial found seven times less flowering with spur pruning and 8% more new shoots with cane pruning than the control. The 2025 Almería trial finds no consistent, significant effect of January rather than March pruning on flowering, fruit or yield. The Italian trial uses pruning to train stems on supports and ASSOFWI recommends pruning after harvest.',
+        ['uog-dragon-fruit', 'mdpi-pruning-pitaya', 'mdpi-spain-pitaya', 'mdpi-italy-pitaya', 'assofwi-pitaya']),
+      f('technical-climate', 'Sources techniques : climat et seuils', 'Technical sources: climate and thresholds', 'general',
+        'Guam situe l’optimum tropical/subtropical à 65–77 °F (18–25 °C) et tolère des chaleurs sous 100 °F. L’essai d’Almería 2025 rapporte des hivers trop froids pour stimuler la reprise, une température de base encore à déterminer et des valeurs de 29/19 °C citées comme minimum possible pour l’émergence des bourgeons chez les pitayas à chair blanche. La revue ibérique 2026 déconseille la pleine terre dans les zones exposées au gel. Pour l’hivernage en pot, Jardiner Malin demande au moins 10 °C ; le tableau de Ma Pépinière indique 0 °C alors que son texte demande au-dessus de 5 °C, hors gel.',
+        'Guam places the tropical/subtropical optimum at 65–77 °F (18–25 °C) and tolerates heat below 100 °F. The 2025 Almería trial reports winters too cold to stimulate regrowth, a base temperature still under study and 29/19 °C cited as a possible minimum for reproductive bud emergence in white-fleshed pitaya. The 2026 Iberian review advises against open field in frost-prone areas. For pot overwintering, Jardiner Malin requires at least 10 °C; Ma Pépinière’s table says 0 °C while its text says above 5 °C, frost-free.',
+        ['uog-dragon-fruit', 'mdpi-spain-pitaya', 'mdpi-iberia-pitaya', 'jardiner-malin-pitaya', 'ma-pepiniere-pitaya']),
     ],
-    region: {
-      title: b('Focus Aude / Pouzols-Minervois', 'Aude / Pouzols-Minervois focus'),
-      text: b(
-        'Des essais scientifiques en Italie (2020) et dans le sud-est de l’Espagne (2022 et 2025), ainsi qu’une revue ibérique 2026, ont été ajoutés pour comparer substrats, fertigation, palissage, pollinisation et taille. Ils ne constituent pas un protocole de pleine terre occitan : les sources générales et commerciales restent distinctes, et les seuils d’hivernage, doses et densités divergent. Ne pas en déduire une implantation en pleine terre à Pouzols.',
-        'Scientific trials in Italy (2020) and southeastern Spain (2022 and 2025), plus a 2026 Iberian review, have been added to compare substrates, fertigation, training, pollination and pruning. They are not an Occitanie open-field protocol: general and commercial sources remain distinct, and overwintering thresholds, rates and densities differ. Do not infer an outdoor planting at Pouzols.'
-      ),
-      src: ['jardiner-malin-pitaya', 'ma-pepiniere-pitaya', 'uog-dragon-fruit', 'assofwi-pitaya', 'mdpi-italy-pitaya', 'mdpi-pruning-pitaya', 'mdpi-spain-pitaya', 'mdpi-iberia-pitaya'],
-    },
   },
 ];
+
+export const FACT_ALIASES = Object.fromEntries(SPECIES.flatMap((s) =>
+  Object.entries(s.aliases ?? {}).map(([oldId, newId]) => [`${s.id}-${oldId}`, `${s.id}-${newId}`])));

@@ -1,7 +1,6 @@
-// Cuttings and layering: the five kinds of cutting, the factors that decide
-// success, four layering methods, fourteen species with a cutting protocol and
-// a layering protocol (or the reason there is none), common confusions and the
-// corrections to the course notes. Every factual claim points to sources.js.
+// Cuttings and layering: cutting types, success factors, layering methods,
+// species protocols, common confusions and sourced practical cautions.
+// References are listed in sources.js.
 
 export const CUT_TYPES = [
   {
@@ -191,8 +190,8 @@ export const SPECIES = [
       fr: 'Les agrumes commerciaux sont écussonnés ou greffés sur un porte-greffe, qui apporte tolérance au sol et aux maladies. Une bouture ou une marcotte pousse sur ses propres racines et perd cette protection ; dans un jardin froid ou humide, la greffe reste le choix robuste.',
     },
     note: {
-      en: 'The PDF’s source for this species was a newspaper article and the sentence was garbled. Cuttings do root, but they are not the commercial method.',
-      fr: 'La source du PDF pour cette espèce était un article de journal et la phrase était incompréhensible. Les boutures racinent, mais ce n’est pas la méthode commerciale.',
+      en: 'Cuttings can root, but they are not the commercial propagation method. Grafting or budding onto a suitable rootstock provides soil and disease tolerance that own-rooted cuttings and layers do not have.',
+      fr: 'Les boutures peuvent raciner, mais ne constituent pas la méthode commerciale de multiplication. Le greffage ou l’écussonnage sur un porte-greffe adapté apporte une tolérance au sol et aux maladies que les boutures et marcottes sur leurs propres racines n’ont pas.',
     },
     sources: ['crfg', 'andrade2003', 'tamu-airlayer', 'rhs-semi', 'rhs-airlayer'],
   },
@@ -229,8 +228,8 @@ export const SPECIES = [
       fr: 'D’abord semer, puis greffer : bien plus fiable que bouture ou marcotte. Le porte-greffe juvénile garde aussi la bonne capacité d’enracinement que le bois adulte perd.',
     },
     note: {
-      en: 'The PDF said that IBA and “promoting bacteria” do not improve rooting. That is true of one 2019 trial, but the decisive factor is juvenility, not the product. The course notes add that ‘Flying Dragon’ follows the same protocol and is potted on 4–6 weeks after rooting; no trial source verified that timing, so treat it as garden practice.',
-      fr: 'Le PDF affirmait que l’AIB et des « bactéries favorisantes » n’améliorent pas l’enracinement. C’est vrai dans un essai de 2019, mais le facteur décisif est la juvénilité, pas le produit. Les notes de cours ajoutent que ‘Flying Dragon’ suit le même protocole et se rempote 4–6 semaines après l’enracinement ; aucune source d’essai n’a vérifié ce délai, à traiter comme une pratique de jardin.',
+      en: 'In one 2019 trial, IBA and growth-promoting bacteria had no significant effect; this single result does not establish a universal absence of auxin effects. Mother-plant juvenility is decisive: rooting was 100 % at 1–2 years and 0 % at 15–25 years. For ‘Flying Dragon’, use of the same protocol and potting on 4–6 weeks after rooting are garden practices; that interval has not been validated by a trial.',
+      fr: 'Dans un essai de 2019, l’AIB et les bactéries favorisantes n’ont pas eu d’effet significatif ; ce résultat isolé ne démontre pas une absence générale d’effet de l’auxine. La juvénilité du pied mère est déterminante : l’enracinement a été de 100 % à 1–2 ans et de 0 % à 15–25 ans. Pour ‘Flying Dragon’, l’utilisation du même protocole et le rempotage 4–6 semaines après l’enracinement relèvent de la pratique de jardin ; cet intervalle n’a pas été validé par un essai.',
     },
     sources: ['bhusal2003', 'cinar2019', 'andrade2003', 'rhs-airlayer'],
   },
@@ -292,8 +291,8 @@ export const SPECIES = [
     },
     graft: null,
     note: {
-      en: 'The PDF made 500 ppm IBA look like the standard. The trial tested 500, 1 000 and 2 000 ppm: 1 000 ppm rooted best (about 96 %), 2 000 ppm fell back, and untreated cuttings also rooted.',
-      fr: 'Le PDF présentait 500 ppm d’AIB comme la référence. L’essai testait 500, 1 000 et 2 000 ppm : 1 000 ppm donnaient le meilleur enracinement (environ 96 %), 2 000 ppm faisaient retomber, et les boutures non traitées racinaient aussi.',
+      en: 'In a cultivar trial testing 0, 500, 1 000 and 2 000 ppm IBA, 1 000 ppm gave the best rooting (about 96 %), 2 000 ppm reduced it (about 79 %), and untreated cuttings also rooted. Treat 500–1 000 ppm as a trial-informed range, not a universal optimum; auxin is not indispensable.',
+      fr: 'Dans un essai variétal testant 0, 500, 1 000 et 2 000 ppm d’AIB, 1 000 ppm donnaient le meilleur enracinement (environ 96 %), 2 000 ppm le réduisaient (environ 79 %) et les boutures non traitées racinaient aussi. Considérer 500–1 000 ppm comme une plage issue de l’essai, non comme un optimum universel ; l’auxine n’est pas indispensable.',
     },
     sources: ['gunes2020', 'li-seabuckthorn', 'rhs-hardwood'],
   },
@@ -311,8 +310,8 @@ export const SPECIES = [
       hormone: { en: 'IBA 0.2–0.3 % (2 000–3 000 ppm) as a quick dip or talc.', fr: 'AIB 0,2–0,3 % (2 000–3 000 ppm) en trempage rapide ou talc.' },
       rooting: { en: 'About 45 days to 3 months, depending on cultivar and heat.', fr: 'Environ 45 jours à 3 mois, selon le cultivar et la chaleur.' },
       protocol: {
-        en: 'Take 15–20 cm semi-hardwood cuttings, remove all but 2–3 upper leaves, cut the base in a bevel below a node, dip in IBA, and root in half washed sand, half peat (or peat–perlite) at about 21 °C bottom heat, under mist and shade. Rooting varies from 20 to 90 % with cultivar. Stop the heat as soon as roots appear; the course notes report a small first crop about four years after rooting — garden experience, not a trial figure.',
-        fr: 'Prélever des boutures semi-aoûtées de 15–20 cm, ne garder que 2–3 feuilles au sommet, tailler la base en biseau sous un nœud, tremper dans l’AIB et raciner dans moitié sable lavé, moitié tourbe (ou tourbe-perlite) à environ 21 °C de fond, sous brumisation et ombrage. L’enracinement varie de 20 à 90 % selon le cultivar. Arrêter le chauffage dès l’apparition des racines ; les notes de cours rapportent une petite première récolte environ quatre ans après l’enracinement — expérience de jardin, pas un chiffre d’essai.',
+        en: 'Take 15–20 cm semi-hardwood cuttings, remove all but 2–3 upper leaves, cut the base in a bevel below a node, dip in IBA, and root in half washed sand, half peat (or peat–perlite) at about 21 °C bottom heat, under mist and shade. Rooting varies from 20 to 90 % with cultivar. Stop the heat as soon as roots appear. Do not treat a first crop about four years after rooting as a trial-validated interval; that estimate comes from garden practice.',
+        fr: 'Prélever des boutures semi-aoûtées de 15–20 cm, ne garder que 2–3 feuilles au sommet, tailler la base en biseau sous un nœud, tremper dans l’AIB et raciner dans moitié sable lavé, moitié tourbe (ou tourbe-perlite) à environ 21 °C de fond, sous brumisation et ombrage. L’enracinement varie de 20 à 90 % selon le cultivar. Arrêter le chauffage dès l’apparition des racines. Ne pas considérer une première récolte vers quatre ans après l’enracinement comme un délai validé par un essai : cette estimation relève de la pratique de jardin.',
       },
       src: ['florida-olive', 'swan-olive', 'rhs-olive'],
     },
@@ -327,8 +326,8 @@ export const SPECIES = [
     },
     graft: null,
     note: {
-      en: 'The PDF’s 0.2–0.3 % IBA is consistent with the trials, but there is no single universal protocol: cultivar, wood age, temperature and mist all shift the result. The “2–3 months” for air layering matches root appearance, not a finished plant.',
-      fr: 'L’AIB à 0,2–0,3 % du PDF est cohérent avec les essais, mais il n’existe pas de protocole universel : cultivar, âge du bois, température et brumisation déplacent le résultat. Les « 2–3 mois » du marcottage aérien correspondent à l’apparition des racines, pas à un plant fini.',
+      en: 'IBA at 0.2–0.3 % (2 000–3 000 ppm) is consistent with trials, but no universal protocol exists: cultivar, wood age, temperature and mist change rooting (20–90 %). Air-layer roots appear after about 1.5–2 months; this is not the time needed to obtain a finished plant.',
+      fr: 'L’AIB à 0,2–0,3 % (2 000–3 000 ppm) est cohérent avec les essais, mais aucun protocole n’est universel : cultivar, âge du bois, température et brumisation modifient l’enracinement (20–90 %). Les racines du marcottage aérien apparaissent après environ 1,5–2 mois ; ce délai ne correspond pas à l’obtention d’un plant fini.',
     },
     sources: ['florida-olive', 'swan-olive', 'rhs-olive', 'rhs-airlayer'],
   },
@@ -358,8 +357,8 @@ export const SPECIES = [
     },
     graft: null,
     note: {
-      en: 'The PDF called P. mugo and P. strobus “easier”. Even those need juvenile wood and several months; “easy” is relative. The course notes try P. mugo from semi-hardwood and P. strobus from hardwood, and both remain slow. The cold-storage result quoted for pines comes from P. halepensis, not from P. sylvestris.',
-      fr: 'Le PDF qualifiait P. mugo et P. strobus de « plus faciles ». Même eux demandent du bois juvénile et plusieurs mois ; « facile » est relatif. Les notes de cours essaient P. mugo en semi-aoûtée et P. strobus en aoûtée, et les deux restent lents. Le résultat de stockage au froid cité pour les pins vient de P. halepensis, pas de P. sylvestris.',
+      en: 'P. mugo and P. strobus still require juvenile wood, auxin and several months; “easier” is relative, not easy. Semi-hardwood cuttings for P. mugo and hardwood cuttings for P. strobus remain slow garden practices. Cold storage at 4 °C for four weeks improved rooting in P. halepensis, not P. sylvestris; do not transfer it as a general pine rule.',
+      fr: 'P. mugo et P. strobus demandent encore du bois juvénile, de l’auxine et plusieurs mois ; « plus facile » ne signifie pas facile. Les boutures semi-aoûtées de P. mugo et aoûtées de P. strobus restent des pratiques de jardin lentes. Un stockage à 4 °C pendant quatre semaines a amélioré l’enracinement chez P. halepensis, pas chez P. sylvestris ; ne pas le transposer en règle générale pour les pins.',
     },
     sources: ['ncsu-cuttings', 'riov2020'],
   },
@@ -393,8 +392,8 @@ export const SPECIES = [
     },
     graft: null,
     note: {
-      en: 'The PDF is right that stem cuttings are the weak method for red raspberry. The strong methods are the sucker and the root cutting, both of which the PDF mentions in its annex.',
-      fr: 'Le PDF a raison : la bouture de tige est la méthode faible pour le framboisier rouge. Les méthodes fortes sont le drageon et la bouture de racine, que le PDF mentionne dans son annexe.',
+      en: 'Stem cuttings are the weak propagation method for red raspberry. Rooted suckers and root cuttings are the reliable routes; use certified virus-free stock because cloning transmits viruses.',
+      fr: 'La bouture de tige est la méthode faible pour multiplier le framboisier rouge. Les drageons racinés et les boutures de racines sont les voies fiables ; utiliser du matériel certifié sans virus, car le clonage transmet les virus.',
     },
     sources: ['rhs-idaeus', 'rhs-root', 'rhs-layering'],
   },
@@ -428,8 +427,8 @@ export const SPECIES = [
     },
     graft: null,
     note: {
-      en: 'The PDF dates “aoûtées” cuttings to February. In February the wood is dormant hardwood, not hardened current-year wood: the word “aoûtée” describes the wood, not the month.',
-      fr: 'Le PDF date les boutures « aoûtées » de février. En février, le bois est du bois dormant, pas du bois de l’année durci : le mot « aoûtée » décrit le bois, pas le mois.',
+      en: 'In February, use dormant hardwood, not a hardened current-year shoot. “Aoûtée” describes wood that has hardened and lost its green colour, whatever the month; it does not mean a cutting taken in August.',
+      fr: 'En février, utiliser du bois dormant, et non une pousse de l’année durcie. « Aoûtée » décrit un bois qui a durci et perdu sa couleur verte, quel que soit le mois ; cela ne désigne pas une bouture prélevée en août.',
     },
     sources: ['rhs-fruticosus', 'rhs-blackberries', 'rhs-root', 'rhs-layering'],
   },
@@ -498,8 +497,8 @@ export const SPECIES = [
     },
     graft: null,
     note: {
-      en: 'The PDF says “a little less easy than redcurrant”, which is fair, but layering is clearly more reliable than cuttings for many cultivars.',
-      fr: 'Le PDF dit « un peu moins facile que le groseillier rouge », ce qui est juste, mais le marcottage est nettement plus fiable que la bouture pour beaucoup de cultivars.',
+      en: 'Gooseberry is generally less easy to root than redcurrant, and layering is more reliable than cuttings for many cultivars. Cultivar and planting season strongly affect results.',
+      fr: 'Le groseillier à maquereau s’enracine généralement moins facilement que le groseillier rouge, et le marcottage est plus fiable que la bouture pour de nombreux cultivars. Le cultivar et la saison de plantation influencent fortement les résultats.',
     },
     sources: ['uaf-ribes', 'sare-ribes', 'rhs-gooseberries', 'rhs-layering'],
   },
@@ -529,8 +528,8 @@ export const SPECIES = [
     },
     graft: null,
     note: {
-      en: 'The PDF cited a 2026 Scientific Reports paper with a DOI that does not resolve. The segment-length advice is supported by Kakade et al. (2019). The callus period is given as 5–7 days by the CTAHR pitaya guide and 7–8 days in the course notes; the tab keeps the wider 5–8-day range.',
-      fr: 'Le PDF citait un article de Scientific Reports de 2026 dont le DOI ne se résout pas. La longueur des segments est étayée par Kakade et al. (2019). Le cal est donné pour 5–7 jours par le guide pitaya du CTAHR et 7–8 jours dans les notes de cours ; l’onglet retient la plage plus large de 5–8 jours.',
+      en: 'Kakade et al. (2019) recommend 40 ± 5 cm segments, while other trials find 30 cm optimal; do not present one length as universal. The CTAHR guide gives a 5–7-day callus period. A wider 5–8-day range is a practical precaution, not a single trial result.',
+      fr: 'Kakade et al. (2019) recommandent des segments de 40 ± 5 cm, tandis que d’autres essais trouvent 30 cm optimal ; ne pas présenter une longueur comme universelle. Le guide du CTAHR indique un cal de 5–7 jours. Une plage élargie de 5–8 jours constitue une précaution pratique, pas le résultat d’un essai unique.',
     },
     sources: ['kakade2019', 'ctahr-pitaya', 'auxin-pitaya2025'],
   },
@@ -598,8 +597,8 @@ export const SPECIES = [
       fr: 'La greffe sur porte-greffe de semis est la voie pratique du pistachier ; le marcottage aérien sert à cloner un sexe ou un cultivar choisi, pas à produire en masse.',
     },
     note: {
-      en: 'The PDF called air layering “the most promising” route. It is promising, but one trial with a very high auxin dose is not a general nursery method; grafting remains the standard.',
-      fr: 'Le PDF qualifiait le marcottage aérien de voie « la plus prometteuse ». Elle l’est, mais un essai avec une dose d’auxine très élevée ne fait pas une méthode générale de pépinière ; la greffe reste la référence.',
+      en: 'Air layering can root Pistacia, but the 63–70 % result comes from one 2019 P. vera trial using 20 000 ppm IBA, against 0 % in controls. Do not generalize this high dose or result to all pistachios; grafting on seedling rootstocks remains the standard practical route.',
+      fr: 'Le marcottage aérien peut enraciner Pistacia, mais le résultat de 63–70 % provient d’un essai de 2019 sur P. vera avec 20 000 ppm d’AIB, contre 0 % chez les témoins. Ne pas généraliser cette dose élevée ni ce résultat à tous les pistachiers ; la greffe sur porte-greffes de semis reste la voie pratique de référence.',
     },
     sources: ['gadze2023', 'noori2019', 'rhs-airlayer'],
   },
@@ -615,7 +614,7 @@ export const SPECIES = [
       substrate: { en: 'Peat–perlite under mist (semi-hardwood); sandy compost in a cold frame (hardwood).', fr: 'Tourbe-perlite sous brumisation (semi-aoûtée) ; terreau sablé en châssis froid (aoûtée).' },
       when: { en: 'Semi-hardwood late May–June; hardwood in winter; suckers in dormancy.', fr: 'Semi-aoûtée fin mai–juin ; aoûtée en hiver ; drageons en repos.' },
       hormone: { en: 'Semi-hardwood: standard auxin. Hardwood: 3 000–5 000 ppm IBA (K-IBA) quick dip.', fr: 'Semi-aoûtée : auxine standard. Aoûtée : 3 000–5 000 ppm d’AIB (K-IBA) en trempage rapide.' },
-      rooting: { en: 'Semi-hardwood 6–10 weeks; hardwood 4–6 months, 20–91 % depending on clone.', fr: 'Semi-aoûtée 6–10 semaines ; aoûtée 4–6 mois, 20–91 % selon le clone.' },
+      rooting: { en: 'Semi-hardwood 6–10 weeks; hardwood 4–6 months, strongly clone-dependent. The 20–91 % range lacks a traceable citation.', fr: 'Semi-aoûtée 6–10 semaines ; aoûtée 4–6 mois, avec une forte dépendance au clone. La plage de 20–91 % n’est accompagnée d’aucune citation traçable.' },
       protocol: {
         en: 'Semi-hardwood: 10–15 cm leafy cuttings in late May–June under high humidity, standard auxin. Hardwood: 20 cm dormant cuttings, a light nick at the base, a quick dip in 3 000–5 000 ppm IBA, in a cold frame over winter. Suckers at the base of the tree are the fastest route when available.',
         fr: 'Semi-aoûtée : boutures feuillées de 10–15 cm fin mai–juin sous forte humidité, auxine standard. Aoûtée : boutures de 20 cm en repos, légère entaille à la base, trempage rapide dans 3 000–5 000 ppm d’AIB, sous châssis froid tout l’hiver. Les drageons à la base de l’arbre sont la voie la plus rapide quand il y en a.',
@@ -632,8 +631,8 @@ export const SPECIES = [
       fr: 'Les formes pourpres ornementales sont normalement greffées sur un semis de myrobolan, ce qui conserve la couleur et le cultivar. Une bouture sur ses propres racines est possible mais s’installe plus lentement.',
     },
     note: {
-      en: 'The PDF linked a ScienceDirect PII that cannot be resolved and gave “20–91 %” without a traceable source. The classic Nahlawi & Howard trial supports 5 000 ppm IBA; rooting varies enormously with clone and season.',
-      fr: 'Le PDF renvoyait à un PII ScienceDirect qui ne se résout pas et donnait « 20–91 % » sans source traçable. L’essai classique de Nahlawi & Howard étaye 5 000 ppm d’AIB ; l’enracinement varie énormément selon le clone et la saison.',
+      en: 'Nahlawi & Howard support 5 000 ppm IBA as an optimum for Myrobalan B; later reviews give 3 000–5 000 ppm. Rooting remains strongly clone- and season-dependent; the 20–91 % range is not supported by a traceable source and should not be treated as a universal result.',
+      fr: 'Nahlawi & Howard étayent 5 000 ppm d’AIB comme optimum pour Myrobalan B ; des revues ultérieures donnent 3 000–5 000 ppm. L’enracinement reste très dépendant du clone et de la saison ; la plage de 20–91 % n’est pas étayée par une source traçable et ne doit pas être considérée comme un résultat universel.',
     },
     sources: ['nahlawi1973', 'acta-prunus2007', 'rhs-cerasifera'],
   },
@@ -837,90 +836,90 @@ export const CONFUSIONS = [
 
 export const CORRECTIONS = [
   {
-    title: { en: 'Citrus: a newspaper source and a garbled sentence', fr: 'Agrumes : une source de journal et une phrase incompréhensible' },
+    title: { en: 'Citrus: own-rooted plants lose rootstock benefits', fr: 'Agrumes : les plants sur leurs propres racines perdent les apports du porte-greffe' },
     body: {
-      en: 'The PDF’s Citrus paragraph begins with an unintelligible sentence and cites a newspaper article. Cuttings are possible (semi-hardwood, IBA, mist, bottom heat), and air layering works, but commercial citrus is grafted or budded for rootstock benefits. The tab says so and gives the cutting and layering protocols separately.',
-      fr: 'Le paragraphe du PDF sur les agrumes commence par une phrase incompréhensible et cite un article de journal. Les boutures sont possibles (semi-aoûtées, AIB, brumisation, chaleur de fond), et le marcottage aérien marche, mais les agrumes commerciaux sont greffés ou écussonnés pour les avantages du porte-greffe. L’onglet le dit et donne séparément les protocoles de bouture et de marcotte.',
+      en: 'Semi-hardwood cuttings with IBA, mist and bottom heat can root, and air layering is possible. For commercial production, and in cold or wet gardens, grafting or budding onto a suitable rootstock remains preferable because own-rooted cuttings and layers lack its soil and disease tolerance.',
+      fr: 'Les boutures semi-aoûtées avec AIB, brumisation et chaleur de fond peuvent raciner, et le marcottage aérien est possible. Pour la production commerciale, et dans les jardins froids ou humides, le greffage ou l’écussonnage sur un porte-greffe adapté reste préférable, car les boutures et marcottes sur leurs propres racines ne bénéficient pas de sa tolérance au sol et aux maladies.',
     },
     src: ['crfg', 'andrade2003', 'tamu-airlayer'],
   },
   {
-    title: { en: 'Poncirus: “IBA has no effect” is too absolute', fr: 'Poncirus : « l’AIB n’a aucun effet » est trop absolu' },
+    title: { en: 'Poncirus: prioritise juvenility over auxin', fr: 'Poncirus : privilégier la juvénilité plutôt que l’auxine' },
     body: {
-      en: 'One 2019 trial found no significant effect of IBA or growth-promoting bacteria, but other trials show season- and genotype-dependent auxin effects. The robust finding is juvenility: 1–2-year-old plants rooted 100 %, 15–25-year-old plants 0 %. The tab gives juvenility the first place and does not promise a hormone fix.',
-      fr: 'Un essai de 2019 n’a trouvé aucun effet significatif de l’AIB ni de bactéries favorisantes, mais d’autres essais montrent des effets de l’auxine selon la saison et le génotype. Le résultat solide est la juvénilité : 100 % sur plants de 1–2 ans, 0 % sur plants de 15–25 ans. L’onglet donne la première place à la juvénilité et ne promet pas de solution hormonale.',
+      en: 'One 2019 trial found no significant effect of IBA or growth-promoting bacteria, but other trials report season- and genotype-dependent auxin effects; do not turn this single result into a universal rule. Use young stock: rooting was 100 % from 1–2-year-old plants and 0 % from 15–25-year-old plants. Do not rely on hormone alone.',
+      fr: 'Un essai de 2019 n’a trouvé aucun effet significatif de l’AIB ni des bactéries favorisantes, mais d’autres essais rapportent des effets de l’auxine selon la saison et le génotype ; ne pas transformer ce résultat isolé en règle universelle. Utiliser des plants jeunes : l’enracinement a été de 100 % sur des plants de 1–2 ans et de 0 % sur des plants de 15–25 ans. Ne pas compter sur la seule hormone.',
     },
     src: ['bhusal2003', 'cinar2019'],
   },
   {
-    title: { en: 'Eucalyptus: “95 % in water” is not a garden recipe', fr: 'Eucalyptus : « 95 % dans l’eau » n’est pas une recette de jardin' },
+    title: { en: 'Eucalyptus: limit the 95 % rooting result to juvenile material under mist', fr: 'Eucalyptus : limiter le résultat de 95 % au matériel juvénile sous brumisation' },
     body: {
-      en: 'Davidson’s 95 % figure comes from cuttings of seedlings, rooted in water under mist. The same work found no rooting from trees five years and older, because an inhibitor accumulates with age. The tab says “juvenile material only” and does not present water as a general method.',
-      fr: 'Les 95 % de Davidson viennent de boutures de semis, racinées dans l’eau sous brumisation. Le même travail n’obtient aucun enracinement sur arbres de cinq ans et plus, car un inhibiteur s’accumule avec l’âge. L’onglet dit « matériel juvénile uniquement » et ne présente pas l’eau comme méthode générale.',
+      en: 'Davidson’s 95 % figure applies to seedling cuttings rooted in water under mist, not to mature trees or an unaided windowsill jar. The same work found no rooting from trees five years and older, as an inhibitor accumulates with age. Use juvenile material and do not generalize water rooting.',
+      fr: 'Les 95 % de Davidson concernent des boutures issues de semis, racinées dans l’eau sous brumisation, et non des arbres adultes ou un bocal laissé sur un rebord de fenêtre. Le même travail n’observe aucun enracinement à partir d’arbres de cinq ans et plus, un inhibiteur s’accumulant avec l’âge. Utiliser du matériel juvénile et ne pas généraliser l’enracinement dans l’eau.',
     },
     src: ['davidson1974'],
   },
   {
-    title: { en: 'Hippophae: 500 ppm IBA is not the optimum', fr: 'Hippophae : 500 ppm d’AIB n’est pas l’optimum' },
+    title: { en: 'Hippophae: adjust the IBA dose and avoid excess', fr: 'Hippophae : adapter la dose d’AIB et éviter les excès' },
     body: {
-      en: 'The PDF presents 500 ppm as the standard. A cultivar trial tested 0, 500, 1 000 and 2 000 ppm: 1 000 ppm rooted best (about 96 %), 2 000 ppm reduced rooting (about 79 %), and untreated cuttings also rooted. The tab gives the range and says the hormone is not indispensable.',
-      fr: 'Le PDF présente 500 ppm comme la référence. Un essai variétal testait 0, 500, 1 000 et 2 000 ppm : 1 000 ppm donnaient le meilleur enracinement (environ 96 %), 2 000 ppm réduisaient l’enracinement (environ 79 %), et les boutures non traitées racinaient aussi. L’onglet donne la plage et précise que l’hormone n’est pas indispensable.',
+      en: 'In a cultivar trial testing 0, 500, 1 000 and 2 000 ppm, 1 000 ppm IBA gave the best rooting (about 96 %), 2 000 ppm reduced it (about 79 %), and untreated cuttings also rooted. Use 500–1 000 ppm as a trial-informed range, not a universal optimum; hormone is not indispensable.',
+      fr: 'Dans un essai variétal testant 0, 500, 1 000 et 2 000 ppm, 1 000 ppm d’AIB donnaient le meilleur enracinement (environ 96 %), 2 000 ppm le réduisaient (environ 79 %) et les boutures non traitées racinaient aussi. Utiliser 500–1 000 ppm comme une plage issue de l’essai, non comme un optimum universel ; l’hormone n’est pas indispensable.',
     },
     src: ['gunes2020'],
   },
   {
-    title: { en: 'Selenicereus: the 2026 Scientific Reports citation does not resolve', fr: 'Selenicereus : la citation Scientific Reports 2026 ne se résout pas' },
+    title: { en: 'Selenicereus: adapt segment length and callus duration to the protocol', fr: 'Selenicereus : adapter la longueur des segments et la durée du cal au protocole' },
     body: {
-      en: 'The DOI 10.1038/s41598-026-60049-0 cited by the PDF returns no article. The segment-length recommendation is supported by Kakade et al. (2019), who recommend 40 ± 5 cm, while other trials find 30 cm optimal. The 5–7-day callus is supported by the CTAHR pitaya guide. The tab uses those sources.',
-      fr: 'Le DOI 10.1038/s41598-026-60049-0 cité par le PDF ne renvoie à aucun article. La longueur des segments est étayée par Kakade et al. (2019), qui recommandent 40 ± 5 cm, tandis que d’autres essais trouvent 30 cm optimal. Le cal de 5–7 jours est étayé par le guide pitaya du CTAHR. L’onglet utilise ces sources.',
+      en: 'Kakade et al. (2019) recommend 40 ± 5 cm segments, while other trials find 30 cm optimal; neither length is universal. The CTAHR guide supports a 5–7-day callus period. If a wider 5–8-day range is used, treat the upper bound as a practical precaution rather than a trial result.',
+      fr: 'Kakade et al. (2019) recommandent des segments de 40 ± 5 cm, tandis que d’autres essais trouvent 30 cm optimal ; aucune de ces longueurs n’est universelle. Le guide du CTAHR étaye un cal de 5–7 jours. Si une plage élargie de 5–8 jours est utilisée, considérer sa borne haute comme une précaution pratique et non comme un résultat d’essai.',
     },
     src: ['kakade2019', 'ctahr-pitaya'],
   },
   {
-    title: { en: 'Prunus cerasifera: an unresolvable ScienceDirect link', fr: 'Prunus cerasifera : un lien ScienceDirect qui ne se résout pas' },
+    title: { en: 'Prunus cerasifera: adjust IBA to the clone and interpret percentages cautiously', fr: 'Prunus cerasifera : adapter l’AIB au clone et interpréter les pourcentages avec prudence' },
     body: {
-      en: 'The PDF’s PII S0304423819310301 does not resolve, and the “20–91 %” range is given without a traceable citation. The classic Nahlawi & Howard trial supports 5 000 ppm IBA as the optimum for Myrobalan B, and later reviews give 3 000–5 000 ppm. Rooting remains strongly clone-dependent.',
-      fr: 'Le PII S0304423819310301 du PDF ne se résout pas, et la plage « 20–91 % » est donnée sans citation traçable. L’essai classique de Nahlawi & Howard étaye 5 000 ppm d’AIB comme optimum pour Myrobalan B, et des revues ultérieures donnent 3 000–5 000 ppm. L’enracinement reste très dépendant du clone.',
+      en: 'Nahlawi & Howard support 5 000 ppm IBA as an optimum for Myrobalan B; later reviews give 3 000–5 000 ppm. Rooting remains strongly clone- and season-dependent. The 20–91 % range lacks a traceable citation and must not be treated as a universal expectation.',
+      fr: 'Nahlawi & Howard étayent 5 000 ppm d’AIB comme optimum pour Myrobalan B ; des revues ultérieures donnent 3 000–5 000 ppm. L’enracinement reste très dépendant du clone et de la saison. La plage de 20–91 % n’est accompagnée d’aucune citation traçable et ne doit pas être considérée comme un résultat universel.',
     },
     src: ['nahlawi1973', 'acta-prunus2007'],
   },
   {
-    title: { en: 'Actinidia: 500–4 000 ppm were tested, not crowned', fr: 'Actinidia : 500–4 000 ppm ont été testés, pas couronnés' },
+    title: { en: 'Actinidia: follow the auxin label and avoid excess', fr: 'Actinidia : suivre l’étiquette de l’auxine et éviter les excès' },
     body: {
-      en: 'The PDF says “500 to 4 000 mg/L tested”, which is accurate as a trial range, but extension work reports 6 000 ppm as better in one comparison. The tab gives 500–6 000 ppm, recommends following the product label, and warns that excess auxin causes callus and necrosis.',
-      fr: 'Le PDF dit « 500 à 4 000 mg/L testés », ce qui est exact comme plage d’essai, mais des travaux de vulgarisation rapportent 6 000 ppm comme meilleurs dans une comparaison. L’onglet donne 500–6 000 ppm, recommande de suivre l’étiquette du produit et avertit que l’excès d’auxine provoque cal et nécroses.',
+      en: 'Reported values span 500–6 000 ppm IBA: 500–4 000 ppm were tested in the cited trials, 4 000–6 000 ppm are common, and 6 000 ppm performed best in one extension comparison. These are not universal optima; follow the product label, because excess auxin can cause callus and necrosis.',
+      fr: 'Les valeurs rapportées vont de 500 à 6 000 ppm d’AIB : des doses de 500 à 4 000 ppm ont été testées dans les essais cités, des doses de 4 000 à 6 000 ppm sont courantes et la dose de 6 000 ppm a donné le meilleur résultat dans une comparaison de vulgarisation. Ces valeurs ne sont pas des optima universels ; suivre l’étiquette du produit, car l’excès d’auxine peut provoquer du cal et des nécroses.',
     },
     src: ['alabama-kiwi', 'ishs-kiwi'],
   },
   {
-    title: { en: 'Olive: one protocol is not the protocol', fr: 'Olivier : un protocole n’est pas le protocole' },
+    title: { en: 'Olive: adjust the protocol to cultivar and rooting stage', fr: 'Olivier : adapter le protocole au cultivar et au stade d’enracinement' },
     body: {
-      en: 'The PDF’s 0.2–0.3 % IBA is plausible, but trials range from 2 000 to 5 000 ppm, rooting from 20 to 90 % depending on cultivar, and air layering takes about 1.5–2 months to show roots. The tab gives ranges and names the cultivar effect instead of a single recipe.',
-      fr: 'L’AIB à 0,2–0,3 % du PDF est plausible, mais les essais vont de 2 000 à 5 000 ppm, l’enracinement de 20 à 90 % selon le cultivar, et le marcottage aérien met environ 1,5–2 mois à montrer des racines. L’onglet donne des plages et nomme l’effet cultivar au lieu d’une recette unique.',
+      en: 'IBA at 0.2–0.3 % (2 000–3 000 ppm) is plausible, and trials extend to 5 000 ppm. Rooting varies from 20 to 90 % with cultivar, wood age, temperature and mist. Air-layer roots appear after about 1.5–2 months; this marks root appearance, not a finished plant. Stop bottom heat when roots appear.',
+      fr: 'L’AIB à 0,2–0,3 % (2 000–3 000 ppm) est plausible et les essais vont jusqu’à 5 000 ppm. L’enracinement varie de 20 à 90 % selon le cultivar, l’âge du bois, la température et la brumisation. Les racines du marcottage aérien apparaissent après environ 1,5–2 mois ; cela marque leur apparition, pas l’obtention d’un plant fini. Arrêter la chaleur de fond dès l’apparition des racines.',
     },
     src: ['florida-olive', 'swan-olive'],
   },
   {
-    title: { en: 'Pinus: “easier” pines are still difficult, and the cold storage is not Scots pine', fr: 'Pinus : les pins « plus faciles » restent difficiles, et le froid n’est pas du pin sylvestre' },
+    title: { en: 'Pinus: juvenile wood and species-specific cold storage', fr: 'Pinus : bois juvénile et stockage au froid propre à chaque espèce' },
     body: {
-      en: 'The PDF calls P. mugo and P. strobus easier than P. sylvestris. Even those need juvenile wood, auxin and several months; “easier” is relative, not easy. The four-week cold storage quoted for pines comes from work on P. halepensis, not on P. sylvestris, and must not be transferred as a general rule.',
-      fr: 'Le PDF qualifie P. mugo et P. strobus de plus faciles que P. sylvestris. Même eux demandent du bois juvénile, de l’auxine et plusieurs mois ; « plus facile » est relatif, pas facile. Le stockage au froid de quatre semaines cité pour les pins vient de travaux sur P. halepensis, pas sur P. sylvestris, et ne doit pas être transposé en règle générale.',
+      en: 'P. mugo and P. strobus still require juvenile wood, auxin and several months; “easier” is relative, not easy. Semi-hardwood P. mugo and hardwood P. strobus remain slow. Cold storage at 4 °C for four weeks improved rooting in P. halepensis, not P. sylvestris; do not transfer it as a general pine rule.',
+      fr: 'P. mugo et P. strobus demandent encore du bois juvénile, de l’auxine et plusieurs mois ; « plus facile » ne signifie pas facile. Les boutures semi-aoûtées de P. mugo et aoûtées de P. strobus restent lentes. Un stockage à 4 °C pendant quatre semaines a amélioré l’enracinement chez P. halepensis, pas chez P. sylvestris ; ne pas le transposer en règle générale pour les pins.',
     },
     src: ['ncsu-cuttings', 'riov2020'],
   },
   {
-    title: { en: '“Aoûtée” in February: the word describes the wood, not the month', fr: '« Aoûtée » en février : le mot décrit le bois, pas le mois' },
+    title: { en: 'Hardwood cuttings: distinguish wood maturity from calendar month', fr: 'Boutures aoûtées : distinguer la maturité du bois du mois calendrier' },
     body: {
-      en: 'The PDF schedules “aoûtées” cuttings in February. In February the wood is dormant hardwood, not a hardened current-year shoot: “aoûtée” names wood that has lost its green colour and hardened, whatever the calendar month. The tab uses “hardwood (dormant)” and explains the term in the confusions.',
-      fr: 'Le PDF programme des boutures « aoûtées » en février. En février, le bois est du bois dormant, pas une pousse de l’année durcie : « aoûtée » désigne un bois qui a perdu sa couleur verte et durci, quel que soit le mois du calendrier. L’onglet emploie « aoûtée (bois dormant) » et explique le terme dans les confusions.',
+      en: '“Aoûtée” describes wood that has hardened and lost its green colour, whatever the month. In February, the wood is dormant hardwood, not a hardened current-year shoot; take hardwood cuttings during dormancy and do not infer physiological stage from the calendar alone.',
+      fr: '« Aoûtée » décrit un bois qui a durci et perdu sa couleur verte, quel que soit le mois. En février, le bois prélevé est dormant, et non une pousse de l’année durcie ; prélever les boutures aoûtées pendant le repos et ne pas déduire le stade physiologique du seul calendrier.',
     },
     src: ['rhs-hardwood', 'hartmann2011'],
   },
   {
-    title: { en: 'Sources: newspaper articles, blogs and ResearchGate are not enough', fr: 'Sources : articles de presse, blogs et ResearchGate ne suffisent pas' },
+    title: { en: 'Protocols: distinguish trials from horticultural practice', fr: 'Protocoles : distinguer les essais de la pratique horticole' },
     body: {
-      en: 'The PDF relies on the Straits Times, Hunker, Weekand, Houzz, Greg, Plantura and FarmersOrbit. These pages can inspire a trial, but they are not evidence. Every protocol in this tab is attached to an extension service, a trial station or a peer-reviewed paper. Where evidence is only horticultural practice (the 5–7-day cactus callus), the text says so.',
-      fr: 'Le PDF s’appuie sur le Straits Times, Hunker, Weekand, Houzz, Greg, Plantura et FarmersOrbit. Ces pages peuvent inspirer un essai, mais ne sont pas des preuves. Chaque protocole de cet onglet est rattaché à un service de vulgarisation, une station d’essai ou un article à comité de lecture. Là où la preuve n’est qu’une pratique horticole (le cal de 5–7 jours du cactus), le texte le dit.',
+      en: 'Base protocols and doses on manuals, extension guides and peer-reviewed trials. Identify single-trial results and horticultural practices, including callus timing, rather than presenting them as universal rules.',
+      fr: 'Fonder les protocoles et les doses sur des manuels, guides de vulgarisation et essais à comité de lecture. Identifier les résultats d’essais isolés et les pratiques horticoles, y compris la durée du cal, au lieu de les présenter comme des règles universelles.',
     },
     src: ['hartmann2011', 'ncsu-cuttings'],
   },

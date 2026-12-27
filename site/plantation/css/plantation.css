@@ -1,125 +1,99 @@
-/* Plantation: species sheets, planting distances and local notes.
-   Only shared palette tokens; information is never carried by colour alone. */
+/* Plantation: collapsible species, canonical facts and linked discussions.
+   Shared palette tokens only; every status also has a text label. */
 
 .pl-head { max-width: 60rem; }
 .pl-head .lead { max-width: 54rem; }
-
-.pl-local {
-  max-width: 60rem;
-  margin: 1.2rem 0;
-  padding: .8rem 1rem;
-  border-left: 4px solid var(--cyan);
-  border-radius: 0 10px 10px 0;
-  background: var(--surface-2);
-}
-.pl-local h2 { font-size: 1rem; margin-bottom: .3rem; }
-.pl-local p:last-child { margin-bottom: 0; }
-
 .pl-nav { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.2rem 0 0; }
 .pl-chip {
-  display: inline-block;
-  padding: .25rem .7rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--green-ink);
-  font-size: .88rem;
-  text-decoration: none;
+  display: inline-block; padding: .25rem .7rem; border: 1px solid var(--border);
+  border-radius: 999px; background: var(--surface); color: var(--green-ink);
+  font-size: .82rem; line-height: 1.35; text-decoration: none;
 }
 .pl-chip:hover { border-color: var(--green); }
+.pl-links { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 0; }
 
 .pl-species {
-  margin-top: 2rem;
-  padding: 18px;
+  margin-top: 1rem; padding: 0; overflow: clip;
   scroll-margin-top: calc(var(--tabs-h) + 14px);
 }
-.pl-species-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; }
-.pl-species-head h2 { margin: 0; }
-.pl-sci { font-style: italic; font-weight: 600; }
+.pl-species-sum {
+  display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .65rem;
+  align-items: center; padding: 14px 18px; cursor: pointer; list-style: none;
+}
+.pl-species-sum::-webkit-details-marker { display: none; }
+.pl-species-sum::before {
+  content: '+'; display: inline-grid; place-items: center; width: 1.5em; height: 1.5em;
+  border: 1px solid var(--border); border-radius: 50%; font-weight: 700;
+  color: var(--green-ink); background: var(--surface-2);
+}
+.pl-species[open] > .pl-species-sum::before { content: '−'; }
+.pl-species[open] > .pl-species-sum { border-bottom: 1px solid var(--hairline); }
+.pl-species-name { font-size: 1.08rem; font-weight: 700; }
+.pl-sci { color: var(--ink-2); font-weight: 500; }
+.pl-species-body { padding: 4px 18px 18px; }
+.pl-species-head { display: flex; flex-wrap: wrap; gap: .4rem; }
 .pl-common { color: var(--ink-2); }
-.pl-links { display: flex; flex-wrap: wrap; gap: .4rem; margin: .65rem 0 0; }
 
-.pl-facts { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 1rem; }
-.pl-fact { padding: 0; box-shadow: none; }
+.pl-facts-section, .pl-discussion, .pl-fact, .pl-compare {
+  scroll-margin-top: calc(var(--tabs-h) + 14px);
+}
+.pl-facts-section > h3 { margin-bottom: .7rem; font-size: 1.05rem; }
+.pl-facts { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.pl-fact { padding: .85rem .9rem; box-shadow: none; border: 1px solid var(--hairline); }
 .pl-fact-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; }
-.pl-fact h3 { font-size: .98rem; color: var(--green-ink); margin-bottom: .45rem; }
+.pl-fact h4 { margin: 0 0 .45rem; font-size: .96rem; color: var(--green-ink); }
+.pl-fact p { font-size: .9rem; }
+.pl-fact p:last-child { margin-bottom: 0; }
 .pl-status {
-  display: inline-block;
-  padding: .08rem .45rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--ink-2);
-  background: var(--surface-2);
-  font-size: .7rem;
-  line-height: 1.4;
+  display: inline-block; padding: .08rem .45rem; border: 1px solid var(--border);
+  border-radius: 999px; color: var(--ink-2); background: var(--surface-2);
+  font-size: .7rem; line-height: 1.4;
 }
 .pl-status-regional { border-color: var(--green); color: var(--green-ink); }
-.pl-status-supplier { border-color: var(--sand); }
 .pl-status-gap { border-color: var(--clay); color: var(--clay); }
-.pl-fact p:last-child, .pl-fact ul:last-child { margin-bottom: 0; }
-.pl-fact ul { padding-left: 1.2rem; }
 .pl-src { font-size: .8rem; color: var(--ink-2); margin: .55rem 0 0; }
 
-.pl-table-wrap { overflow-x: auto; margin-top: 1rem; }
-.pl-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-.pl-table caption { text-align: left; font-weight: 650; margin-bottom: .45rem; }
-.pl-table th, .pl-table td { padding: .55rem .65rem; border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top; }
-.pl-table thead th { color: var(--ink-2); font-size: .82rem; }
-.pl-table tbody th { font-weight: 650; }
-.pl-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-.pl-comparisons {
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--hairline);
+.pl-discussion {
+  margin-top: 1.1rem; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface-2);
 }
-.pl-comparisons h3 { font-size: 1.02rem; margin-bottom: .35rem; }
+.pl-discussion > summary {
+  display: flex; align-items: center; gap: .55rem; padding: .75rem .9rem;
+  cursor: pointer; color: var(--green-ink); font-weight: 650;
+}
+.pl-discussion[open] > summary { border-bottom: 1px solid var(--hairline); }
+.pl-discussion-count {
+  display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em;
+  margin-left: auto; padding: 0 .35em; border: 1px solid var(--border);
+  border-radius: 999px; background: var(--surface); font-size: .75rem;
+}
+.pl-discussion-body { padding: .2rem .9rem .9rem; }
 .pl-compare-note { color: var(--ink-2); font-size: .88rem; }
 .pl-compare-list {
-  display: grid;
-  gap: .75rem;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   margin-top: .75rem;
 }
-.pl-compare {
-  padding: .75rem .85rem;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-}
+.pl-compare { padding: .75rem .85rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
 .pl-compare-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; }
-.pl-compare h4 { margin: 0; font-size: .92rem; color: var(--green-ink); }
+.pl-compare h4 { margin: 0; font-size: .94rem; color: var(--green-ink); }
 .pl-compare-kind {
-  display: inline-block;
-  padding: .08rem .45rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--ink-2);
-  background: var(--surface);
-  font-size: .68rem;
-  line-height: 1.4;
+  display: inline-block; padding: .08rem .45rem; border: 1px solid var(--border);
+  border-radius: 999px; color: var(--ink-2); background: var(--surface-2);
+  font-size: .68rem; line-height: 1.4;
 }
 .pl-compare-different { border-color: var(--clay); color: var(--clay); }
 .pl-compare-same { border-color: var(--green); color: var(--green-ink); }
 .pl-compare-partial { border-color: var(--sand); }
 .pl-compare-gap { border-color: var(--clay); }
-.pl-compare p { font-size: .86rem; }
+.pl-compare p { font-size: .88rem; }
 .pl-compare p:last-child { margin-bottom: 0; }
-
-.pl-region {
-  margin-top: 1rem;
-  padding: .75rem .9rem;
-  background: var(--note);
-  border-radius: 10px;
-  font-size: .92rem;
-}
-.pl-region h3 { font-size: .95rem; }
-.pl-region p:last-child { margin-bottom: 0; }
 
 .pl-sources { margin-top: 2.5rem; }
 .pl-sources li { margin-bottom: .55rem; overflow-wrap: anywhere; }
 
 @media (max-width: 600px) {
-  .pl-species { padding: 14px; }
-  .pl-facts, .pl-compare-list { grid-template-columns: 1fr; }
+  .pl-species-sum { grid-template-columns: auto 1fr; padding: 12px 13px; }
+  .pl-species-sum .pl-sci { grid-column: 2; }
+  .pl-species-body { padding: 4px 13px 14px; }
+  .pl-facts, .pl-compare-list { grid-template-columns: minmax(0, 1fr); }
 }

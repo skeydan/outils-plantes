@@ -1,6 +1,5 @@
-// Sources of the cuttings and layering tab. One entry per reference; every
-// claim in data.js points here by id. DOIs, pages and URLs were checked one
-// by one; commercial blogs and newspaper articles are not used.
+// Sources for the cuttings and layering tab. One entry per reference;
+// factual claims in data.js point here by id.
 export const SOURCES = [
   {
     id: 'hartmann2011',

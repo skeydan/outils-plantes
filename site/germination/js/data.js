@@ -1,6 +1,5 @@
-// Germination data. Every species entry is written from the cited sources;
-// the PDF this tab started from is treated as untrusted data and corrected in
-// CORRECTIONS below. Bilingual text is {en, fr}; the language helper picks one.
+// Germination data. Every species entry is written from the cited sources.
+// Bilingual text is {en, fr}; the language helper picks one.
 // Dormancy-breaking recommendations and ecology live in recommendations.js and
 // are merged into each species below, so a species record is complete here.
 import { RECOMMENDATIONS } from './recommendations.js';
@@ -230,7 +229,7 @@ const SPECIES_BASE = [
       en: 'A very small dark seed in a fleshy berry. The embryo is mature; dormancy is physiological and is lifted by cold. The dry seed stores well (orthodox), but the cold treatment only acts on hydrated seed.',
       fr: 'Une très petite graine sombre dans une baie charnue. L’embryon est mûr ; la dormance est physiologique et se lève au froid. La graine sèche se conserve bien (orthodoxe), mais le froid n’agit que sur une graine hydratée.',
     },
-    treatments: ['cold'],
+    treatments: ['cold', 'ga'],
     protocol: {
       en: 'Stratify moist for at least 3 weeks at 2–5 °C, then sow on the surface of moist compost at alternating 20/30 °C. Shade is unfavourable: a far-red light pulse inhibits germination, while red light has no effect.',
       fr: 'Stratifier au frais et humide pendant au moins 3 semaines à 2–5 °C, puis semer en surface sur un terreau humide à températures alternées 20/30 °C. L’ombre est défavorable : une impulsion de lumière rouge lointain inhibe la germination, alors que la lumière rouge est sans effet.',
@@ -602,50 +601,100 @@ const SPECIES_BASE = [
     common: { fr: ['pitaya', 'fruit du dragon'], en: ['dragon fruit', 'pitaya'], de: ['Drachenfrucht'] },
     dormancy: 'nd',
     seed: {
-      en: 'A tiny black seed in a juicy, many-seeded berry. Fresh seed germinates readily and is not dormant.',
-      fr: 'Une minuscule graine noire dans une baie juteuse à nombreuses graines. Les graines fraîches germent facilement et ne sont pas dormantes.',
+      en: 'A tiny black seed in a juicy, white-fleshed berry. Ruths and Lone obtain high germination without GA₃ or scarification; the authors do not assign a Baskin dormancy class. ND is used here for the absence of a dormancy-breaking treatment, not as a class measured by those papers.',
+      fr: 'Une minuscule graine noire dans une baie juteuse à chair blanche. Ruths et Lone obtiennent une germination élevée sans GA₃ ni scarification ; les auteurs n’attribuent pas de classe de dormance de Baskin. ND indique ici l’absence de traitement de levée, pas une classe mesurée dans ces articles.',
     },
-    treatments: ['fresh', 'light', 'ga'],
+    treatments: ['mechanical', 'light', 'ga'],
     protocol: {
-      en: 'Wash the seed free of pulp, sow on the surface of a well-drained mix and keep warm in the light. A 100 ppm GA₃ soak improved germination in trials.',
-      fr: 'Laver les graines pour retirer la pulpe, semer en surface sur un substrat bien drainé et garder chaud à la lumière. Un trempage à 100 ppm de GA₃ a amélioré la germination dans les essais.',
+      en: 'Keep the experimental routes separate. Ruths: sieve under running water and dry in shade for 48 h. Lone: ferment pulp for 48 h in water + 2.5% sugar, rinse and dry in shade for 48 h, then store the lot for 20 days at 6–9 °C and 75% RH; that storage was not a compared treatment. Sow on moist paper with a 12 h photoperiod. Ruths counts normal seedlings on day 11; Lone counts daily for 30 days. A 100 ppm GA₃ soak before sowing remains a separate option from Anagha et al., with duration unspecified.',
+      fr: 'Garder les voies expérimentales séparées. Ruths : tamis sous eau courante puis séchage à l’ombre 48 h. Lone : fermentation de la pulpe 48 h dans eau + sucre à 2,5 %, rinçage et séchage à l’ombre 48 h, puis stockage du lot 20 jours à 6–9 °C et 75 % HR ; ce stockage n’est pas un traitement comparé. Semer sur papier humidifié sous photopériode de 12 h. Ruths compte les plantules normales au 11e jour ; Lone compte quotidiennement pendant 30 jours. Un trempage à 100 ppm de GA₃ avant semis reste une option distincte d’Anagha et al., sans durée précisée.',
     },
     sowing: {
-      temp: '25–30 °C',
-      depth: { en: 'surface', fr: 'surface' },
-      light: { en: 'surface sowing, exposed to light', fr: 'semis en surface, à la lumière' },
-      time: { en: '1–3 weeks', fr: '1–3 semaines' },
+      temp: 'Ruths: 25 °C or 20–30 °C alternating; Lone: 25 or 30 °C constant, or 20–30 °C alternating; 25–30 °C in the other records',
+      depth: { en: 'Surface in the cultivation guides; on moist paper, with no burial depth indicated, in Ruths and Lone', fr: 'Surface dans les guides de culture ; sur papier humidifié, sans profondeur d’enfouissement indiquée, chez Ruths et Lone' },
+      light: { en: '12 h photoperiod in the thermal trials; after about one year at 10 ± 2 °C, Ruths measures 75% with light versus 46% without at 25 °C on day 11', fr: 'Photopériode de 12 h dans les essais thermiques ; après environ un an à 10 ± 2 °C, Ruths mesure 75 % avec lumière contre 46 % sans à 25 °C au 11e jour' },
+      time: { en: '1–3 weeks in the cultivation guides and 2–4 at one vendor; within 3 weeks (University of Guam); day-11 count (Ruths) or 30-day follow-up (Lone)', fr: '1–3 semaines dans les guides de culture et 2–4 chez un semencier ; en au plus 3 semaines (Université de Guam) ; comptage au 11e jour (Ruths) ou suivi de 30 jours (Lone)' },
     },
     note: {
-      en: 'No cold and no scarification. The seed is tiny: sow on the surface without burying it. Part of the light evidence comes from work on the closely related Hylocereus setaceus.',
-      fr: 'Ni froid ni scarification. La graine est minuscule : semer en surface sans l’enterrer. Une partie des données sur la lumière provient de travaux sur l’espèce voisine Hylocereus setaceus.',
+      en: 'Do not average the lots. Ruths, H. undatus: 83/92/94/91/61% at 15/20/25/30/35 °C, 88% at 15–25 °C and 89% at 20–30 °C; T50 is 3.04 days at 25 °C and 2.60 days at 20–30 °C. Lone, PB: 95/97/98/92/50% at 15/20/25/30/35 °C, 97% at 15–25 °C, 93% at 20–30 °C and 30% at 25–35 °C. The light result follows approximately one year of storage and is not a general fresh-seed comparison. No scarification trial is reported in Ruths or Lone.',
+      fr: 'Ne pas moyenner les lots. Ruths, H. undatus : 83/92/94/91/61 % à 15/20/25/30/35 °C, 88 % à 15–25 °C et 89 % à 20–30 °C ; T50 de 3,04 jours à 25 °C et 2,60 jours à 20–30 °C. Lone, PB : 95/97/98/92/50 % à 15/20/25/30/35 °C, 97 % à 15–25 °C, 93 % à 20–30 °C et 30 % à 25–35 °C. Le résultat de lumière suit environ un an de stockage et n’est pas une comparaison générale sur graine fraîche. Aucun essai de scarification n’est rapporté chez Ruths ou Lone.',
     },
-    sources: ['biotecnia2025', 'ijas2024', 'hylocereus2007'],
+    sources: ['biotecnia2025', 'ijas2024', 'hylocereus2007', 'ruths2019', 'lone2014', 'uog-dragon-fruit', 'vendor-085', 'vendor-117'],
   },
   {
     id: 'selenicereus-costaricensis', name: 'Selenicereus costaricensis', author: '(F.A.C.Weber) S.Arias & N.Korotkova', family: 'Cactaceae',
     common: { fr: ['pitaya rouge', 'fruit du dragon rouge', 'fruit du dragon rose'], en: ['red-fleshed dragon fruit', 'pink dragon fruit', 'Costa Rican pitaya'], de: ['Rote Drachenfrucht'] },
     dormancy: 'nd',
     seed: {
-      en: 'A tiny black seed in a red-fleshed, many-seeded berry. Fresh seed germinates readily and is not dormant.',
-      fr: 'Une minuscule graine noire dans une baie à chair rouge et à nombreuses graines. Les graines fraîches germent facilement et ne sont pas dormantes.',
+      en: 'A tiny black seed in a red- to magenta-fleshed berry. The direct sowing guide used here is Quinta’s species page. Lone’s PH1 and PH2 lots are hybrids between H. undatus and H. costaricensis, not pure S. costaricensis lots; their percentages are not assigned to this species. ND remains an operational label pending a direct dormancy study.',
+      fr: 'Une minuscule graine noire dans une baie à chair rouge ou magenta. Le guide de semis direct utilisé ici est la page de Quinta pour cette espèce. Les lots PH1 et PH2 de Lone sont des hybrides entre H. undatus et H. costaricensis, pas des lots purs de S. costaricensis ; leurs pourcentages ne lui sont pas attribués. ND reste une étiquette opérationnelle en attendant une étude directe de la dormance.',
     },
-    treatments: ['fresh', 'light', 'ga'],
+    treatments: ['mechanical', 'soak', 'light', 'ga'],
     protocol: {
-      en: 'Wash the seed free of pulp, sow on the surface of a well-drained mix and keep warm in the light. A 100 ppm GA₃ soak improved germination in trials on the closely related Selenicereus undatus.',
-      fr: 'Laver les graines pour retirer la pulpe, semer en surface sur un substrat bien drainé et garder chaud à la lumière. Un trempage à 100 ppm de GA₃ a amélioré la germination dans les essais sur l’espèce voisine Selenicereus undatus.',
+      en: 'Quinta gives a species-specific guide: soak for 24 h in room-temperature water, sow lightly covered in a draining cactus mix with perlite or sand, keep humid but not waterlogged, at 20–30 °C with 21 °C listed as ideal; germination in 10–42 days and light listed as indifferent. Washing off pulp and the 100 ppm GA₃ soak are transfers from S. undatus, not measurements on a pure S. costaricensis lot. GA₃ is therefore hypothetical here.',
+      fr: 'Quinta donne un guide propre à l’espèce : trempage 24 h dans l’eau à température ambiante, semis légèrement couvert dans un mélange de cactus avec perlite ou sable drainant, humidité élevée sans détremper, à 20–30 °C avec 21 °C indiqué comme idéal ; germination en 10–42 jours et lumière dite indifférente. Le retrait de la pulpe et le trempage à 100 ppm de GA₃ sont des transferts depuis S. undatus, pas des mesures sur lot pur de S. costaricensis. Le GA₃ est donc hypothétique ici.',
     },
     sowing: {
-      temp: '25–30 °C',
-      depth: { en: 'surface', fr: 'surface' },
-      light: { en: 'surface sowing, exposed to light', fr: 'semis en surface, à la lumière' },
-      time: { en: '1–3 weeks', fr: '1–3 semaines' },
+      temp: '20–30 °C with 21 °C ideal (Quinta); 25–30 °C in the transfer from S. undatus',
+      depth: { en: 'Lightly covered, with the seed pressed into the substrate (Quinta); surface sowing in the transfer from S. undatus', fr: 'Légèrement couverte, avec la graine pressée dans le substrat (Quinta) ; semis en surface dans le transfert depuis S. undatus' },
+      light: { en: 'Listed as indifferent; warm location with indirect sunlight (Quinta)', fr: 'Dite indifférente ; emplacement chaud à lumière indirecte (Quinta)' },
+      time: { en: '10–42 days (Quinta); 1–3 weeks in the transfer from S. undatus', fr: '10–42 jours (Quinta) ; 1–3 semaines dans le transfert depuis S. undatus' },
     },
     note: {
-      en: 'No cold and no scarification. The red-fleshed S. costaricensis shares the non-dormant, surface-sow treatment of the white-fleshed S. undatus.',
-      fr: 'Ni froid ni scarification. S. costaricensis à chair rouge partage le traitement non dormant, en surface, de S. undatus à chair blanche.',
+      en: 'Do not use the Lone PH1/PH2 hybrid results as pure-species evidence. Flesh colour is not a sufficient identification criterion. The transfer from S. undatus also gives surface sowing, 25–30 °C and 1–3 weeks; these remain transfer values, not direct measurements. No direct GA₃ or scarification trial on a pure S. costaricensis lot was found in the consulted sources.',
+      fr: 'Ne pas utiliser les résultats des hybrides PH1/PH2 de Lone comme preuve pour l’espèce pure. La couleur de la chair ne suffit pas à identifier l’espèce. Le protocole transferré de S. undatus indique aussi un semis en surface, 25–30 °C et 1–3 semaines ; ces valeurs restent des transferts, pas des mesures directes. Aucun essai direct de GA₃ ou de scarification sur lot pur de S. costaricensis n’a été trouvé dans les sources consultées.',
     },
-    sources: ['biotecnia2025', 'ijas2024', 'hylocereus2007'],
+    sources: ['biotecnia2025', 'ijas2024', 'lone2014', 'gbif-costaricensis', 'vendor-006'],
+  },
+  {
+    id: 'selenicereus-megalanthus', name: 'Selenicereus megalanthus', author: '(K.Schum. ex Vaupel) Moran', family: 'Cactaceae',
+    common: { fr: ['pitaya jaune', 'fruit du dragon jaune'], en: ['yellow pitahaya', 'yellow dragon fruit'], de: ['Gelbe Pitahaya'] },
+    dormancy: 'nd',
+    seed: {
+      en: 'A tiny black seed in a yellow, white-fleshed berry. In the Lone lot, seed germinates without GA₃ or scarification; the authors do not assign a Baskin dormancy class. ND is used only for the absence of a dormancy-breaking treatment, not as a measured class.',
+      fr: 'Une minuscule graine noire dans une baie jaune à chair blanche. Dans le lot de Lone, les graines germent sans GA₃ ni scarification ; les auteurs n’attribuent pas de classe de dormance de Baskin. ND indique seulement l’absence de traitement de levée, pas une classe mesurée.',
+    },
+    treatments: ['mechanical', 'soak', 'light', 'ga'],
+    protocol: {
+      en: 'Lone: ferment pulp for 48 h in water + 2.5% sugar, rinse, dry in shade for 48 h; the lot is then stored for 20 days at 6–9 °C and 75% RH, a preparation step whose effect was not compared. Sow on paper moistened with 2.5 times its dry mass in water, with a 12 h photoperiod. At 25 °C this lot reaches 88%, its maximum, with a mean germination time of 5.28 days and daily counts for 30 days. Onszaden separately gives 20–25 °C, 1–2 seed thicknesses deep and no pretreatment; Whimsy and Wonder gives 21–29 °C and several weeks to months.',
+      fr: 'Lone : fermentation de la pulpe 48 h dans eau + sucre à 2,5 %, rinçage, séchage à l’ombre 48 h ; le lot est ensuite stocké 20 jours à 6–9 °C et 75 % HR, préparation dont l’effet n’est pas comparé. Semer sur papier humidifié avec 2,5 fois sa masse sèche en eau, sous photopériode de 12 h. À 25 °C, ce lot atteint 88 %, son maximum, avec un temps moyen de germination de 5,28 jours et des comptages quotidiens pendant 30 jours. Onszaden indique séparément 20–25 °C, 1–2 épaisseurs de graine et aucun prétraitement ; Whimsy and Wonder indique 21–29 °C et plusieurs semaines à plusieurs mois.',
+    },
+    sowing: {
+      temp: '25 °C (Lone); 20–25 °C (Onszaden) or 21–29 °C (Whimsy and Wonder)',
+      depth: { en: 'Not indicated on paper in the trials; 1–2 seed thicknesses in compost (Onszaden)', fr: 'Non indiquée sur papier dans les essais ; 1–2 épaisseurs de graine dans le terreau (Onszaden)' },
+      light: { en: '12 h photoperiod (Lone); bright, out of direct sun after germination (Onszaden)', fr: 'Photopériode de 12 h (Lone) ; lumière vive hors soleil direct après la germination (Onszaden)' },
+      time: { en: 'Daily counts for 30 days and mean 5.28 days at 25 °C (Lone); several weeks to months (Whimsy and Wonder)', fr: 'Comptages quotidiens pendant 30 jours et temps moyen de 5,28 jours à 25 °C (Lone) ; plusieurs semaines à plusieurs mois (Whimsy and Wonder)' },
+    },
+    note: {
+      en: 'Lone: 75/69/88/70/30% at 15/20/25/30/35 °C, 63% at 15–25 °C, 70% at 20–30 °C and 22% at 25–35 °C. Rahman et al. separately report 90% germination of mature seed in vitro, MS basal medium for growth and 2 mg/L BAP for organogenesis; germination conditions are not specified in the abstract. Sorace’s 25% sucrose treatment for 5 days is unresolved: Table 1 gives 71% with sucrose versus 79% without at 21 days and IVG 1.36 versus 2.10, while the text and figure caption reverse the groups. No GA₃ or scarification trial was found; do not transfer the 100 ppm GA₃ dose from S. undatus.',
+      fr: 'Lone : 75/69/88/70/30 % à 15/20/25/30/35 °C, 63 % à 15–25 °C, 70 % à 20–30 °C et 22 % à 25–35 °C. Rahman et al. rapportent séparément 90 % de germination de graines matures in vitro, un milieu MS de base pour la croissance et 2 mg/L de BAP pour l’organogenèse ; les conditions de germination ne sont pas précisées dans le résumé. Le traitement de Sorace avec saccharose à 25 % pendant 5 jours reste non tranché : le tableau 1 donne 71 % avec saccharose contre 79 % sans à 21 jours et un IVG de 1,36 contre 2,10, tandis que le texte et la légende de la figure inversent les groupes. Aucun essai GA₃ ou scarification trouvé ; ne pas transposer les 100 ppm de GA₃ de S. undatus.',
+    },
+    sources: ['lone2014', 'rahman2015', 'sorace2016', 'gbif-megalanthus', 'uog-dragon-fruit', 'vendor-120', 'vendor-121'],
+  },
+  {
+    id: 'selenicereus-monacanthus', name: 'Selenicereus monacanthus', author: '(Lem.) D.R.Hunt', family: 'Cactaceae',
+    common: { fr: ['pitaya rouge', 'pitaya à chair rouge'], en: ['red-fleshed dragon fruit', 'red pitaya'], de: ['Rote Drachenfrucht'] },
+    dormancy: 'nd',
+    seed: {
+      en: 'A tiny black seed in a red-fleshed berry; Hylocereus polyrhizus is a synonym. Ruths measures 8.53% seed moisture and describes the lot as orthodox. High germination occurs without GA₃ or scarification, but the authors do not assign a Baskin dormancy class; ND is an operational label, not their classification.',
+      fr: 'Une minuscule graine noire dans une baie à chair rouge ; Hylocereus polyrhizus est un synonyme. Ruths mesure 8,53 % d’humidité des graines et décrit le lot comme orthodoxe. La germination est élevée sans GA₃ ni scarification, mais les auteurs n’attribuent pas de classe de dormance de Baskin ; ND est une étiquette opérationnelle, pas leur classification.',
+    },
+    treatments: ['mechanical', 'light', 'ga'],
+    protocol: {
+      en: 'Ruths: sieve under running water, dry in shade for 48 h, then sow on Gerbox paper moistened with 2.5 times its dry mass in water, four replicates of 50 seeds and a 12 h photoperiod; count normal seedlings on day 11. Lone uses a different lot: ferment pulp for 48 h in water + 2.5% sugar, rinse, dry for 48 h and store for 20 days at 6–9 °C and 75% RH before daily counts for 30 days. Do not average their results. No GA₃ or scarification treatment is documented for this species in these trials.',
+      fr: 'Ruths : tamis sous eau courante, séchage à l’ombre 48 h, puis semis sur papier Gerbox humidifié avec 2,5 fois sa masse sèche en eau, quatre répétitions de 50 graines et photopériode de 12 h ; comptage des plantules normales au 11e jour. Lone utilise un autre lot : fermentation de la pulpe 48 h dans eau + sucre à 2,5 %, rinçage, séchage 48 h et stockage 20 jours à 6–9 °C et 75 % HR avant comptages quotidiens pendant 30 jours. Ne pas moyenner leurs résultats. Aucun traitement GA₃ ou scarification n’est documenté pour cette espèce dans ces essais.',
+    },
+    sowing: {
+      temp: 'Ruths: 25 °C or 20–30 °C alternating; Lone: 20, 25 and 30 °C constant favourable, with a numerical maximum of 91% at 20 and 25 °C',
+      depth: { en: 'Not indicated: seed is placed on moist paper in both trials', fr: 'Non indiquée : les graines sont déposées sur papier humidifié dans les deux essais' },
+      light: { en: '12 h photoperiod; after about one year at 10 ± 2 °C, 69% with light versus 7% without at 25 °C on day 11 (Ruths)', fr: 'Photopériode de 12 h ; après environ un an à 10 ± 2 °C, 69 % avec lumière contre 7 % sans à 25 °C au 11e jour (Ruths)' },
+      time: { en: 'Day-11 count (Ruths) and 30-day follow-up (Lone); T50 2.44 days at 25 °C and 2.56 days at 20–30 °C (Ruths)', fr: 'Comptage au 11e jour (Ruths) et suivi de 30 jours (Lone) ; T50 de 2,44 jours à 25 °C et 2,56 jours à 20–30 °C (Ruths)' },
+    },
+    note: {
+      en: 'Keep the lots separate. Ruths, H. polyrhizus: 67/88/97/97/67% at 15/20/25/30/35 °C, 81% at 15–25 °C and 94% at 20–30 °C. Lone, PV: 86/91/91/86/40% at 15/20/25/30/35 °C, 85% at 15–25 °C, 80% at 20–30 °C and 82% at 25–35 °C; its maximum is 91% at 20 and 25 °C. Burial depth in compost and the precise alternation rhythm are not reported. No GA₃ or scarification dose is validated for S. monacanthus in the consulted sources.',
+      fr: 'Garder les lots séparés. Ruths, H. polyrhizus : 67/88/97/97/67 % à 15/20/25/30/35 °C, 81 % à 15–25 °C et 94 % à 20–30 °C. Lone, PV : 86/91/91/86/40 % à 15/20/25/30/35 °C, 85 % à 15–25 °C, 80 % à 20–30 °C et 82 % à 25–35 °C ; son maximum est 91 % à 20 et 25 °C. La profondeur d’enfouissement en terreau et le rythme précis des alternances ne sont pas rapportés. Aucune dose de GA₃ ou de scarification n’est validée pour S. monacanthus dans les sources consultées.',
+    },
+    sources: ['ruths2019', 'lone2014', 'gbif-monacanthus', 'uog-dragon-fruit'],
   },
   {
     id: 'actinidia-chinensis', name: 'Actinidia chinensis', author: 'Planch.', family: 'Actinidiaceae',
@@ -655,7 +704,7 @@ const SPECIES_BASE = [
       en: 'A very small dark seed in a fleshy, yellow-fleshed berry. The embryo is mature; dormancy is physiological and is lifted by cold, exactly as in the green kiwi.',
       fr: 'Une très petite graine sombre dans une baie charnue à chair jaune. L’embryon est mûr ; la dormance est physiologique et se lève au froid, exactement comme chez le kiwi vert.',
     },
-    treatments: ['cold'],
+    treatments: ['cold', 'ga'],
     protocol: {
       en: 'Stratify moist for 3–5 weeks at 2–5 °C, then sow on the surface of moist compost at alternating 20/30 °C. A one-day GA₃ soak can partly replace the cold.',
       fr: 'Stratifier au frais et humide pendant 3 à 5 semaines à 2–5 °C, puis semer en surface sur un terreau humide à températures alternées 20/30 °C. Un trempage de GA₃ d’un jour peut partiellement remplacer le froid.',
@@ -1381,16 +1430,34 @@ const HARDINESS = {
   'selenicereus-costaricensis': {
     frostSafe: false,
     text: {
-      en: 'USDA zone 10–11: a tropical cactus that sees no frost. The seed is non-dormant and needs no cold; keep the sowing frost-free and warm.',
-      fr: 'Zone USDA 10–11 : cactus tropical qui ne connaît pas le gel. La graine n’est pas dormante et n’a pas besoin de froid ; garder le semis hors gel et au chaud.',
+      en: 'Quinta lists USDA zone 10–11 for this species page. Keep the sowing frost-free and warm.',
+      fr: 'Quinta indique la zone USDA 10–11 pour cette fiche d’espèce. Garder le semis hors gel et au chaud.',
     },
+    sources: ['vendor-006'],
+  },
+  'selenicereus-megalanthus': {
+    frostSafe: false,
+    text: {
+      en: 'Onszaden lists a minimum temperature of 8 °C for the plant. Dragon fruit is tropical or subtropical; keep the sowing frost-free.',
+      fr: 'Onszaden indique une température minimale de 8 °C pour la plante. Le fruit du dragon est tropical ou subtropical ; garder le semis hors gel.',
+    },
+    sources: ['vendor-120', 'uog-dragon-fruit', 'mdpi-iberia-pitaya'],
+  },
+  'selenicereus-monacanthus': {
+    frostSafe: false,
+    text: {
+      en: 'A tropical dragon-fruit cactus; the Iberian review advises against open field in frost-prone sites. Keep the sowing frost-free.',
+      fr: 'Un cactus à fruit du dragon tropical ; la revue ibérique déconseille la pleine terre dans les sites exposés au gel. Garder le semis hors gel.',
+    },
+    sources: ['uog-dragon-fruit', 'mdpi-iberia-pitaya'],
   },
   'selenicereus-undatus': {
     frostSafe: false,
     text: {
-      en: 'USDA zone 10–11: a tropical cactus that sees no frost. The seed is non-dormant and needs no cold; keep the sowing frost-free and warm.',
-      fr: 'Zone USDA 10–11 : cactus tropical qui ne connaît pas le gel. La graine n’est pas dormante et n’a pas besoin de froid ; garder le semis hors gel et au chaud.',
+      en: 'World of Succulents lists USDA zones 10a–11b, 30–50 °F (−1.1 to 10 °C). Separately, the University of Guam gives 65–77 °F (18–25 °C) as the best tropical/subtropical growing range and the Iberian review advises against open field in frost-prone sites. Keep the sowing frost-free.',
+      fr: 'World of Succulents indique les zones USDA 10a–11b, 30–50 °F (−1,1 à 10 °C). Séparément, l’Université de Guam donne 65–77 °F (18–25 °C) comme plage de culture tropicale ou subtropicale optimale et la revue ibérique déconseille la pleine terre dans les sites exposés au gel. Garder le semis hors gel.',
     },
+    sources: ['wos-undatus', 'uog-dragon-fruit', 'mdpi-iberia-pitaya'],
   },
   'valeriana-officinalis': {
     frostSafe: true,
@@ -1512,7 +1579,7 @@ export const SPECIES = SPECIES_BASE.map((s) => {
   const hardiness = HARDINESS[s.id];
   if (!hardiness) throw new Error(`missing hardiness for ${s.id}`);
   return { ...s, hardiness, ecology: extra.ecology, recommendation: extra.recommendation };
-});
+}).sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
 export const STEPS = [
   {
@@ -1634,89 +1701,122 @@ export const CONFUSIONS = [
 
 export const CORRECTIONS = [
   {
-    title: { en: 'Most per-species DOIs in the source PDF are invented or point elsewhere', fr: 'La plupart des DOI par espèce du PDF sont inventés ou renvoient ailleurs' },
-    body: {
-      en: 'Checked one by one on Crossref: 10.1016/j.plantsci.2020.110712 resolves to a glycyrrhizin paper, 10.1016/j.fitote.2012.04.012 to a Berberis paper, 10.1016/j.envexpbot.2005.05.003 to a chromium/Vigna paper, 10.1016/j.jaridenv.2012.02.011 to an Owens Valley succession paper, 10.1016/j.scienta.2014.05.010 to a humic-acid paper; 10.1017/S096025852000012X, 10.1186/s12870-015-0563-7 and 10.1071/BT9960017 do not resolve. None of these DOIs are used in this tab; every reference below was checked separately.',
-      fr: 'Vérifiés un par un sur Crossref : 10.1016/j.plantsci.2020.110712 renvoie à un article sur la glycyrrhizine, 10.1016/j.fitote.2012.04.012 à un article sur Berberis, 10.1016/j.envexpbot.2005.05.003 à un article chrome/Vigna, 10.1016/j.jaridenv.2012.02.011 à une succession dans Owens Valley, 10.1016/j.scienta.2014.05.010 à un article sur les acides humiques ; 10.1017/S096025852000012X, 10.1186/s12870-015-0563-7 et 10.1071/BT9960017 ne se résolvent pas. Aucun de ces DOI n’est utilisé ici ; chaque référence ci-dessous a été vérifiée séparément.',
+    title: {
+      en: 'DOI checks: identifiers that resolve elsewhere or do not resolve',
+      fr: 'Vérification de DOI : identifiants renvoyant ailleurs ou ne se résolvant pas'
     },
+    body: {
+      en: 'Crossref resolves 10.1016/j.plantsci.2020.110712 to a glycyrrhizin paper, 10.1016/j.fitote.2012.04.012 to a Berberis paper, 10.1016/j.envexpbot.2005.05.003 to a chromium/Vigna paper, 10.1016/j.jaridenv.2012.02.011 to an Owens Valley succession paper and 10.1016/j.scienta.2014.05.010 to a humic-acid paper; 10.1017/S096025852000012X, 10.1186/s12870-015-0563-7 and 10.1071/BT9960017 do not resolve. These identifiers do not document the protocols presented here.',
+      fr: 'Crossref associe 10.1016/j.plantsci.2020.110712 à un article sur la glycyrrhizine, 10.1016/j.fitote.2012.04.012 à un article sur Berberis, 10.1016/j.envexpbot.2005.05.003 à un article chrome/Vigna, 10.1016/j.jaridenv.2012.02.011 à une succession dans Owens Valley et 10.1016/j.scienta.2014.05.010 à un article sur les acides humiques ; 10.1017/S096025852000012X, 10.1186/s12870-015-0563-7 et 10.1071/BT9960017 ne se résolvent pas. Ces identifiants ne documentent pas les protocoles présentés ici.'
+    }
   },
   {
-    title: { en: 'The coat-composition table is false precision', fr: 'Le tableau de composition des enveloppes est une fausse précision' },
-    body: {
-      en: 'The PDF gives layer counts (2–7), thicknesses (0.1–2 mm) and chemical percentages (lignin 10–70 %, cellulose 20–60 %, waxes, tannins, terpenes) for each species, with no source, and the figures contradict each other from row to row. These numbers are not repeated here. What matters for germination is qualitative: is the cover permeable or not, and is the embryo dormant or not.',
-      fr: 'Le PDF donne des nombres de couches (2–7), des épaisseurs (0,1–2 mm) et des pourcentages chimiques (lignine 10–70 %, cellulose 20–60 %, cires, tanins, terpènes) par espèce, sans source, et les chiffres se contredisent d’une ligne à l’autre. Ces nombres ne sont pas repris ici. Ce qui compte pour la germination est qualitatif : l’enveloppe est-elle perméable ou non, et l’embryon est-il dormant ou non.',
+    title: {
+      en: 'Seed-cover composition: no universal layer counts or chemical percentages',
+      fr: 'Composition des enveloppes : pas de nombres de couches ou de pourcentages chimiques universels'
     },
+    body: {
+      en: 'Generic layer counts (2–7), thicknesses (0.1–2 mm) and chemical percentages (lignin 10–70 %, cellulose 20–60 %, waxes, tannins, terpenes) are not retained without a source for the species, and contradictory rows cannot be averaged. For germination, the useful distinction is qualitative: is the cover permeable or not, and is the embryo dormant or not.',
+      fr: 'Des nombres génériques de couches (2–7), d’épaisseurs (0,1–2 mm) et de pourcentages chimiques (lignine 10–70 %, cellulose 20–60 %, cires, tanins, terpènes) ne sont pas retenus sans source propre à l’espèce, et des lignes contradictoires ne peuvent pas être moyennées. Pour la germination, la distinction utile est qualitative : l’enveloppe est-elle perméable ou non, et l’embryon est-il dormant ou non.'
+    }
   },
   {
-    title: { en: 'Citrus and Poncirus: “underdeveloped embryo, morphological dormancy” is wrong', fr: 'Citrus et Poncirus : « embryon sous-développé, dormance morphologique » est faux' },
-    body: {
-      en: 'The table describes both as having an underdeveloped embryo and morphological dormancy, while the treatment table says stratification is unnecessary. The second is right: citrus seeds have a fully developed embryo, are not dormant, and are desiccation-sensitive. The practical rule is fresh seed, no drying, no cold. The PDF contradicts itself and the first claim is the wrong one.',
-      fr: 'Le tableau décrit les deux comme ayant un embryon sous-développé et une dormance morphologique, alors que le tableau des traitements dit que la stratification est inutile. Le second a raison : les graines d’agrumes ont un embryon complètement formé, ne sont pas dormantes et sont sensibles au dessèchement. La règle pratique est graine fraîche, pas de séchage, pas de froid. Le PDF se contredit et c’est la première affirmation qui est fausse.',
+    title: {
+      en: 'Citrus and Poncirus: developed embryo, no morphological dormancy',
+      fr: 'Citrus et Poncirus : embryon développé, pas de dormance morphologique'
     },
-    src: ['luro2023', 'saipari1998'],
+    body: {
+      en: 'Citrus seeds have a fully developed embryo, are not dormant and are desiccation-sensitive. “Underdeveloped embryo” and morphological dormancy do not apply. The practical rule is fresh seed, no drying and no cold; stratification is unnecessary.',
+      fr: 'Les graines d’agrumes ont un embryon complètement formé, ne sont pas dormantes et sont sensibles au dessèchement. « Embryon sous-développé » et dormance morphologique ne s’appliquent pas. La règle pratique est graine fraîche, pas de séchage et pas de froid ; la stratification est inutile.'
+    },
+    src: [ 'luro2023', 'saipari1998' ]
   },
   {
-    title: { en: 'Eucalyptus deglupta: no scarification, no smoke, no cold', fr: 'Eucalyptus deglupta : ni scarification, ni fumée, ni froid' },
-    body: {
-      en: 'The table correctly says there is no morphological dormancy, but the treatment table then prescribes sandpaper, a 50 °C heat treatment, red light and liquid smoke. Most fresh eucalyptus seed needs no pretreatment; the seed is tiny and surface-sown, and light helps. Fire-related treatments belong to fire-adapted Australian species, not to this tropical one as a general rule.',
-      fr: 'Le tableau dit correctement qu’il n’y a pas de dormance morphologique, mais le tableau des traitements prescrit ensuite papier de verre, chaleur à 50 °C, lumière rouge et fumée liquide. La plupart des graines fraîches d’eucalyptus n’ont besoin d’aucun prétraitement ; la graine est minuscule et se sème en surface, et la lumière aide. Les traitements liés au feu concernent des espèces australiennes adaptées au feu, pas cette espèce tropicale en règle générale.',
+    title: {
+      en: 'Eucalyptus deglupta: no routine scarification, smoke or cold',
+      fr: 'Eucalyptus deglupta : pas de scarification, fumée ou froid de routine'
     },
-    src: ['wpsm', 'cabi-euc'],
+    body: {
+      en: 'Most fresh eucalyptus seed needs no pretreatment; the seed is tiny and surface-sown, and light helps. Sandpaper, a 50 °C heat treatment, red light and liquid smoke are not general treatments for this tropical species. Fire-related treatments belong to fire-adapted Australian species, not to this one as a general rule.',
+      fr: 'La plupart des graines fraîches d’eucalyptus n’ont besoin d’aucun prétraitement ; la graine est minuscule et se sème en surface, et la lumière aide. Papier de verre, chaleur à 50 °C, lumière rouge et fumée liquide ne sont pas des traitements généraux pour cette espèce tropicale. Les traitements liés au feu concernent des espèces australiennes adaptées au feu, pas celle-ci en règle générale.'
+    },
+    src: [ 'wpsm', 'cabi-euc' ]
   },
   {
-    title: { en: 'Pinus: acid and sandpaper are not recommended', fr: 'Pinus : l’acide et le papier de verre sont déconseillés' },
-    body: {
-      en: 'The PDF prescribes sandpaper (grade 120–180) or 30–60 minutes of sulfuric acid, plus a 50–60 °C heat shock. Pine seeds are not hard-coated. The Woody Plant Seed Manual says explicitly that acid scarification is not recommended for pine seeds. Fresh Pinus sylvestris needs 0 days of cold; stored seed needs 15–90 days of moist cold. Heat and acid damage the seed.',
-      fr: 'Le PDF prescrit du papier de verre (grain 120–180) ou 30–60 minutes d’acide sulfurique, plus un choc thermique à 50–60 °C. Les graines de pin ne sont pas à tégument dur. Le Woody Plant Seed Manual dit explicitement que la scarification acide est déconseillée pour les pins. Pinus sylvestris frais ne demande aucun jour de froid ; les graines stockées demandent 15–90 jours de froid humide. La chaleur et l’acide abîment la graine.',
+    title: {
+      en: 'Pinus: avoid acid, sandpaper and heat shock',
+      fr: 'Pinus : éviter acide, papier de verre et choc thermique'
     },
-    src: ['wpsm'],
+    body: {
+      en: 'Pine seeds are not hard-coated. The Woody Plant Seed Manual explicitly does not recommend acid scarification. Sandpaper (grade 120–180), 30–60 minutes of sulfuric acid and a 50–60 °C heat shock can damage the seed. Fresh Pinus sylvestris needs 0 days of cold; stored seed needs 15–90 days of moist cold.',
+      fr: 'Les graines de pin ne sont pas à tégument dur. Le Woody Plant Seed Manual déconseille explicitement la scarification acide. Papier de verre (grain 120–180), 30–60 minutes d’acide sulfurique et choc thermique à 50–60 °C peuvent abîmer la graine. Pinus sylvestris frais ne demande aucun jour de froid ; les graines stockées demandent 15–90 jours de froid humide.'
+    },
+    src: [ 'wpsm' ]
   },
   {
-    title: { en: 'Olive: crack the stone, then 30 days at 15 °C — not 4–8 weeks at 4 °C', fr: 'Olivier : fendre le noyau, puis 30 jours à 15 °C — pas 4–8 semaines à 4 °C' },
-    body: {
-      en: 'The PDF prescribes 4–8 weeks at 4 °C and a 10–15 minute acid dip. The olive protocol is mechanical: crack or clip the endocarp at the radicle end, soak 24 hours, then 30 days at 15 °C in the dark. Commercial acid softening uses 24–30 hours, not 10–15 minutes. Cold is not the key for this Mediterranean species.',
-      fr: 'Le PDF prescrit 4–8 semaines à 4 °C et un bain d’acide de 10–15 minutes. Le protocole de l’olivier est mécanique : fendre ou découper l’endocarpe du côté de la radicule, tremper 24 h, puis 30 jours à 15 °C à l’obscurité. L’amollissement commercial à l’acide dure 24–30 heures, pas 10–15 minutes. Le froid n’est pas la clé pour cette espèce méditerranéenne.',
+    title: {
+      en: 'Olive: crack the stone, then 30 days at 15 °C',
+      fr: 'Olivier : fendre le noyau, puis 30 jours à 15 °C'
     },
-    src: ['wpsm'],
+    body: {
+      en: 'The mechanical protocol is to crack or clip the endocarp at the radicle end, soak for 24 hours, then keep at 15 °C for 30 days in the dark. Commercial acid softening uses 24–30 hours, not 10–15 minutes. A generic 4–8 weeks at 4 °C is not the key treatment for this Mediterranean species.',
+      fr: 'Le protocole mécanique consiste à fendre ou découper l’endocarpe du côté de la radicule, tremper 24 h, puis maintenir 30 jours à 15 °C à l’obscurité. L’amollissement commercial à l’acide dure 24–30 heures, pas 10–15 minutes. Un traitement générique de 4–8 semaines à 4 °C n’est pas la clé pour cette espèce méditerranéenne.'
+    },
+    src: [ 'wpsm' ]
   },
   {
-    title: { en: 'Prunus cerasifera: 4–6 weeks of cold is far too short', fr: 'Prunus cerasifera : 4–6 semaines de froid est bien trop court' },
-    body: {
-      en: 'The PDF gives 4–6 weeks at 4 °C. Myrobalan plum has embryo dormancy, and its endocarp is permeable, not hard-seeded. The Woody Plant Seed Manual records 2 weeks of warm followed by about 196 days at 1/7 °C (65 % germination), and the text notes that 2 weeks at 20 °C before chilling promotes germination. In a garden, autumn sowing or a full winter of cold is the realistic treatment.',
-      fr: 'Le PDF donne 4–6 semaines à 4 °C. Le prunier myrobolan a une dormance embryonnaire, et son endocarpe est perméable, pas à tégument dur. Le Woody Plant Seed Manual rapporte 2 semaines de chaud puis environ 196 jours à 1/7 °C (65 % de germination), et le texte note que 2 semaines à 20 °C avant le froid favorisent la germination. Au jardin, le semis d’automne ou un hiver complet de froid est le traitement réaliste.',
+    title: {
+      en: 'Prunus cerasifera: 4–6 weeks of cold are too short',
+      fr: 'Prunus cerasifera : 4–6 semaines de froid sont trop courtes'
     },
-    src: ['wpsm'],
+    body: {
+      en: 'Myrobalan plum has embryo dormancy and a permeable endocarp, not a hard seed coat. The Woody Plant Seed Manual records 2 weeks of warm followed by about 196 days at 1/7 °C (65 % germination), and notes that 2 weeks at 20 °C before chilling promotes germination. A generic 4–6 weeks at 4 °C is too short; autumn sowing or a full winter of cold is the realistic garden treatment.',
+      fr: 'Le prunier myrobolan a une dormance embryonnaire et un endocarpe perméable, pas une enveloppe dure. Le Woody Plant Seed Manual rapporte 2 semaines de chaud puis environ 196 jours à 1/7 °C (65 % de germination), et note que 2 semaines à 20 °C avant le froid favorisent la germination. Un traitement générique de 4–6 semaines à 4 °C est trop court ; au jardin, le semis d’automne ou un hiver complet de froid est réaliste.'
+    },
+    src: [ 'wpsm' ]
   },
   {
-    title: { en: 'Rubus fruticosus: “no scarification, no cold” is the opposite of the evidence', fr: 'Rubus fruticosus : « ni scarification ni froid » est l’inverse des données' },
-    body: {
-      en: 'The PDF says no scarification, no stratification, stable 20–25 °C. The Woody Plant Seed Manual describes deep dormancy: acid scarification (blackberry seed tolerates up to several hours) followed by 60–120 days of cold, or mechanical removal of the endocarp; a cohort germinates over 2–3 seasons. GA₃ alone does not replace this.',
-      fr: 'Le PDF dit ni scarification, ni stratification, températures stables 20–25 °C. Le Woody Plant Seed Manual décrit une dormance profonde : scarification acide (la graine de ronce supporte jusqu’à plusieurs heures) suivie de 60–120 jours de froid, ou retrait mécanique de l’endocarpe ; une cohorte germe sur 2–3 saisons. Le GA₃ seul ne remplace pas cela.',
+    title: {
+      en: 'Rubus fruticosus: scarification and cold remain necessary for dormant lots',
+      fr: 'Rubus fruticosus : scarification et froid restent nécessaires pour les lots dormants'
     },
-    src: ['wpsm'],
+    body: {
+      en: '“No scarification, no cold” at stable 20–25 °C does not match the evidence for dormant blackberry seed. The Woody Plant Seed Manual describes deep dormancy: acid scarification (blackberry seed tolerates up to several hours) followed by 60–120 days of cold, or mechanical removal of the endocarp; a cohort germinates over 2–3 seasons. GA₃ alone does not replace this.',
+      fr: '« Ni scarification ni froid » à 20–25 °C stables ne correspond pas aux données pour les graines de ronce dormantes. Le Woody Plant Seed Manual décrit une dormance profonde : scarification acide (la graine de ronce supporte jusqu’à plusieurs heures) suivie de 60–120 jours de froid, ou retrait mécanique de l’endocarpe ; une cohorte germe sur 2–3 saisons. Le GA₃ seul ne remplace pas cela.'
+    },
+    src: [ 'wpsm' ]
   },
   {
-    title: { en: 'Hippophae, Ribes and Schisandra: the cold periods are too short or in the wrong order', fr: 'Hippophae, Ribes et Schisandra : les périodes de froid sont trop courtes ou dans le mauvais ordre' },
-    body: {
-      en: 'Hippophae: the PDF says 6–8 weeks at 4 °C; the manual says 90 days at 2–5 °C. Ribes rubrum and R. uva-crispa: the PDF gives 6–8 and 8–12 weeks; these are morphophysiological dormancies, and R. uva-crispa needs a warm phase before a long cold. Schisandra: the PDF gives 8–12 weeks of cold alone; the embryo needs a warm phase first (about 30 days at 15–20 °C), then 30–90 days of cold, with GA₃ after the cold.',
-      fr: 'Hippophae : le PDF dit 6–8 semaines à 4 °C ; le manuel dit 90 jours à 2–5 °C. Ribes rubrum et R. uva-crispa : le PDF donne 6–8 et 8–12 semaines ; ce sont des dormances morphophysiologiques, et R. uva-crispa a besoin d’une phase chaude avant un froid long. Schisandra : le PDF donne 8–12 semaines de froid seul ; l’embryon a d’abord besoin d’une phase chaude (environ 30 jours à 15–20 °C), puis de 30–90 jours de froid, avec du GA₃ après le froid.',
+    title: {
+      en: 'Hippophae, Ribes and Schisandra: cold duration and order matter',
+      fr: 'Hippophae, Ribes et Schisandra : durée et ordre du froid comptent'
     },
-    src: ['wpsm', 'ribes2020', 'zhang1999'],
+    body: {
+      en: 'Hippophae: the manual gives 90 days at 2–5 °C rather than a generic 6–8 weeks at 4 °C. Ribes rubrum and R. uva-crispa have morphophysiological dormancy; generic 6–8 and 8–12 week cold periods do not capture the required sequence, and R. uva-crispa needs a warm phase before a long cold. Schisandra: 8–12 weeks of cold alone are insufficient; the embryo needs a warm phase first (about 30 days at 15–20 °C), then 30–90 days of cold, with GA₃ after the cold.',
+      fr: 'Hippophae : le manuel donne 90 jours à 2–5 °C plutôt qu’un traitement générique de 6–8 semaines à 4 °C. Ribes rubrum et R. uva-crispa ont une dormance morphophysiologique ; les périodes génériques de 6–8 et 8–12 semaines ne rendent pas compte de la séquence requise, et R. uva-crispa a besoin d’une phase chaude avant un froid long. Schisandra : 8–12 semaines de froid seul ne suffisent pas ; l’embryon a d’abord besoin d’une phase chaude (environ 30 jours à 15–20 °C), puis de 30–90 jours de froid, avec du GA₃ après le froid.'
+    },
+    src: [ 'wpsm', 'ribes2020', 'zhang1999' ]
   },
   {
-    title: { en: 'Universal 72-hour soaks, red light and smoke are not general treatments', fr: 'Les trempages universels de 72 h, la lumière rouge et la fumée ne sont pas des traitements généraux' },
-    body: {
-      en: 'The PDF applies a 72-hour soak at 30 °C, red light at 660 nm and liquid smoke to species that do not need them. Soaking recalcitrant seeds for days is harmful; red light and smoke are species-specific cues, not general keys. Treatments in this tab are attached to the species that have evidence for them.',
-      fr: 'Le PDF applique un trempage de 72 h à 30 °C, de la lumière rouge à 660 nm et de la fumée liquide à des espèces qui n’en ont pas besoin. Faire tremper des graines récalcitrantes pendant des jours est nocif ; la lumière rouge et la fumée sont des signaux spécifiques, pas des clés générales. Les traitements de cet onglet sont rattachés aux espèces pour lesquelles il existe des données.',
+    title: {
+      en: 'Universal 72-hour soaks, red light and smoke are not general treatments',
+      fr: 'Les trempages universels de 72 h, la lumière rouge et la fumée ne sont pas des traitements généraux'
     },
-    src: ['luro2023', 'wpsm'],
+    body: {
+      en: 'A universal 72-hour soak at 30 °C, red light at 660 nm and liquid smoke are not general treatments. Soaking recalcitrant seeds for days is harmful; red light and smoke are species-specific cues. Treatments are attached to the species that have evidence for them.',
+      fr: 'Un trempage universel de 72 h à 30 °C, une lumière rouge à 660 nm et la fumée liquide ne sont pas des traitements généraux. Faire tremper des graines récalcitrantes pendant des jours est nocif ; la lumière rouge et la fumée sont des signaux propres à certaines espèces. Les traitements sont rattachés aux espèces pour lesquelles il existe des données.'
+    },
+    src: [ 'luro2023', 'wpsm' ]
   },
   {
-    title: { en: 'The 3 % H₂O₂ “disinfection” citation does not resolve', fr: 'La citation du bain de H₂O₂ à 3 % ne se résout pas' },
-    body: {
-      en: 'The treatment table gives a 5-minute dip in 3 % hydrogen peroxide as a disinfection step and cites Blom et al. (1992), DOI 10.1094/Phyto-82-1085, which Crossref does not return. Even taken as nursery practice, a disinfectant is not a dormancy treatment: it does not replace fresh seed for citrus. The recommendation above does not rely on it.',
-      fr: 'Le tableau des traitements donne un bain de 5 minutes dans du peroxyde d’hydrogène à 3 % comme désinfection et cite Blom et al. (1992), DOI 10.1094/Phyto-82-1085, que Crossref ne renvoie pas. Même pris comme pratique de pépinière, un désinfectant n’est pas un traitement de dormance : il ne remplace pas la graine fraîche chez les agrumes. La recommandation ci-dessus ne s’appuie pas dessus.',
+    title: {
+      en: 'The 3 % H₂O₂ “disinfection” citation does not resolve',
+      fr: 'La citation du bain de H₂O₂ à 3 % ne se résout pas'
     },
-    src: ['luro2023'],
-  },
+    body: {
+      en: 'A 5-minute dip in 3 % hydrogen peroxide as a disinfection step cites Blom et al. (1992), DOI 10.1094/Phyto-82-1085, which Crossref does not return. Even as nursery practice, a disinfectant is not a dormancy treatment: it does not replace fresh seed for citrus.',
+      fr: 'Un bain de 5 minutes dans du peroxyde d’hydrogène à 3 % comme désinfection cite Blom et al. (1992), DOI 10.1094/Phyto-82-1085, que Crossref ne renvoie pas. Même comme pratique de pépinière, un désinfectant n’est pas un traitement de dormance : il ne remplace pas la graine fraîche chez les agrumes.'
+    },
+    src: [ 'luro2023' ]
+  }
 ];

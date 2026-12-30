@@ -7,7 +7,7 @@ export const SOURCES = [
  {
   "id": "powo",
   "short": "POWO / WCVP",
-  "text": "Royal Botanic Gardens, Kew. Plants of the World Online and its data backbone, the World Checklist of Vascular Plants (WCVP, release of 2026-06-10). The POWO website returns HTTP 403 (Cloudflare challenge), so WCVP records are read through the GBIF checklist dataset f382f0ce-323a-4091-bb9f-add557f3a9a2. Used for accepted names and authorities.",
+  "text": "Royal Botanic Gardens, Kew. Plants of the World Online and its data backbone, the World Checklist of Vascular Plants (WCVP, release of 2026-06-10). Used for accepted names and authorities. Some earlier records were read through the GBIF checklist dataset f382f0ce-323a-4091-bb9f-add557f3a9a2 when direct access returned HTTP 403; the Citrus records added here were opened directly on POWO.",
   "url": "https://powo.science.kew.org/"
  },
  {
@@ -285,5 +285,65 @@ export const SOURCES = [
   "short": "Lycium barbarum, species account",
   "text": "Lycium barbarum species account. Used for alternate or bundled leaves, axillary flower clusters, five stamens and the orange-red goji berry.",
   "url": "https://en.wikipedia.org/wiki/Lycium_barbarum"
+ },
+ {
+  "id": "icn-hybrids",
+  "short": "ICN, chapter H",
+  "text": "International Code of Nomenclature for algae, fungi, and plants, chapter H, Article H.3 and Recommendation H.3A.1. Used for the meaning of the multiplication sign in named hybrids and hybrid formulae, and for Note 1 stating that taxa of hybrid origin need not be designated as nothotaxa.",
+  "url": "https://www.iapt-taxon.org/nomen/pages/main/art_h3.html"
+ },
+ {
+  "id": "powo-citrus-deliciosa",
+  "short": "POWO, Citrus × aurantium f. deliciosa",
+  "text": "Plants of the World Online / WCVP record for Citrus × aurantium f. deliciosa (Ten.) M.Hiroe. Used for the accepted hybrid and its stated formula, C. maxima × C. reticulata.",
+  "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:890757-1"
+ },
+ {
+  "id": "dewiki-mandarine",
+  "short": "Mandarine, German Wikipedia",
+  "text": "German Wikipedia, Mandarine. Used for the German common name and the description of Citrus reticulata; POWO remains the authority for its nomenclatural status.",
+  "url": "https://de.wikipedia.org/wiki/Mandarine"
+ },
+ {
+  "id": "dewiki-satsuma",
+  "short": "Satsuma (Frucht), German Wikipedia",
+  "text": "German Wikipedia, Satsuma (Frucht). Used for the German common name, the naming history and the reported genetic origin of Citrus × unshiu; probable parentage is identified as such.",
+  "url": "https://de.wikipedia.org/wiki/Satsuma_(Frucht)"
+ },
+ {
+  "id": "dewiki-clementine",
+  "short": "Clementine (Frucht), German Wikipedia",
+  "text": "German Wikipedia, Clementine (Frucht). Used for the German common names Clementine and Klementine and for the reported mandarin × sweet-orange parentage of Citrus × clementina.",
+  "url": "https://de.wikipedia.org/wiki/Citrus_clementina"
+ },
+ {
+  "id": "dewiki-pampelmuse",
+  "short": "Pampelmuse, German Wikipedia",
+  "text": "German Wikipedia, Pampelmuse. Used for Pampelmuse as the German name of Citrus maxima, its distinction from Grapefruit and the flower and fruit description.",
+  "url": "https://de.wikipedia.org/wiki/Pampelmuse"
+ },
+ {
+  "id": "dewiki-grapefruit",
+  "short": "Grapefruit, German Wikipedia",
+  "text": "German Wikipedia, Grapefruit. Used for Grapefruit as the German name of Citrus × paradisi and for the reported pomelo × sweet-orange parentage.",
+  "url": "https://de.wikipedia.org/wiki/Grapefruit"
+ },
+ {
+  "id": "citrus-monograph",
+  "short": "Ancillo & Medina, Citrus",
+  "text": "Ancillo G. & Medina A., Citrus, Botanical Monographs volume 2, Botanic Garden of the Universitat de València (2015), ISBN 978-84-370-9632-2. Used for general Citrus floral structure, classification differences and reported parentage; uncertain origins are identified as such.",
+  "url": "http://www.jardibotanic.org/fotos/pdf/publicacion_3_84_CITRUS-ENGLISH.pdf"
+ },
+ {
+  "id": "thai-citrus-reticulata",
+  "short": "Jehlong & Wunnachit (2007)",
+  "text": "Jehlong I. & Wunnachit W. (2007), Floral Biology and Pollination of Neck Orange (Citrus reticulata Blanco), Thai Agricultural Research Journal 25(1): 58–73. Used for five sepals, five petals, 20 stamens and a superior ovary in the studied neck orange.",
+  "url": "https://doi.org/10.14456/thaidoa-agres.2007.2"
+ },
+ {
+  "id": "asianplant-citrus-maxima",
+  "short": "PROSEA, Citrus maxima",
+  "text": "PROSEA description of Citrus maxima reproduced by AsianPlant. Used for pentamerous flowers, 20–25(–35) stamens, 11–16 ovary loculi, leaf arrangement, inflorescence and fruit.",
+  "url": "https://asianplant.net/Rutaceae/Citrus_maxima.htm"
  }
 ];

@@ -83,12 +83,15 @@ a cited source, listed at the bottom of each tab.
   (`#graft/prunus-amygdalus--gf-677`).
 - **Taxonomy** (`#taxonomy`, code in `site/taxonomy/`): the classification
   from order to family (with, where useful, subfamily and tribe) to genus to
-  species. It holds **55 species**, including every species of the
+  species. It holds **57 species**, including every species of the
   germination, cuttings and breeding tabs: besides the crop, fruit and
   ornamental plants already there, it adds acacia, sweet orange, rainbow eucalyptus,
   Nyctanthes, olive, Scots pine, terebinth and pistachio, Poncirus, cherry plum, cornelian cherry and goji,
   Schisandra, the Chinese and hardy kiwis, three more pitayas, Chinese sea
-  buckthorn and six plums and almonds. For each species a schematic flower
+  buckthorn and six plums and almonds, plus mandarin and pomelo. Three named
+  citrus hybrids — satsuma, clementine and grapefruit — are also present;
+  the Citrus note explains × in named hybrids and parent formulae. For each
+  species a schematic flower
   of our own showing the sepals, petals, stamens and carpels and their count
   (∞ for "many", 0 for "absent"), the floral formula, symmetry, ovary
   position, sexuality, leaf arrangement (phyllotaxy), inflorescence and
@@ -255,12 +258,13 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   tree is the breeding tab's with the rootstocks under their plants, every
   species has a grafting answer (own or inherited), plants grown from
   cuttings or seed say so, every criterion has its card.
-- `tests/taxonomy.test.mjs`: the taxonomy tree is valid and sourced, all 55
+- `tests/taxonomy.test.mjs`: the taxonomy tree is valid and sourced, all 57
   species are under their genus (four to six levels), each has a complete
   and consistent flower (parts per whorl, symmetry, ovary including the
   gymnosperm `naked` state, sexuality, formula, phyllotaxy, inflorescence,
-  fruit), the counts below each node match, and search reaches them by
-  Latin, common and German name.
+  fruit), the counts below each node match, search reaches them by Latin,
+  common and German name, and the five citrus additions keep species and
+  named hybrids distinct.
 - `tests/species-links.test.mjs`: every species of the germination, cuttings
   and breeding tabs has a taxonomy entry; every manifest target exists in
   its tab; each tab maps each entry once; the reverse lookup is stable; and

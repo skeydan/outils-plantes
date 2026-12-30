@@ -69,6 +69,26 @@ test('the infraspecific taxa of the propagation tabs sit under their species or 
   }
 });
 
+test('the five citrus additions keep species and named hybrids distinct', () => {
+  const expected = {
+    'citrus-reticulata': ['species', 'Citrus reticulata', 'Mandarine'],
+    'citrus-unshiu': ['hybrid', 'Citrus × unshiu', 'Satsuma'],
+    'citrus-clementina': ['hybrid', 'Citrus × clementina', 'Clementine'],
+    'citrus-maxima': ['species', 'Citrus maxima', 'Pampelmuse'],
+    'citrus-paradisi': ['hybrid', 'Citrus × paradisi', 'Grapefruit'],
+  };
+  for (const [id, [rank, name, german]] of Object.entries(expected)) {
+    const e = index.byId.get(id);
+    assert.ok(e, `${id} is present`);
+    assert.equal(e.parent, 'citrus', `${id} parent`);
+    assert.equal(e.rank, rank, `${id} rank`);
+    assert.equal(e.name, name, `${id} botanical name`);
+    assert.ok(e.common?.de?.includes(german), `${id} German common name ${german}`);
+    assert.ok(e.names_src?.length, `${id} has a name source`);
+  }
+  assert.equal(TAXA.filter((e) => e.rank === 'species').length, 57);
+});
+
 test('every name, text and flower fact is sourced; every source is cited and linked', () => {
   const used = new Set();
   for (const e of TAXA) {
@@ -110,6 +130,8 @@ test('the starter species are present under their genus', () => {
     'juglans-regia': 'juglans',
     'acacia-baileyana': 'acacia',
     'citrus-sinensis': 'citrus',
+    'citrus-reticulata': 'citrus',
+    'citrus-maxima': 'citrus',
     'eucalyptus-deglupta': 'eucalyptus',
     'nyctanthes-arbor-tristis': 'nyctanthes',
     'olea-europaea': 'olea',
@@ -194,6 +216,11 @@ test('search reaches species by Latin, common and German name', () => {
   assert.ok(search(index, 'argousier').some((r) => r.id === 'hippophae-rhamnoides'));
   assert.ok(search(index, 'Sanddorn').some((r) => r.id === 'hippophae-rhamnoides'));
   assert.ok(search(index, 'Drachenfrucht').some((r) => r.id === 'selenicereus-undatus'));
+  assert.equal(top('Mandarine'), 'citrus-reticulata');
+  assert.equal(top('Satsuma'), 'citrus-unshiu');
+  assert.equal(top('Clementine'), 'citrus-clementina');
+  assert.equal(top('Pampelmuse'), 'citrus-maxima');
+  assert.equal(top('Grapefruit'), 'citrus-paradisi');
   // The Amaranthaceae and Rosaceae subfamilies and tribes are searchable too.
   assert.equal(top('Amaranthoideae'), 'amaranthoideae');
   assert.equal(top('Chenopodioideae'), 'chenopodioideae');
@@ -219,7 +246,7 @@ test('counts below each node match the displayed numbers', () => {
   assert.equal(count('saxifragales'), 3);
   assert.equal(count('fagales'), 1);
   assert.equal(count('fabales'), 1);
-  assert.equal(count('sapindales'), 4);
+  assert.equal(count('sapindales'), 6);
   assert.equal(count('myrtales'), 7);
   assert.equal(count('pinales'), 2);
   assert.equal(count('austrobaileyales'), 1);
@@ -244,7 +271,8 @@ test('counts below each node match the displayed numbers', () => {
   assert.equal(count('cactaceae'), 4);
   assert.equal(count('grossulariaceae'), 3);
   assert.equal(count('actinidiaceae'), 3);
-  assert.equal(count('rutaceae'), 2);
+  assert.equal(count('rutaceae'), 4);
+  assert.equal(count('citrus'), 3);
   assert.equal(count('anacardiaceae'), 2);
   assert.equal(count('myrtaceae'), 7);
   assert.equal(count('oleaceae'), 2);

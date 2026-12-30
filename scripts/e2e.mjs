@@ -573,7 +573,7 @@ for (const device of Object.keys(devices)) {
   }
   ok(taxa.length >= 8, `taxonomy: ${taxa.length} taxa rendered`);
   const spCount = await page.evaluate(async () => (await import('./taxonomy/js/taxa.js')).TAXA.filter((t) => t.rank === 'species').length);
-  ok(spCount === 55, `taxonomy: ${spCount} species (all propagation species included)`);
+  ok(spCount === 57, `taxonomy: ${spCount} species (all propagation species included)`);
   // A gymnosperm has no ovary: the row says “naked”, with no anatomy link.
   await page.evaluate(() => { location.hash = 'taxonomy/pinus-sylvestris'; });
   await page.waitForFunction(() => /Pinus sylvestris/.test(document.querySelector('.taxo-name')?.textContent ?? ''));

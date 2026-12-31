@@ -1,6 +1,8 @@
-// Sources of the taxonomy tab: accepted names, order/family placement, and the
-// flower facts (parts per whorl, symmetry, ovary, phyllotaxy, inflorescence,
-// fruit). Names and placement follow POWO/WCVP and WFO; the flower facts are
+// Sources of the taxonomy tab: accepted names, order/family placement, higher
+// clades, and the flower facts (parts per whorl, symmetry, ovary, phyllotaxy,
+// inflorescence, fruit). Names at formal ranks default to POWO/WCVP and WFO,
+// with per-entry exceptions cited in `names_src`; higher clades follow APG
+// IV/APweb and the references below. Flower facts are
 // textbook-standard values for these well-studied species, given per species
 // in `flower_src`.
 export const SOURCES = [
@@ -19,8 +21,86 @@ export const SOURCES = [
  {
   "id": "apweb",
   "short": "Stevens, APweb",
-  "text": "Stevens P.F. Angiosperm Phylogeny Website (Missouri Botanical Garden). Used for the placement of the orders (Poales, Caryophyllales, Lamiales, Rosales, Ericales, Saxifragales) and their families, following APG IV, and for the subfamilies and tribes of Rosaceae.",
+  "text": "Stevens P.F. Angiosperm Phylogeny Website (Missouri Botanical Garden). Used for the placement of orders and families following APG IV and the current APweb tree, including extant gymnosperms/Acrogymnospermae, Austrobaileyales before Mesangiosperms, magnoliids, monocots and eudicots, and for the subfamilies and tribes of Rosaceae.",
   "url": "https://www.mobot.org/MOBOT/research/APweb/"
+ },
+ {
+  "id": "apweb-magnoliales",
+  "short": "Stevens, APweb — Magnoliales",
+  "text": "Stevens P.F., Angiosperm Phylogeny Website, Magnoliales. Used for the order and its included families, and for Annonaceae: largely tropical, flowers typically 3-merous with K 3 and C 3 + 3, and fruit variation among lineages. The page heading gives Magnoliales Bromhead; the authority used in this tree is cited separately to Wikispecies rather than inferred from this heading.",
+  "url": "https://www.mobot.org/MOBOT/research/APweb/orders/magnolialesweb.htm"
+ },
+ {
+  "id": "wikispecies-magnoliales",
+  "short": "Wikispecies, Magnoliales",
+  "text": "Wikispecies, Magnoliales. Used for Magnoliales Juss. ex Bercht. & J.Presl (1820), its type genus Magnolia L. and the listed families. This notice is the authority source for the order name; APweb’s different heading authority is documented in the APweb-Magnoliales source.",
+  "url": "https://species.wikimedia.org/wiki/Magnoliales"
+ },
+ {
+  "id": "wikispecies-spermatophyta",
+  "short": "Wikispecies, Spermatophyta",
+  "text": "Wikispecies, Spermatophyta Willkomm, 1854. Used for the root name and author, Spermatophytina (auct.) among the listed synonyms, and the Angiospermae–Gymnospermae split. Its cladus treatment is contrasted with the subdivision treatment in ITIS to explain the unranked node used here.",
+  "url": "https://species.wikimedia.org/wiki/Spermatophyta"
+ },
+ {
+  "id": "itis-spermatophytina",
+  "short": "ITIS, Spermatophytina",
+  "text": "Integrated Taxonomic Information System, TSN 846504. Used for Spermatophytina as an accepted subdivision and for the common names spermatophytes and seed plants. This alternative rank is why the tree does not assign one universal division or subdivision to the root.",
+  "url": "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=846504"
+ },
+ {
+  "id": "springer-systematik",
+  "short": "Gemeinholzer, Systematik der Pflanzen kompakt",
+  "text": "Gemeinholzer B., Systematik der Pflanzen kompakt, Springer. The publisher’s table of contents lists Samenpflanzen (Spermatophyta), Nacktsamer (Gymnospermae), and Bedecktsamer oder Blütenpflanzen (Angiospermae, Angiospermen). Used for the German terms; the qualification of Blütenpflanzen follows the narrower and broader usages documented separately.",
+  "url": "https://www.springer.com/de/book/9783662552339"
+ },
+ {
+  "id": "brockhaus-samenpflanzen",
+  "short": "Brockhaus, Samenpflanzen",
+  "text": "Brockhaus Enzyklopädie, Samenpflanzen. Used for Spermatophytina and Spermatophyten, the older broad designation Blütenpflanzen, and the division of seed plants into Nacktsamer and Bedecktsamer.",
+  "url": "https://brockhaus.de/ecs/enzy/article/samenpflanzen"
+ },
+ {
+  "id": "brockhaus-bedecktsamer",
+  "short": "Brockhaus, Bedecktsamer",
+  "text": "Brockhaus Enzyklopädie, Bedecktsamer. Used for Angiospermen, ovules enclosed in the ovary, Blütenpflanzen im engeren Sinn, and the traditional division into Einkeimblättrige and Zweikeimblättrige.",
+  "url": "https://brockhaus.de/ecs/enzy/article/bedecktsamer"
+ },
+ {
+  "id": "dewiki-bedecktsamer",
+  "short": "Bedecktsamer, German Wikipedia",
+  "text": "German Wikipedia, Bedecktsamer, following APG IV (2016). Used for the German terms Mesangiospermen, Magnoliiden, Monokotyledonen and Eudikotyledonen, and for the early-diverging orders that do not form a monophyletic group.",
+  "url": "https://de.wikipedia.org/wiki/Bedecktsamer"
+ },
+ {
+  "id": "frwiki-apg4",
+  "short": "Classification APG IV, French Wikipedia",
+  "text": "French Wikipedia, Classification APG IV, simplified classification. Used only for the French vernacular labels Mésangiospermes, Magnoliidées, Monocotylédones and eudicotylédones; the phylogenetic placement itself is cited to the primary APG IV paper and APweb.",
+  "url": "https://fr.wikipedia.org/wiki/Classification_APG_IV"
+ },
+ {
+  "id": "apg4",
+  "short": "APG IV (2016)",
+  "text": "Angiosperm Phylogeny Group, An update of the Angiosperm Phylogeny Group classification for the orders and families of flowering plants: APG IV. Botanical Journal of the Linnean Society 181: 1–20 (2016), DOI 10.1111/boj.12385. Used for Mesangiosperms, Magnoliids, Monocots and Eudicots, the large tricolpate eudicot clade and the placement of orders, in figure 1 and the linear classification. PDF read through the Naturalis repository.",
+  "url": "https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf"
+ },
+ {
+  "id": "digitalatlas-angiosperms",
+  "short": "Digital Atlas of Ancient Life, angiosperm phylogeny",
+  "text": "Digital Atlas of Ancient Life, Overview of Angiosperm Phylogeny. Used for the monophyly of monocots and eudicots, the paraphyly of traditional dicots, two cotyledons as the ancestral condition, and tricolpate pollen as the eudicot synapomorphy.",
+  "url": "https://www.digitalatlasofancientlife.org/learn/embryophytes/angiosperms/angiosperm-phylogeny/"
+ },
+ {
+  "id": "thieme-samenpflanzen",
+  "short": "Thieme Biologie, Samenpflanzen",
+  "text": "Georg Thieme Verlag, Samenpflanzen biology reference page. Used for the traditional Monokotyledonen/Dikotyledonen split, one versus two cotyledons, the paraphyly of Dikotyledonen, the monophyly of Monokotyledonen and Eudikotyledonen, and two cotyledons as a plesiomorphic condition.",
+  "url": "https://www.thieme.de/de/samenpflanzen-11160.htm"
+ },
+ {
+  "id": "tuebingen-dicots",
+  "short": "Oberwinkler, Dicotyledoneae",
+  "text": "Oberwinkler F., Botanischer Garten Tübingen, Zweikeimblättrige Blütenpflanzen/Dicotyledoneae. Used for Monocotyledoneae and Dicotyledoneae terminology and for the statement that molecular data support monocot monophyly while traditional dicots are paraphyletic.",
+  "url": "https://dr-franz.oberwinkler.de/botanischer-garten-tuebingen/system/zweikeimblaettrige-bluetenpflanzen"
  },
  {
   "id": "fna-rosaceae",

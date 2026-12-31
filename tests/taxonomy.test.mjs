@@ -10,7 +10,7 @@ import { keysOf, cultivarParts, countBelow } from '../site/taxonomy/js/app.js';
 const index = buildIndex(TAXA, keysOf);
 const top = (q) => search(index, q)[0]?.id;
 const WHORLS = ['sepals', 'petals', 'stamens', 'carpels'];
-const RANKS = ['order', 'family', 'subfamily', 'tribe', 'genus', 'species', 'subspecies', 'variety', 'hybrid', 'cultivar'];
+const RANKS = ['clade', 'order', 'family', 'subfamily', 'tribe', 'genus', 'species', 'subspecies', 'variety', 'hybrid', 'cultivar'];
 
 test('the tree is valid: unique ids, parents exist, no cycles', () => {
   const byId = new Map(TAXA.map((e) => [e.id, e]));
@@ -20,6 +20,58 @@ test('the tree is valid: unique ids, parents exist, no cycles', () => {
     if (e.parent !== null) assert.ok(byId.has(e.parent), `${e.id} parent ${e.parent} missing`);
     pathTo(index, e.id); // throws on a cycle
   }
+});
+
+test('higher clades form one pruned APG tree, without a paraphyletic dicot branch', () => {
+  const parents = {
+    spermatophyta: null,
+    acrogymnospermae: 'spermatophyta',
+    angiospermae: 'spermatophyta',
+    mesangiosperms: 'angiospermae',
+    magnoliids: 'mesangiosperms',
+    monocots: 'mesangiosperms',
+    eudicots: 'mesangiosperms',
+    poales: 'monocots',
+    caryophyllales: 'eudicots',
+    lamiales: 'eudicots',
+    rosales: 'eudicots',
+    fagales: 'eudicots',
+    ericales: 'eudicots',
+    saxifragales: 'eudicots',
+    fabales: 'eudicots',
+    sapindales: 'eudicots',
+    myrtales: 'eudicots',
+    pinales: 'acrogymnospermae',
+    austrobaileyales: 'angiospermae',
+    cornales: 'eudicots',
+    solanales: 'eudicots',
+    dipsacales: 'eudicots',
+    magnoliales: 'magnoliids',
+  };
+  for (const [id, parent] of Object.entries(parents)) {
+    const e = index.byId.get(id);
+    assert.ok(e, `${id} is present`);
+    assert.equal(e.parent, parent, `${id} parent`);
+  }
+  for (const id of ['spermatophyta', 'acrogymnospermae', 'angiospermae', 'mesangiosperms', 'magnoliids', 'monocots', 'eudicots'])
+    assert.equal(index.byId.get(id).rank, 'clade', `${id} is an unranked clade`);
+  assert.deepEqual(index.roots, ['spermatophyta'], 'one root');
+  assert.equal(TAXA.some((e) => e.id === 'dicotyledoneae' || e.name === 'Dicotyledoneae'), false, 'no historical dicot branch');
+  assert.ok(pathTo(index, 'triticum-aestivum').includes('monocots'));
+  assert.ok(pathTo(index, 'annona-muricata').includes('magnoliids'));
+  assert.ok(pathTo(index, 'schisandra-chinensis').includes('austrobaileyales'));
+  assert.equal(pathTo(index, 'schisandra-chinensis').includes('mesangiosperms'), false, 'Austrobaileyales is outside Mesangiosperms');
+});
+
+test('Magnoliales and Annonaceae use specialized citations for name and description', () => {
+  const magnoliales = index.byId.get('magnoliales');
+  assert.ok(magnoliales.names_src.some((s) => s.k === 'gbif' && s.url.includes('/species/match?name=Magnoliales')), 'GBIF checks the accepted order');
+  assert.ok(magnoliales.names_src.some((s) => s.k === 'wikispecies-magnoliales'), 'Wikispecies supports the order authority');
+  assert.ok(magnoliales.taxonomy.src.some((s) => s.k === 'apweb' && s.url.includes('introductionnew.htm')), 'APweb introduction supports placement');
+  assert.ok(magnoliales.taxonomy.src.some((s) => s.k === 'apweb-magnoliales' && s.url.endsWith('#Magnoliales')), 'specialized APweb page supports the order description');
+  const annonaceae = index.byId.get('annonaceae');
+  assert.ok(annonaceae.taxonomy.src.some((s) => s.k === 'apweb-magnoliales' && s.url.endsWith('#Annonaceae')), 'specialized APweb anchor supports the family description');
+  assert.equal(annonaceae.taxonomy.src.some((s) => s.url.includes('introductionnew.htm')), false, 'general introduction is not used for family morphology');
 });
 
 test('cultivar is a distinct infraspecific rank, with a roman epithet', () => {
@@ -155,12 +207,12 @@ test('the starter species are present under their genus', () => {
     'prunus-spinosa': 'prunus',
   };
   for (const [sp, gen] of Object.entries(species)) under(sp, gen);
-  // Each species sits under family and order too: four levels, five when its
-  // family has a subfamily (Amaranthaceae here), six when it also has a tribe
-  // (Rosaceae here).
+  // Each species sits under family and order too. The four higher-clade
+  // levels make the usual path eight levels, nine with a subfamily and ten
+  // with a subfamily and tribe; Pinales and Austrobaileyales have six.
   for (const sp of Object.keys(species)) {
     const path = pathTo(index, sp);
-    assert.ok([4, 5, 6].includes(path.length), `${sp} depth ${path.length}`);
+    assert.ok([6, 8, 9, 10].includes(path.length), `${sp} depth ${path.length}`);
     assert.ok(path.includes('rosales') || path.includes('poales') || path.includes('caryophyllales')
       || path.includes('cornales') || path.includes('solanales')
       || path.includes('lamiales') || path.includes('ericales') || path.includes('saxifragales')
@@ -170,15 +222,28 @@ test('the starter species are present under their genus', () => {
   }
   for (const sp of ['prunus-dulcis', 'rubus-fruticosus', 'rubus-idaeus']) {
     const path = pathTo(index, sp);
-    assert.equal(path.length, 6, `${sp} depth with its subfamily and tribe`);
+    assert.equal(path.length, 10, `${sp} depth with its subfamily and tribe`);
     assert.ok(path.includes(sp.startsWith('prunus') ? 'amygdaleae' : 'rubeae'), `${sp} under its tribe`);
     assert.ok(path.includes(sp.startsWith('prunus') ? 'amygdaloideae' : 'rosoideae'), `${sp} under its subfamily`);
   }
   for (const [sp, sf] of [['amaranthus-caudatus', 'amaranthoideae'], ['chenopodium-quinoa', 'chenopodioideae']]) {
     const path = pathTo(index, sp);
-    assert.equal(path.length, 5, `${sp} depth with its subfamily`);
+    assert.equal(path.length, 9, `${sp} depth with its subfamily`);
     assert.ok(path.includes(sf), `${sp} under ${sf}`);
   }
+});
+
+test('all 57 species have the expected depth after the higher-clade reparenting', () => {
+  const depths = {};
+  for (const e of TAXA.filter((e) => e.rank === 'species')) {
+    const path = pathTo(index, e.id);
+    depths[path.length] = (depths[path.length] ?? 0) + 1;
+    if (path.includes('pinales') || path.includes('austrobaileyales')) assert.equal(path.length, 6, `${e.id} gymnosperm/early-angiosperm depth`);
+    else if (path.some((id) => index.byId.get(id).rank === 'tribe')) assert.equal(path.length, 10, `${e.id} tribe depth`);
+    else if (path.some((id) => index.byId.get(id).rank === 'subfamily')) assert.equal(path.length, 9, `${e.id} subfamily depth`);
+    else assert.equal(path.length, 8, `${e.id} ordinary depth`);
+  }
+  assert.deepEqual(depths, { 6: 3, 8: 41, 9: 2, 10: 11 });
 });
 
 test('each species has a complete, consistent flower', () => {
@@ -199,7 +264,7 @@ test('each species has a complete, consistent flower', () => {
   }
 });
 
-test('search reaches species by Latin, common and German name', () => {
+test('search reaches taxa by Latin, common, German and French name', () => {
   assert.equal(top('Triticum aestivum'), 'triticum-aestivum');
   assert.equal(top('blé noir'), 'fagopyrum-esculentum');
   assert.equal(top('quinoa'), 'chenopodium-quinoa');
@@ -221,6 +286,21 @@ test('search reaches species by Latin, common and German name', () => {
   assert.equal(top('Clementine'), 'citrus-clementina');
   assert.equal(top('Pampelmuse'), 'citrus-maxima');
   assert.equal(top('Grapefruit'), 'citrus-paradisi');
+  // The higher clades are searchable by their German and French labels too.
+  for (const [q, id] of Object.entries({
+    Samenpflanzen: 'spermatophyta',
+    Nacktsamer: 'acrogymnospermae',
+    Bedecktsamer: 'angiospermae',
+    'Blütenpflanzen': 'angiospermae',
+    Mesangiospermen: 'mesangiosperms',
+    Magnoliiden: 'magnoliids',
+    Monokotyledonen: 'monocots',
+    Eudikotyledonen: 'eudicots',
+    Monocotyledoneae: 'monocots',
+    'Mésangiospermes': 'mesangiosperms',
+    'Magnoliidées': 'magnoliids',
+    'Eudicotylédones': 'eudicots',
+  })) assert.equal(top(q), id, `search ${q}`);
   // The Amaranthaceae and Rosaceae subfamilies and tribes are searchable too.
   assert.equal(top('Amaranthoideae'), 'amaranthoideae');
   assert.equal(top('Chenopodioideae'), 'chenopodioideae');
@@ -234,6 +314,13 @@ test('search reaches species by Latin, common and German name', () => {
 
 test('counts below each node match the displayed numbers', () => {
   const count = (id) => descendantCount(index, id, (e) => e.rank === 'species');
+  assert.equal(count('spermatophyta'), 57);
+  assert.equal(count('acrogymnospermae'), 2);
+  assert.equal(count('angiospermae'), 55);
+  assert.equal(count('mesangiosperms'), 54);
+  assert.equal(count('magnoliids'), 1);
+  assert.equal(count('monocots'), 1);
+  assert.equal(count('eudicots'), 52);
   assert.equal(count('poales'), 1);
   assert.equal(count('caryophyllales'), 8);
   assert.equal(count('cornales'), 1);
@@ -250,6 +337,7 @@ test('counts below each node match the displayed numbers', () => {
   assert.equal(count('myrtales'), 7);
   assert.equal(count('pinales'), 2);
   assert.equal(count('austrobaileyales'), 1);
+  assert.equal(count('magnoliales'), 1);
   assert.equal(count('juglandaceae'), 1);
   assert.equal(count('juglans'), 1);
   assert.equal(count('amaranthaceae'), 2);

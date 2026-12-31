@@ -82,8 +82,16 @@ a cited source, listed at the bottom of each tab.
   instead. Search on plant, variety or rootstock names; a link per node
   (`#graft/prunus-amygdalus--gf-677`).
 - **Taxonomy** (`#taxonomy`, code in `site/taxonomy/`): the classification
-  from order to family (with, where useful, subfamily and tribe) to genus to
-  species. It holds **57 species**, including every species of the
+  from seed plants through unranked higher clades to order, family (with,
+  where useful, subfamily and tribe), genus and species. The pruned APG
+  IV/APweb tree starts at **Spermatophyta** (Samenpflanzen), separates
+  **Acrogymnospermae** (Nacktsamer) from **Angiospermae** (Bedecktsamer;
+  Blütenpflanzen im engeren Sinn), and places **Austrobaileyales** outside
+  **Mesangiosperms**, with **Magnoliids**, **Monocots** and **Eudicots**
+  inside the latter. Traditional **Dicotyledoneae** are paraphyletic: they
+  are explained in the Monocots/Eudicots notes, not drawn as a sister branch;
+  omitted lineages are not excluded from the clades. It holds **57 species**,
+  including every species of the
   germination, cuttings and breeding tabs: besides the crop, fruit and
   ornamental plants already there, it adds acacia, sweet orange, rainbow eucalyptus,
   Nyctanthes, olive, Scots pine, terebinth and pistachio, Poncirus, cherry plum, cornelian cherry and goji,
@@ -97,12 +105,14 @@ a cited source, listed at the bottom of each tab.
   position, sexuality, leaf arrangement (phyllotaxy), inflorescence and
   fruit; the author of each name. The pine is a gymnosperm: its ovary row
   says **naked** (no ovary), the carpels are 0 and the cone is marked as not
-  a true fruit. Names and placement follow POWO/WCVP and WFO, checked
-  against the GBIF backbone; the Rosaceae subfamilies and tribes follow APweb and Flora of
+  a true fruit. Names at formal ranks default to POWO/WCVP and WFO; exceptions
+  such as Spermatophyta and Magnoliales cite their own sources in `names_src`,
+  and GBIF is used where cited. Higher clades follow APG IV and APweb; the
+  Rosaceae subfamilies and tribes follow APweb and Flora of
   North America, the Amaranthaceae subfamilies follow Burnett (1835) and
   APweb, and the Juglandaceae sit in Fagales following APweb; the flower
   facts are per-species from regional floras and monographs. Search on Latin,
-  common and German names; a link per node (`#taxonomy/prunus-dulcis`).
+  common, German and French names; a link per node (`#taxonomy/prunus-dulcis`).
   Cross-links use a small manifest, `site/assets/species-links.js`, because
   the tabs do not always use the same name: *Prunus dulcis* is
   *P. amygdalus* in Breeding, *Rubus fruticosus* is the aggregate there, and
@@ -258,13 +268,15 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   tree is the breeding tab's with the rootstocks under their plants, every
   species has a grafting answer (own or inherited), plants grown from
   cuttings or seed say so, every criterion has its card.
-- `tests/taxonomy.test.mjs`: the taxonomy tree is valid and sourced, all 57
-  species are under their genus (four to six levels), each has a complete
-  and consistent flower (parts per whorl, symmetry, ovary including the
-  gymnosperm `naked` state, sexuality, formula, phyllotaxy, inflorescence,
-  fruit), the counts below each node match, search reaches them by Latin,
-  common and German name, and the five citrus additions keep species and
-  named hybrids distinct.
+- `tests/taxonomy.test.mjs`: the taxonomy tree is valid and sourced, one
+  Spermatophyta root and the exact higher-clade parents are checked (with no
+  paraphyletic Dicotyledoneae branch), all 57 species are under their genus
+  at the expected 6, 8, 9 or 10 levels, each has a complete and consistent
+  flower (parts per whorl, symmetry, ovary including the gymnosperm `naked`
+  state, sexuality, formula, phyllotaxy, inflorescence, fruit), the counts
+  below each node match, search reaches them by Latin, common, German and
+  French name, and the five citrus additions keep species and named hybrids
+  distinct.
 - `tests/species-links.test.mjs`: every species of the germination, cuttings
   and breeding tabs has a taxonomy entry; every manifest target exists in
   its tab; each tab maps each entry once; the reverse lookup is stable; and
@@ -288,8 +300,9 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   light and dark, French and English, into `/tmp/plantes-shots`); the tab
   bar (ARIA, keyboard, lazy loading, history, language switch keeps the
   route, old addresses, no request to another site); every anatomy entry
-  and every taxon opened; every drawing label checked to stay inside its
-  drawing in the three languages; the water calculators and the compartment
+  and every taxon opened; the taxonomy’s deep labels checked to fit their
+  panel; every drawing label checked to stay inside its drawing in the three
+  languages; the water calculators and the compartment
   examples; the microscope (verdicts for each combination, the image is
   drawn, dragging, a photograph that is not sharp enough says so, every
   specimen with every objective); fails on any console error, failed

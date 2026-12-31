@@ -1,80 +1,221 @@
-// A small, growing taxonomy: order -> family -> (subfamily) -> (tribe) ->
-// genus -> species, with for each species the flower (parts per whorl,
-// symmetry, ovary), phyllotaxy, inflorescence and fruit. Names and authorities
-// follow POWO/WCVP and WFO; the Rosaceae subfamilies and tribes follow APweb
-// and Flora of North America.
+// A small, growing taxonomy: unranked higher clades -> order -> family ->
+// (subfamily) -> (tribe) -> genus -> species, with for each species the flower
+// (parts per whorl, symmetry, ovary), phyllotaxy, inflorescence and fruit.
+// Names and authorities default to POWO/WCVP and WFO, with per-entry exceptions
+// cited in `names_src`; higher clades follow APG IV and APweb. The Rosaceae
+// subfamilies and tribes follow APweb and Flora of
+// North America. The tree is pruned to the taxa present: traditional
+// Dicotyledoneae are discussed in notes, not drawn as a paraphyletic clade.
 //
 // In `flower`, a whorl's `n` is the number of parts; `n: null` means "many",
 // `n: 0` means "absent". `fused: true` means the parts of that whorl are joined
 // (gamosepalous / gamopetalous / syncarpous). `note` is an optional {en, fr}.
 export const TAXA = [
+ // ---------------------------------------------------------- higher clades
+ // Unranked clades above the orders. APG names are informal where applicable.
+ // The tree is pruned to the taxa present: children shown are not an
+ // exhaustive list of sister lineages, and traditional Dicotyledoneae are
+ // discussed in the notes rather than drawn as a paraphyletic clade.
+ { id: 'spermatophyta', parent: null, rank: 'clade', name: 'Spermatophyta', author: 'Willkomm, 1854',
+   common: { fr: ['plantes à graines', 'spermatophytes'], en: ['seed plants', 'spermatophytes'], de: ['Samenpflanzen'] },
+   synonyms: ['Spermatophytina'],
+   names_src: [
+     { k: 'wikispecies-spermatophyta', url: 'https://species.wikimedia.org/wiki/Spermatophyta', loc: 'Spermatophyta Willkomm, 1854; Spermatophytina (auct.) among the listed synonyms' },
+     { k: 'itis-spermatophytina', url: 'https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=846504', loc: 'Spermatophytina, accepted subdivision; spermatophytes and seed plants' },
+     { k: 'springer-systematik', url: 'https://www.springer.com/de/book/9783662552339', loc: 'table of contents: Samenpflanzen (Spermatophyta)' },
+   ],
+   taxonomy: {
+     en: 'Seed plants: the root clade of this pruned tree, containing the extant gymnosperms and angiosperms shown here. Seedless vascular plants are not seed plants; fossil seed-plant groups are not added to this pruned tree. Spermatophyta and Spermatophytina are both used for seed plants, and their rank varies between classifications; this node is therefore an unranked clade, not a universally assigned division or subdivision.',
+     fr: 'Les plantes à graines : le clade racine de cet arbre élagué, qui contient les gymnospermes actuels et les angiospermes présentés ici. Les plantes vasculaires sans graines ne sont pas des plantes à graines ; les groupes fossiles de plantes à graines ne sont pas ajoutés à cet arbre élagué. Spermatophyta et Spermatophytina désignent tous deux les plantes à graines et leur rang varie selon les classifications : ce nœud est donc un clade sans rang formel, sans division ni subdivision universelle.',
+     src: [
+       { k: 'wikispecies-spermatophyta', url: 'https://species.wikimedia.org/wiki/Spermatophyta', loc: 'name, author and alternative treatment as a cladus' },
+       { k: 'itis-spermatophytina', url: 'https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=846504', loc: 'alternative treatment as an accepted subdivision' },
+       { k: 'brockhaus-samenpflanzen', url: 'https://brockhaus.de/ecs/enzy/article/samenpflanzen', loc: 'Samenpflanzen and their division into Nacktsamer and Bedecktsamer' },
+     ],
+   } },
+ { id: 'acrogymnospermae', parent: 'spermatophyta', rank: 'clade', name: 'Acrogymnospermae',
+   common: { fr: ['gymnospermes actuels', 'gymnospermes'], en: ['extant gymnosperms', 'gymnosperms'], de: ['Nacktsamer', 'Gymnospermen'] },
+   names_src: [
+     { k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/conifers.html', loc: 'EXTANT GYMNOSPERMS / ACROGYMNOSPERMAE; Pinales' },
+     { k: 'springer-systematik', url: 'https://www.springer.com/de/book/9783662552339', loc: 'table of contents: Nacktsamer (Gymnospermae)' },
+     { k: 'wikispecies-spermatophyta', url: 'https://species.wikimedia.org/wiki/Spermatophyta', loc: 'cladi Angiospermae–Gymnospermae' },
+   ],
+   taxonomy: {
+     en: 'Extant gymnosperms, called Nacktsamer or Gymnospermen in German and Acrogymnospermae by APweb. This pruned tree contains only Pinales in the group. Gymnospermae is the broader term used in general seed-plant literature; fossil gymnosperm groups are not added here. Their ovules are naked, not enclosed in an ovary.',
+     fr: 'Les gymnospermes actuels, dits Nacktsamer ou Gymnospermen en allemand et Acrogymnospermae par APweb. Cet arbre élagué ne contient que les Pinales dans ce groupe. Gymnospermae est le terme large de la littérature générale ; les groupes fossiles de gymnospermes ne sont pas ajoutés ici. Leurs ovules sont nus, non enfermés dans un ovaire.',
+     src: [
+       { k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/conifers.html', loc: 'extant gymnosperms / Acrogymnospermae and Pinales' },
+       { k: 'springer-systematik', url: 'https://www.springer.com/de/book/9783662552339', loc: 'Nacktsamer (Gymnospermae)' },
+       { k: 'gymnosperm', url: 'https://www.conifers.org/pi/Pinaceae.php', loc: 'Pinaceae: naked ovules, no ovary and no true fruit' },
+     ],
+   } },
+ { id: 'angiospermae', parent: 'spermatophyta', rank: 'clade', name: 'Angiospermae',
+   common: { fr: ['angiospermes', 'plantes à fleurs'], en: ['angiosperms', 'flowering plants'], de: ['Bedecktsamer', 'Angiospermen', 'Blütenpflanzen (im engeren Sinn)'] },
+   names_src: [
+     { k: 'springer-systematik', url: 'https://www.springer.com/de/book/9783662552339', loc: 'Bedecktsamer oder Blütenpflanzen (Angiospermae, Angiospermen)' },
+     { k: 'brockhaus-bedecktsamer', url: 'https://brockhaus.de/ecs/enzy/article/bedecktsamer', loc: 'Bedecktsamer, Angiospermen, manchmal auch Blütenpflanzen im engeren Sinn' },
+     { k: 'wikispecies-spermatophyta', url: 'https://species.wikimedia.org/wiki/Spermatophyta', loc: 'cladi Angiospermae–Gymnospermae' },
+   ],
+   taxonomy: {
+     en: 'Angiosperms or Bedecktsamer have their ovules enclosed in an ovary. Springer uses “Bedecktsamer oder Blütenpflanzen” for them, and Brockhaus specifies “Blütenpflanzen im engeren Sinn”; the same publisher’s Samenpflanzen article also records an older, broader use of Blütenpflanzen for all seed plants. The qualifier is therefore kept in the German common name. The tree follows APG and is pruned: Amborellales, Nymphaeales and other lineages are not shown.',
+     fr: 'Les angiospermes ou Bedecktsamer ont leurs ovules enfermés dans un ovaire. Springer emploie « Bedecktsamer oder Blütenpflanzen » pour les désigner, et Brockhaus précise « Blütenpflanzen im engeren Sinn » ; l’article Samenpflanzen du même éditeur signale aussi un ancien usage large de Blütenpflanzen pour toutes les plantes à graines. Le qualificatif est donc conservé dans le nom commun allemand. L’arbre suit APG et reste élagué : Amborellales, Nymphaeales et d’autres lignées ne sont pas montrées.',
+     src: [
+       { k: 'springer-systematik', url: 'https://www.springer.com/de/book/9783662552339', loc: 'Bedecktsamer oder Blütenpflanzen (Angiospermae, Angiospermen)' },
+       { k: 'brockhaus-bedecktsamer', url: 'https://brockhaus.de/ecs/enzy/article/bedecktsamer', loc: 'ovules enclosed in the ovary; Blütenpflanzen im engeren Sinn' },
+       { k: 'brockhaus-samenpflanzen', url: 'https://brockhaus.de/ecs/enzy/article/samenpflanzen', loc: 'older broad use of Blütenpflanzen for Samenpflanzen' },
+       { k: 'apg4', url: 'https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf', loc: 'APG IV angiosperm tree and linear classification' },
+     ],
+   } },
+ { id: 'mesangiosperms', parent: 'angiospermae', rank: 'clade', name: 'Mesangiosperms',
+   common: { fr: ['mésangiospermes'], en: ['mesangiosperms'], de: ['Mesangiospermen'] },
+   names_src: [
+     { k: 'apg4', url: 'https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf', loc: 'figure 1 and linear classification: MESANGIOSPERMS' },
+     { k: 'dewiki-bedecktsamer', url: 'https://de.wikipedia.org/wiki/Bedecktsamer', loc: 'Mesangiospermen in the APG IV cladogram' },
+     { k: 'frwiki-apg4', url: 'https://fr.wikipedia.org/wiki/Classification_APG_IV', loc: 'simplified classification: clade Mésangiospermes' },
+     { k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/top/introductionnew.htm', loc: 'Austrobaileyales followed by Mesangiosperms' },
+   ],
+   taxonomy: {
+     en: 'The major angiosperm clade after the early-diverging lineages. In this pruned tree, Austrobaileyales is shown outside this clade, which contains Magnoliids, Monocots and Eudicots. Chloranthales, Ceratophyllales and other lineages are omitted, so the children shown are not an exhaustive sister-group list; some deep relationships remain unresolved.',
+     fr: 'Le grand clade d’angiospermes qui suit les lignées à divergence ancienne. Dans cet arbre élagué, l’ordre Austrobaileyales est représenté hors de ce clade, qui contient les magnoliidées, les monocotylédones et les eudicotylédones. Les Chloranthales, Ceratophyllales et autres lignées sont omises : les enfants affichés ne forment donc pas une liste exhaustive de groupes frères, et certaines relations profondes restent non résolues.',
+     src: [
+       { k: 'apg4', url: 'https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf', loc: 'figure 1: early-diverging lineages and MESANGIOSPERMS; unresolved relationships discussed in the text' },
+       { k: 'dewiki-bedecktsamer', url: 'https://de.wikipedia.org/wiki/Bedecktsamer', loc: 'Mesangiospermen and the APG IV cladogram' },
+       { k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/top/introductionnew.htm', loc: 'current APweb tree: Austrobaileyales then Mesangiosperms' },
+     ],
+   } },
+ { id: 'magnoliids', parent: 'mesangiosperms', rank: 'clade', name: 'Magnoliids',
+   common: { fr: ['magnoliidées'], en: ['magnoliids'], de: ['Magnoliiden'] },
+   names_src: [
+     { k: 'apg4', url: 'https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf', loc: 'figure 1 and linear classification: magnoliids, including Magnoliales' },
+     { k: 'dewiki-bedecktsamer', url: 'https://de.wikipedia.org/wiki/Bedecktsamer', loc: 'Magnoliiden in the APG IV cladogram' },
+     { k: 'frwiki-apg4', url: 'https://fr.wikipedia.org/wiki/Classification_APG_IV', loc: 'simplified classification: clade Magnoliidées' },
+     { k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/lauralesweb.htm', loc: '[[Magnoliales + Laurales] [Canellales + Piperales]] / MAGNOLIIDS' },
+   ],
+   taxonomy: {
+     en: 'The informal APG clade called Magnoliids (Magnoliiden in German), containing Magnoliales in this pruned tree; Laurales, Canellales and Piperales are not shown. The informal name is used without assigning a Linnaean rank. Magnoliales belongs here, not in Eudicots.',
+     fr: 'Le clade informel APG des magnoliidées (Magnoliids), appelé Magnoliiden en allemand, contient les Magnoliales dans cet arbre élagué ; les Laurales, Canellales et Piperales ne sont pas montrés. Ce nom informel ne reçoit aucun rang linnéen. Les Magnoliales appartiennent à ce groupe, et non aux eudicotylédones.',
+     src: [
+       { k: 'apg4', url: 'https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf', loc: 'magnoliids and Magnoliales in figure 1 and the linear classification' },
+       { k: 'dewiki-bedecktsamer', url: 'https://de.wikipedia.org/wiki/Bedecktsamer', loc: 'Magnoliiden in the APG IV cladogram' },
+       { k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/lauralesweb.htm', loc: 'Magnoliales and the other magnoliid orders' },
+     ],
+   } },
+ { id: 'monocots', parent: 'mesangiosperms', rank: 'clade', name: 'Monocots',
+   common: { fr: ['monocotylédones'], en: ['monocots', 'monocotyledons'], de: ['Monokotyledonen', 'Einkeimblättrige'] },
+   synonyms: ['Monocotyledoneae'],
+   names_src: [
+     { k: 'apg4', url: 'https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf', loc: 'figure 1 and linear classification: MONOCOTS, including Poales' },
+     { k: 'tuebingen-dicots', url: 'https://dr-franz.oberwinkler.de/botanischer-garten-tuebingen/system/zweikeimblaettrige-bluetenpflanzen', loc: 'Monocotyledoneae; molecular data support their monophyly' },
+     { k: 'frwiki-apg4', url: 'https://fr.wikipedia.org/wiki/Classification_APG_IV', loc: 'simplified classification: clade Monocotylédones' },
+     { k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/poalesweb.htm', loc: 'Poales within monocots and commelinids' },
+   ],
+   taxonomy: {
+     en: 'The monocot clade, called Monokotyledonen or Einkeimblättrige in German and Monocotyledoneae in traditional classifications. It contains Poales in this pruned tree; more precisely, Poales belongs to the commelinids within monocots. Monocots are monophyletic. Their traditional counterpart Dicotyledoneae is not drawn as a sister clade because that historical group is paraphyletic.',
+     fr: 'Le clade des monocotylédones, dites Monokotyledonen ou Einkeimblättrige en allemand et Monocotyledoneae dans les classifications traditionnelles. Il contient les Poales dans cet arbre élagué ; plus précisément, les Poales appartiennent aux commelinides. Les monocotylédones sont monophylétiques. Leur pendant traditionnel, les Dicotyledoneae, n’est pas dessiné comme un clade sœur parce que ce groupe historique est paraphylétique.',
+     src: [
+       { k: 'apg4', url: 'https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf', loc: 'MONOCOTS and Poales in figure 1 and the linear classification' },
+       { k: 'tuebingen-dicots', url: 'https://dr-franz.oberwinkler.de/botanischer-garten-tuebingen/system/zweikeimblaettrige-bluetenpflanzen', loc: 'Monocotyledoneae and their supported monophyly' },
+       { k: 'thieme-samenpflanzen', url: 'https://www.thieme.de/de/samenpflanzen-11160.htm', loc: 'Monokotyledonen as a monophyletic group; traditional Dikotyledonen paraphyletic' },
+       { k: 'digitalatlas-angiosperms', url: 'https://www.digitalatlasofancientlife.org/learn/embryophytes/angiosperms/angiosperm-phylogeny/', loc: 'monocot monophyly and traditional dicot paraphyly' },
+       { k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/poalesweb.htm', loc: 'Poales within monocots and commelinids' },
+     ],
+   } },
+ { id: 'eudicots', parent: 'mesangiosperms', rank: 'clade', name: 'Eudicots',
+   common: { fr: ['eudicotylédones'], en: ['eudicots', 'eudicotyledons'], de: ['Eudikotyledonen'] },
+   names_src: [
+     { k: 'apg4', url: 'https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf', loc: 'figure 1 and linear classification: the large eudicot (tricolpate) clade' },
+     { k: 'dewiki-bedecktsamer', url: 'https://de.wikipedia.org/wiki/Bedecktsamer', loc: 'Eudikotyledonen in the APG IV cladogram' },
+     { k: 'frwiki-apg4', url: 'https://fr.wikipedia.org/wiki/Classification_APG_IV', loc: 'simplified classification: Dicotylédones vraies (eudicotylédones)' },
+     { k: 'thieme-samenpflanzen', url: 'https://www.thieme.de/de/samenpflanzen-11160.htm', loc: 'Eudikotyledonen as the monophyletic core group' },
+   ],
+   taxonomy: {
+     en: 'The large monophyletic eudicot clade, called Eudikotyledonen in German; APG IV also describes it as tricolpate. It contains the eudicot orders in this tree. Eudicots include most, but not all, plants formerly called Dicotyledoneae or Dikotyledonen. Traditional Dicotyledoneae are paraphyletic: two cotyledons are an ancestral condition, not an innovation defining a clade. The historical group is therefore explained here rather than drawn as a branch parallel to Monocots.',
+     fr: 'Le grand clade monophylétique des eudicotylédones, dites Eudikotyledonen en allemand ; APG IV le qualifie aussi de tricolpé. Il contient les ordres eudicotylédones de cet arbre. Les eudicotylédones comprennent la plupart des plantes autrefois appelées Dicotyledoneae ou Dikotyledonen, mais pas toutes. Les Dicotyledoneae traditionnels sont paraphylétiques : la présence de deux cotylédons est un état ancestral, pas une innovation définissant un clade. Ce groupe historique est donc expliqué ici plutôt que dessiné en branche parallèle aux monocotylédones.',
+     src: [
+       { k: 'apg4', url: 'https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf', loc: 'the large eudicot (tricolpate) clade and its orders' },
+       { k: 'digitalatlas-angiosperms', url: 'https://www.digitalatlasofancientlife.org/learn/embryophytes/angiosperms/angiosperm-phylogeny/', loc: 'eudicot monophyly, traditional dicot paraphyly, ancestral two cotyledons and tricolpate pollen' },
+       { k: 'thieme-samenpflanzen', url: 'https://www.thieme.de/de/samenpflanzen-11160.htm', loc: 'Dikotyledonen paraphyletic; Eudikotyledonen monophyletic; two cotyledons plesiomorphic' },
+       { k: 'tuebingen-dicots', url: 'https://dr-franz.oberwinkler.de/botanischer-garten-tuebingen/system/zweikeimblaettrige-bluetenpflanzen', loc: 'traditional Dicotyledoneae paraphyletic' },
+       { k: 'dewiki-bedecktsamer', url: 'https://de.wikipedia.org/wiki/Bedecktsamer', loc: 'Eudikotyledonen in the APG IV cladogram' },
+     ],
+   } },
  // ---------------------------------------------------------------- orders
- { id: 'poales', parent: null, rank: 'order', name: 'Poales', author: 'Small',
+ { id: 'poales', parent: 'monocots', rank: 'order', name: 'Poales', author: 'Small',
    common: { fr: ['poales'], en: ['poales'], de: ['Süßgrasartige'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Poales Small, accepted order' }],
    taxonomy: { en: 'The order of the grasses (Poaceae) and their relatives: rushes, sedges, bromeliads, cattails.', fr: 'L’ordre des graminées (Poaceae) et de leurs apparentées : joncs, carex, broméliacées, massettes.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/poalesweb.htm', loc: 'Poales page' }] } },
- { id: 'caryophyllales', parent: null, rank: 'order', name: 'Caryophyllales', author: 'Juss. ex Bercht. & J.Presl',
+ { id: 'caryophyllales', parent: 'eudicots', rank: 'order', name: 'Caryophyllales', author: 'Juss. ex Bercht. & J.Presl',
    common: { fr: ['caryophyllales'], en: ['caryophyllales'], de: ['Nelkenartige'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Caryophyllales, accepted order' }],
    taxonomy: { en: 'The order of carnations, cacti, beets, buckwheat, amaranths and quinoa: many store betalain pigments.', fr: 'L’ordre des œillets, cactus, betteraves, sarrasin, amarantes et du quinoa : beaucoup stockent des pigments bétalaïnes.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/caryophyllalesweb.htm', loc: 'Caryophyllales page' }] } },
- { id: 'lamiales', parent: null, rank: 'order', name: 'Lamiales', author: 'Bromhead',
+ { id: 'lamiales', parent: 'eudicots', rank: 'order', name: 'Lamiales', author: 'Bromhead',
    common: { fr: ['lamiales'], en: ['lamiales'], de: ['Lippenblütlerartige'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Lamiales, accepted order' }],
    taxonomy: { en: 'The order of the mints (Lamiaceae), olives, plantains and snapdragons.', fr: 'L’ordre des menthes (Lamiaceae), oliviers, plantains et mufliers.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/lamialesweb.htm', loc: 'Lamiales page' }] } },
- { id: 'rosales', parent: null, rank: 'order', name: 'Rosales', author: 'Bercht. & J.Presl',
+ { id: 'rosales', parent: 'eudicots', rank: 'order', name: 'Rosales', author: 'Bercht. & J.Presl',
    common: { fr: ['rosales'], en: ['rosales'], de: ['Rosenartige'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Rosales, accepted order' }],
    taxonomy: { en: 'The order of the roses (Rosaceae), figs, nettles and elms.', fr: 'L’ordre des roses (Rosaceae), figuiers, orties et ormes.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/rosalesweb.htm', loc: 'Rosales page' }] } },
- { id: 'fagales', parent: null, rank: 'order', name: 'Fagales', author: 'Engl.',
+ { id: 'fagales', parent: 'eudicots', rank: 'order', name: 'Fagales', author: 'Engl.',
    common: { fr: ['fagales'], en: ['fagales'], de: ['Buchenartige'] },
    names_src: [{ k: 'wfo', url: 'https://list.worldfloraonline.org/wfo-9000000208', loc: 'Fagales Engl., accepted order' }],
    taxonomy: { en: 'The order of the beeches, oaks, birches, hazels and walnuts: mostly wind-pollinated trees with unisexual flowers in catkins. The walnut family (Juglandaceae) belongs here.', fr: 'L’ordre des hêtres, chênes, bouleaux, noisetiers et noyers : surtout des arbres pollinisés par le vent, à fleurs unisexuées en chatons. La famille des noyers (Juglandaceae) en fait partie.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/fagalesweb.htm', loc: 'Fagales page' }] } },
- { id: 'ericales', parent: null, rank: 'order', name: 'Ericales', author: 'Bercht. & J.Presl',
+ { id: 'ericales', parent: 'eudicots', rank: 'order', name: 'Ericales', author: 'Bercht. & J.Presl',
    common: { fr: ['ericales'], en: ['ericales'], de: ['Heidekrautartige'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Ericales, accepted order' }],
    taxonomy: { en: 'The order of heathers, tea, blueberries and the kiwifruit family (Actinidiaceae).', fr: 'L’ordre des bruyères, du thé, des myrtilles et de la famille du kiwi (Actinidiaceae).', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/ericalesweb.htm', loc: 'Ericales page' }] } },
- { id: 'saxifragales', parent: null, rank: 'order', name: 'Saxifragales', author: 'Bercht. & J.Presl',
+ { id: 'saxifragales', parent: 'eudicots', rank: 'order', name: 'Saxifragales', author: 'Bercht. & J.Presl',
    common: { fr: ['saxifragales'], en: ['saxifragales'], de: ['Steinbrechartige'] },
    names_src: [{ k: 'wfo', url: 'https://list.worldfloraonline.org/wfo-9000000481', loc: 'Saxifragales Bercht. & J.Presl, accepted order' }],
    taxonomy: { en: 'The order of the saxifrages, stonecrops, peonies and the gooseberry family (Grossulariaceae).', fr: 'L’ordre des saxifrages, orpins, pivoines et de la famille des groseilliers (Grossulariaceae).', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/Saxifragalesweb.htm', loc: 'Saxifragales page' }] } },
- { id: 'fabales', parent: null, rank: 'order', name: 'Fabales', author: 'Bromhead',
+ { id: 'fabales', parent: 'eudicots', rank: 'order', name: 'Fabales', author: 'Bromhead',
    common: { fr: ['fabales'], en: ['fabales'], de: ['Hülsenfrüchtlerartige'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Fabales Bromhead, accepted order' }],
    taxonomy: { en: 'The order of the legumes (Fabaceae), including acacias, peas, beans and clovers; it also holds the milkworts and the tropical quillajas.', fr: 'L’ordre des légumineuses (Fabaceae), dont les acacias, pois, haricots et trèfles ; il contient aussi les polygales et les quillajas tropicales.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/fabalesweb.htm', loc: 'Fabales page' }] } },
- { id: 'sapindales', parent: null, rank: 'order', name: 'Sapindales', author: 'Juss. ex Bercht. & J.Presl',
+ { id: 'sapindales', parent: 'eudicots', rank: 'order', name: 'Sapindales', author: 'Juss. ex Bercht. & J.Presl',
    common: { fr: ['sapindales'], en: ['sapindales'], de: ['Seifenbaumartige'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Sapindales Juss. ex Bercht. & J.Presl, accepted order' }],
    taxonomy: { en: 'The order of citrus (Rutaceae), cashews and pistachios (Anacardiaceae), maples, mahoganies and lychees. Its species often have compound leaves and a nectar disc.', fr: 'L’ordre des agrumes (Rutaceae), anacardiers et pistachiers (Anacardiaceae), érables, acajous et litchis. Ses espèces ont souvent des feuilles composées et un disque nectarifère.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/sapindalesweb.htm', loc: 'Sapindales page' }] } },
- { id: 'myrtales', parent: null, rank: 'order', name: 'Myrtales', author: 'Juss. ex Bercht. & J.Presl',
+ { id: 'myrtales', parent: 'eudicots', rank: 'order', name: 'Myrtales', author: 'Juss. ex Bercht. & J.Presl',
    common: { fr: ['myrtales'], en: ['myrtales'], de: ['Myrtenartige'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Myrtales Juss. ex Bercht. & J.Presl, accepted order' }],
    taxonomy: { en: 'The order of the myrtles and eucalypts (Myrtaceae), pomegranates, loosestrife and evening primroses. Many have opposite leaves and an inferior ovary.', fr: 'L’ordre des myrtes et eucalyptus (Myrtaceae), grenadiers, salicaires et onagres. Beaucoup ont des feuilles opposées et un ovaire infère.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/myrtalesweb.htm', loc: 'Myrtales page' }] } },
- { id: 'pinales', parent: null, rank: 'order', name: 'Pinales', author: 'Dumort.',
+ { id: 'pinales', parent: 'acrogymnospermae', rank: 'order', name: 'Pinales', author: 'Dumort.',
    common: { fr: ['pinales', 'conifères'], en: ['pinales', 'conifers'], de: ['Kiefernartige', 'Koniferen'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Pinales Dumort., accepted order' }],
-   taxonomy: { en: 'The order of the pines and their relatives (Pinaceae): cone-bearing trees with naked ovules, not enclosed in an ovary. A gymnosperm order, shown here because the pine of the germination and cuttings tabs belongs to it. Its “flower” is a cone, and it has no true fruit.', fr: 'L’ordre des pins et de leurs proches (Pinaceae) : arbres à cônes, à ovules nus, non enfermés dans un ovaire. Ordre de gymnospermes, montré ici parce que le pin des onglets Germination et Bouturage en fait partie. Sa « fleur » est un cône et il n’a pas de vrai fruit.', src: [{ k: 'gymnosperm', url: 'https://www.conifers.org/pi/Pinaceae.php', loc: 'Pinaceae page: cones and naked ovules' }] } },
- { id: 'austrobaileyales', parent: null, rank: 'order', name: 'Austrobaileyales', author: 'Takht. ex Reveal',
+   taxonomy: { en: 'The order of the pines and their relatives (Pinaceae): cone-bearing trees with naked ovules, not enclosed in an ovary. An extant gymnosperm order (Acrogymnospermae), shown here because the pine of the germination and cuttings tabs belongs to it. Its “flower” is a cone, and it has no true fruit.', fr: 'L’ordre des pins et de leurs proches (Pinaceae) : arbres à cônes, à ovules nus, non enfermés dans un ovaire. Ordre de gymnospermes actuels (Acrogymnospermae), montré ici parce que le pin des onglets Germination et Bouturage en fait partie. Sa « fleur » est un cône et il n’a pas de vrai fruit.', src: [{ k: 'gymnosperm', url: 'https://www.conifers.org/pi/Pinaceae.php', loc: 'Pinaceae page: cones and naked ovules' }, { k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/conifers.html', loc: 'EXTANT GYMNOSPERMS / ACROGYMNOSPERMAE; Pinales' }] } },
+ { id: 'austrobaileyales', parent: 'angiospermae', rank: 'order', name: 'Austrobaileyales', author: 'Takht. ex Reveal',
    common: { fr: ['austrobaileyales'], en: ['austrobaileyales'], de: ['Austrobaileyales'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Austrobaileyales Takht. ex Reveal, accepted order' }],
-   taxonomy: { en: 'A small order of early-diverging flowering plants: Austrobaileya, Trimenia, the star anise (Illicium) and Schisandra. Its flowers often have an indefinite number of free parts spirally arranged, rather than fixed whorls.', fr: 'Un petit ordre de plantes à fleurs à divergence ancienne : Austrobaileya, Trimenia, la badiane (Illicium) et Schisandra. Leurs fleurs ont souvent un nombre indéfini de pièces libres disposées en spirale, plutôt qu’en verticilles fixes.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/austrobaileyalesweb.htm', loc: 'Austrobaileyales page' }] } },
+   taxonomy: { en: 'A small order of early-diverging flowering plants outside Mesangiosperms: Austrobaileya, Trimenia, the star anise (Illicium) and Schisandra. Its flowers often have an indefinite number of free parts spirally arranged, rather than fixed whorls.', fr: 'Un petit ordre de plantes à fleurs à divergence ancienne, extérieur aux mésangiospermes : Austrobaileya, Trimenia, la badiane (Illicium) et Schisandra. Leurs fleurs ont souvent un nombre indéfini de pièces libres disposées en spirale, plutôt qu’en verticilles fixes.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/austrobaileyalesweb.htm', loc: 'Austrobaileyales page' }, { k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/top/introductionnew.htm', loc: 'Austrobaileyales followed by Mesangiosperms' }] } },
 
 
- { id: 'cornales', parent: null, rank: 'order', name: 'Cornales', author: 'Bercht. & J.Presl',
+ { id: 'cornales', parent: 'eudicots', rank: 'order', name: 'Cornales', author: 'Bercht. & J.Presl',
    common: { fr: ['cornalales'], en: ['cornales'], de: ['Hartriegelartige'] },
    names_src: [{ k: 'gbif', url: 'https://api.gbif.org/v1/species/949', loc: 'Cornales, accepted order' }],
    taxonomy: { en: 'The dogwood order, including the cornus and dogwood family.', fr: 'L’ordre des cornus, comprenant le genre Cornus et la famille des cornuacées.', src: [{ k: 'gbif', url: 'https://api.gbif.org/v1/species/949', loc: 'Cornales' }, { k: 'britannica-cornales', url: 'https://www.britannica.com/science/Cornales', loc: 'Cornales, dogwood order' }] } },
- { id: 'solanales', parent: null, rank: 'order', name: 'Solanales', author: 'Juss. ex Bercht. & J.Presl',
+ { id: 'solanales', parent: 'eudicots', rank: 'order', name: 'Solanales', author: 'Juss. ex Bercht. & J.Presl',
    common: { fr: ['solanales'], en: ['solanales'], de: ['Nachtschattenartige'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Solanales Juss. ex Bercht. & J.Presl, accepted order' }],
    taxonomy: { en: 'The order of the nightshades (Solanaceae), bindweeds and morning glories (Convolvulaceae) and their relatives: mostly herbs or shrubs with regular, five-parted flowers and a superior ovary.', fr: 'L’ordre des morelles (Solanaceae), liserons et volubilis (Convolvulaceae) et de leurs proches : surtout des herbes ou des arbustes à fleurs régulières en cinq pièces et à ovaire supère.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/solanalesweb.htm', loc: 'Solanales page' }] } },
- { id: 'dipsacales', parent: null, rank: 'order', name: 'Dipsacales', author: 'Juss. ex Bercht. & J.Presl',
+ { id: 'dipsacales', parent: 'eudicots', rank: 'order', name: 'Dipsacales', author: 'Juss. ex Bercht. & J.Presl',
    common: { fr: ['dipsacales'], en: ['dipsacales'], de: ['Kardenartige'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Dipsacales Juss. ex Bercht. & J.Presl, accepted order' }],
    taxonomy: { en: 'The order of the honeysuckles, viburnums, elders, valerians and teasels (Caprifoliaceae in the broad sense of APG), with opposite leaves and often zygomorphic flowers.', fr: 'L’ordre des chèvrefeuilles, viornes, sureaux, valérianes et cardères (Caprifoliaceae au sens large de l’APG), à feuilles opposées et fleurs souvent zygomorphes.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/dipsacalesweb.htm', loc: 'Dipsacales page' }] } },
- { id: 'magnoliales', parent: null, rank: 'order', name: 'Magnoliales', author: 'Juss. ex Bercht. & J.Presl',
+ { id: 'magnoliales', parent: 'magnoliids', rank: 'order', name: 'Magnoliales', author: 'Juss. ex Bercht. & J.Presl',
    common: { fr: ['magnoliales'], en: ['magnoliales'], de: ['Magnolienartige'] },
-   names_src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/magnoliidsweb.htm', loc: 'Magnoliales, accepted order' }],
-   taxonomy: { en: 'An early-diverging order of magnoliid flowering plants: magnolias, custard apples and their relatives. Flowers are often large and showy, with many free parts spirally arranged on an elongated receptacle.', fr: 'Un ordre précoce de plantes à fleurs magnoliides : magnolias, corossoliers et leurs parents. Les fleurs sont souvent grandes et voyantes, avec de nombreuses pièces libres disposées en spirale sur un réceptacle allongé.', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/magnoliidsweb.htm', loc: 'Magnoliids page' }] } },
+   names_src: [
+     { k: 'gbif', url: 'https://api.gbif.org/v1/species/match?name=Magnoliales', loc: 'Magnoliales, accepted order; exact match, usageKey 718' },
+     { k: 'wikispecies-magnoliales', url: 'https://species.wikimedia.org/wiki/Magnoliales', loc: 'Magnoliales Juss. ex Bercht. & J.Presl (1820); type genus Magnolia L.' },
+   ],
+   taxonomy: {
+     en: 'An order of magnoliid flowering plants within Mesangiosperms, including Magnoliaceae and Annonaceae. Only Annonaceae is shown in this pruned tree.',
+     fr: 'Un ordre de plantes à fleurs magnoliidées, au sein des mésangiospermes, comprenant notamment les Magnoliaceae et les Annonaceae. Seule la famille des Annonaceae est représentée dans cet arbre élagué.',
+     src: [
+       { k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/top/introductionnew.htm', loc: 'Angiosperm tree: Magnoliales within MAGNOLIIDS and Mesangiosperms' },
+       { k: 'apweb-magnoliales', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/magnolialesweb.htm#Magnoliales', loc: 'MAGNOLIALES and its included families; the heading authority Bromhead differs from the separately cited Wikispecies authority' },
+     ],
+   } },
  // ---------------------------------------------------------------- families
  { id: 'poaceae', parent: 'poales', rank: 'family', name: 'Poaceae', author: 'Barnhart',
    common: { fr: ['poacées', 'graminées'], en: ['grasses', 'grass family'], de: ['Süßgräser'] },
@@ -172,7 +313,7 @@ export const TAXA = [
  { id: 'annonaceae', parent: 'magnoliales', rank: 'family', name: 'Annonaceae', author: 'Juss.',
    common: { fr: ['anoneacées', 'corossoliers'], en: ['custard apple family', 'annonaceae'], de: ['Annonengewächse'] },
    names_src: [{ k: 'powo', url: 'https://powo.science.kew.org/', loc: 'Annonaceae Juss., accepted family' }],
-   taxonomy: { en: 'The custard apple family of the Magnoliales: mostly tropical trees and shrubs with alternate, simple leaves and flowers with three outer and three inner petals, many free stamens and carpels. The fruit is an aggregate of berries (a syncarp), as in Annona (soursop, cherimoya) and Asimina (pawpaw).', fr: 'La famille des anones de l’ordre Magnoliales : surtout des arbres et arbustes tropicaux à feuilles alternes, simples, et fleurs à trois pétales externes et trois internes, nombreuses étamines et carpelles libres. Le fruit est un aggragat de baies (un syncarpe), comme chez Annona (corossol, cachedier) et Asimina (pawpaw).', src: [{ k: 'apweb', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/magnoliidsweb.htm', loc: 'Annonaceae section' }] } },
+   taxonomy: { en: 'The custard apple family of the Magnoliales, largely tropical. Its flowers are typically three-merous, with three sepals and two whorls of three petals; fruits vary among lineages. Annona and Asimina belong to this family.', fr: 'La famille des anones de l’ordre Magnoliales, largement tropicale. Ses fleurs sont typiquement trimères, avec trois sépales et deux verticilles de trois pétales ; les fruits varient selon les lignées. Annona et Asimina appartiennent à cette famille.', src: [{ k: 'apweb-magnoliales', url: 'https://www.mobot.org/MOBOT/research/APweb/orders/magnolialesweb.htm#Annonaceae', loc: 'ANNONACEAE Jussieu: largely tropical; flowers 3-merous, K 3 and C 3 + 3; fruit variation among lineages; Annona and Asimina' }] } },
  // ---------------------------------------------------------------- subfamilies
  // A subfamily sits between family and tribe (ICN Art. 4.1); its name ends in
  // -oideae. They are shown where the family's modern division matters to the

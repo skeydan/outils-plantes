@@ -1,7 +1,8 @@
-// Taxonomy: a small, growing tree (order -> family -> subfamily -> tribe ->
-// genus -> species) with,
-// for each species, a schematic flower (parts per whorl, symmetry, ovary) and
-// the leaf arrangement (phyllotaxy). Names follow POWO/WFO.
+// Taxonomy: a small, growing tree (unranked higher clades -> order -> family ->
+// subfamily -> tribe -> genus -> species) with, for each species, a schematic
+// flower (parts per whorl, symmetry, ovary) and the leaf arrangement
+// (phyllotaxy). Names default to POWO/WFO, with per-entry exceptions cited in
+// `names_src`; higher clades follow APG IV/APweb.
 import { lang } from '../../assets/site.js';
 import { routeHref } from '../../assets/route.js';
 import { tabIds } from '../../assets/species-links.js';
@@ -16,13 +17,17 @@ const T = (en, fr) => (lang() === 'fr' ? fr : en);
 const L = (o) => (o ? o[lang()] ?? o.en : '');
 
 const STR = {
-  title: { en: 'Taxonomy: from order to species, and the flower of each', fr: 'Taxonomie : de l’ordre à l’espèce, et la fleur de chacune' },
+  title: { en: 'Taxonomy: from seed plants to species, and the flower of each', fr: 'Taxonomie : des plantes à graines à l’espèce, et la fleur de chacune' },
   lead: {
-    en: 'A small, growing classification. For each species: its order, family, genus and species name (with the author), a schematic flower showing sepals, petals, stamens and carpels, the count of each, and how the leaves are arranged. Ranks nest: a family may be divided into subfamilies (names in -oideae) and these into tribes (names in -eae); where the tree knows them, both are shown.',
-    fr: 'Une petite classification qui grandit peu à peu. Pour chaque espèce : son ordre, sa famille, son genre et son nom d’espèce (avec l’auteur), une fleur schématique montrant sépales, pétales, étamines et carpelles, le nombre de chacun, et la disposition des feuilles. Les rangs s’emboîtent : une famille peut se diviser en sous-familles (noms en -oideae), puis en tribus (noms en -eae) ; quand l’arbre les connaît, les deux sont affichés.',
+    en: 'A small, growing classification, including the species used in the other tabs. For each species: its place in the tree and its name (with the author), a schematic flower showing sepals, petals, stamens and carpels, the count of each, and how the leaves are arranged. Below the higher clades, ranks nest: a family may be divided into subfamilies (names in -oideae) and these into tribes (names in -eae); where the tree knows them, both are shown.',
+    fr: 'Une petite classification, qui grandit peu à peu, incluant les espèces utilisées dans les autres onglets. Pour chaque espèce : sa place dans l’arbre et son nom (avec l’auteur), une fleur schématique montrant sépales, pétales, étamines et carpelles, le nombre de chacun, et la disposition des feuilles. Sous les clades supérieurs, les rangs s’emboîtent : une famille peut se diviser en sous-familles (noms en -oideae), puis en tribus (noms en -eae) ; quand l’arbre les connaît, les deux sont affichés.',
+  },
+  cladeNote: {
+    en: 'Higher groups are unranked clades following APG IV/APweb, not formal Linnaean ranks. Traditional dicots (Dicotyledoneae) are paraphyletic: they are explained in the Monocots and Eudicots notes, not drawn as a sister branch. This tree is pruned to the taxa present; omitted lineages are not excluded from the clades.',
+    fr: 'Les groupes supérieurs sont des clades sans rang formel, suivant APG IV/APweb, et non des rangs linnéens. Les dicotylédones historiques (Dicotyledoneae) sont paraphylétiques : ce groupe est expliqué dans les notes sur les monocotylédones et les eudicotylédones, sans branche sœur dessinée. Cet arbre est élagué aux taxons présents ; les lignées omises ne sont pas exclues des clades.',
   },
   search: { en: 'Search a name or a common name…', fr: 'Chercher un nom ou un nom commun…' },
-  path: { en: 'Order → family → (subfamily) → (tribe) → genus → species', fr: 'Ordre → famille → (sous-famille) → (tribu) → genre → espèce' },
+  path: { en: 'Seed plants → (higher clades) → order → family → (subfamily) → (tribe) → genus → species', fr: 'Plantes à graines → (clades supérieurs) → ordre → famille → (sous-famille) → (tribu) → genre → espèce' },
   flowerParts: { en: 'Flower parts', fr: 'Pièces florales' },
   formula: { en: 'Floral formula', fr: 'Formule florale' },
   symmetry: { en: 'Symmetry', fr: 'Symétrie' },
@@ -53,6 +58,7 @@ const FRUIT_CAT = {
 };
 
 const RANK = {
+  clade: { en: 'clade (unranked)', fr: 'clade (sans rang formel)' },
   order: { en: 'order', fr: 'ordre' },
   family: { en: 'family', fr: 'famille' },
   subfamily: { en: 'subfamily', fr: 'sous-famille' },
@@ -219,7 +225,7 @@ function speciesDetail(e) {
       ' · ', T('flower', 'fleur'), ' ', cite(...e.flower_src.map((s) => s.k))));
 }
 
-/** A non-species detail (order, family, subfamily, tribe, genus): name, common names, children. */
+/** A non-species detail (clade, order, family, genus or infraspecific taxon). */
 function taxonDetail(e) {
   const kids = index.children.get(e.id);
   const parent = e.parent === null ? null : index.byId.get(e.parent);
@@ -256,8 +262,8 @@ function detail(id) {
 }
 
 // ---------------------------------------------------------------- hover notes
-// On a family, subfamily, tribe or genus, show its taxonomy{en,fr} text in a small tooltip.
-const TIP_RANKS = new Set(['family', 'subfamily', 'tribe', 'genus']);
+// On a higher clade, family, subfamily, tribe or genus, show its taxonomy text.
+const TIP_RANKS = new Set(['clade', 'family', 'subfamily', 'tribe', 'genus']);
 let tipEl = null, tipAnchor = null;
 
 function hideTip() {
@@ -312,7 +318,7 @@ export function mount(panel, sub) {
   const results = h('ul', { class: 'taxo-results', role: 'listbox', hidden: true });
   const msg = h('p', { class: 'taxo-msg' });
   detailEl = h('div', { class: 'taxo-detail' });
-  treeBox = h('div', { class: 'taxo-tree-box' });
+  treeBox = h('div', { class: 'a-tree taxo-tree-box' });
 
   const treeCard = h('div', { class: 'a-tree-card taxo-tree-card' }, treeBox);
   const body = h('div', { class: 'taxo-body' }, treeCard, detailEl);
@@ -320,7 +326,10 @@ export function mount(panel, sub) {
   wireTaxonomyTips(detailEl);
 
   panel.replaceChildren(
-    h('header', { class: 'taxo-head' }, h('h1', {}, L(STR.title)), h('p', { class: 'lead' }, L(STR.lead))),
+    h('header', { class: 'taxo-head' },
+      h('h1', {}, L(STR.title)),
+      h('p', { class: 'lead' }, L(STR.lead)),
+      h('p', { class: 'taxo-note taxo-clade-note', 'data-note': 'higher-clades' }, L(STR.cladeNote), ' ', cite('apg4', 'digitalatlas-angiosperms', 'tuebingen-dicots'))),
     h('div', { class: 'taxo-searchwrap' }, searchInput, results, msg),
     body,
     h('footer', { class: 'taxo-sources' }, h('h2', {}, L(STR.sources)), list()),

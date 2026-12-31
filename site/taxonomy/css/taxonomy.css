@@ -1,5 +1,5 @@
-/* Taxonomy tab: a browsable order -> family -> genus -> species tree with a
-   species panel (schematic flower + counts). Reuses the shared tree styles. */
+/* Taxonomy tab: a browsable higher-clade -> order -> family -> genus ->
+   species tree with a species panel (schematic flower + counts). */
 
 .taxo-head h1 { margin: 0 0 .35rem; }
 .taxo-head .lead { margin: 0 0 1rem; color: var(--muted); max-width: 60em; }
@@ -47,6 +47,7 @@
 .taxo-facts code { font-size: .95em; background: var(--cyan-wash); padding: .05em .4em; border-radius: 5px; }
 
 .taxo-note { background: var(--note); border-radius: var(--radius); padding: .7rem .9rem; }
+.taxo-clade-note { max-width: 70em; margin: 0 0 1rem; font-size: .95rem; }
 .taxo-src { color: var(--muted); font-size: .9rem; margin: .8rem 0 0; }
 
 .taxo-children { margin: .4rem 0 0; padding-left: 1.3rem; }
@@ -54,7 +55,7 @@
 .taxo-below h3 { font-size: 1rem; margin: 0 0 .2rem; }
 .taxo-dim { color: var(--muted); font-size: .9rem; }
 
-/* Hover note on a family or genus in the tree or the breadcrumb. */
+/* Hover note on a higher clade, family or genus in the tree or breadcrumb. */
 .taxo-tip {
   position: fixed; z-index: 30; max-width: 24rem; pointer-events: none;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);

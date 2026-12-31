@@ -65,6 +65,21 @@ for (const device of Object.keys(devices)) {
         await page.screenshot({ path: `${SHOTS}/${tab}-${device}-${scheme}-${lang}.png`, fullPage: true });
         const overflow = await overflowOf(page);
         ok(overflow <= 0, `${tab} ${device} ${lang}: horizontal overflow ${overflow}px`);
+        if (tab === 'taxonomy') {
+          ok(await page.isVisible('[data-note="higher-clades"]'), `taxonomy ${device} ${scheme} ${lang}: higher-clade note visible`);
+          const treeFit = await page.evaluate(() => {
+            const card = document.querySelector('.taxo-tree-card');
+            const box = document.querySelector('.taxo-tree-box');
+            const cr = card.getBoundingClientRect();
+            const clipped = [...box.querySelectorAll('.a-row a')].filter((a) => {
+              if (!a.getClientRects().length) return false;
+              const r = a.getBoundingClientRect();
+              return r.left < cr.left - 1 || r.right > cr.right + 1;
+            }).map((a) => a.textContent);
+            return { card: card.scrollWidth - card.clientWidth, box: box.scrollWidth - box.clientWidth, clipped };
+          });
+          ok(treeFit.card <= 1 && treeFit.box <= 1 && treeFit.clipped.length === 0, `taxonomy ${device} ${scheme} ${lang}: deep tree labels fit ${JSON.stringify(treeFit)}`);
+        }
       }
       await ctx.close();
     }
@@ -554,10 +569,18 @@ for (const device of Object.keys(devices)) {
   const { ctx, page } = await newPage('desktop', 'light', 'en');
   await page.goto(`${BASE}/#taxonomy`, { waitUntil: 'networkidle' });
   await opened(page, 'taxonomy');
+  // One root, with the higher-clade explanation visible before the tree.
+  ok(await page.isVisible('[data-note="higher-clades"]'), 'taxonomy: higher-clade note visible');
+  ok((await page.textContent('[data-note="higher-clades"]')).includes('unranked clades'), 'taxonomy: note explains unranked clades');
+  const roots = await page.$$eval('.taxo-tree-box > .a-root > li', (ls) => ls.map((li) => li.dataset.id));
+  ok(roots.join() === 'spermatophyta', `taxonomy: one Spermatophyta root: ${roots}`);
+  ok((await page.textContent('.taxo-tree-box li[data-id="spermatophyta"] > .a-row .a-count')).trim() === '57', 'taxonomy: root displays 57 species');
   // Bread wheat by default: a flower figure and the counts table.
   ok(/Triticum aestivum/.test(await page.textContent('.taxo-name')), 'taxonomy: bread wheat by default');
   ok(await page.isVisible('.taxo-fig svg'), 'taxonomy: a flower figure is drawn');
   ok((await page.locator('.taxo-table tr').count()) >= 7, 'taxonomy: the counts table (four whorls plus symmetry, ovary, sex)');
+  const wheatPath = await page.$$eval('.taxo-path a', (as) => as.map((a) => a.dataset.id));
+  ok(wheatPath.join(' > ') === 'spermatophyta > angiospermae > mesangiosperms > monocots > poales > poaceae > triticum > triticum-aestivum', `taxonomy: wheat path through the higher clades: ${wheatPath.join(' > ')}`);
   // Search a common name, the species opens with its flower.
   await page.fill('.taxo-search', 'amandier');
   await page.keyboard.press('Enter');
@@ -565,7 +588,7 @@ for (const device of Object.keys(devices)) {
   ok(hashOf(page) === '#taxonomy/prunus-dulcis', `taxonomy: search route: ${page.url()}`);
   ok(await page.isVisible('.taxo-fig svg'), 'taxonomy: almond flower drawn');
   await page.screenshot({ path: `${SHOTS}/interact-4-taxonomy-almond.png`, fullPage: true });
-  // Every taxon (order, family, genus, species) opens with its name.
+  // Every taxon (higher clade, order, family, genus, species) opens with its name.
   const taxa = await page.evaluate(async () => (await import('./taxonomy/js/taxa.js')).TAXA.map((t) => ({ id: t.id, name: t.name })));
   for (const { id, name } of taxa) {
     await page.evaluate((id) => { location.hash = `taxonomy/${id}`; }, id);
@@ -574,6 +597,17 @@ for (const device of Object.keys(devices)) {
   ok(taxa.length >= 8, `taxonomy: ${taxa.length} taxa rendered`);
   const spCount = await page.evaluate(async () => (await import('./taxonomy/js/taxa.js')).TAXA.filter((t) => t.rank === 'species').length);
   ok(spCount === 57, `taxonomy: ${spCount} species (all propagation species included)`);
+  // The displayed counters include every species below each higher clade.
+  for (const [id, n] of Object.entries({ spermatophyta: 57, acrogymnospermae: 2, angiospermae: 55, mesangiosperms: 54, magnoliids: 1, monocots: 1, eudicots: 52 })) {
+    await page.evaluate((id) => { location.hash = `taxonomy/${id}`; }, id);
+    await page.waitForFunction((id) => document.querySelector('.taxo-tree-box a[aria-current="true"]')?.dataset.id === id, id);
+    const shown = (await page.textContent(`.taxo-tree-box li[data-id="${id}"] > .a-row .a-count`)).trim();
+    ok(shown === String(n), `taxonomy: ${id} displays ${n} species (shown ${shown})`);
+  }
+  // The root uses the explicit unranked-clade label, not an invented division.
+  await page.evaluate(() => { location.hash = 'taxonomy/spermatophyta'; });
+  await page.waitForFunction(() => document.querySelector('.taxo-tree-box a[aria-current="true"]')?.dataset.id === 'spermatophyta');
+  ok((await page.textContent('.taxo-rankline')).includes('clade (unranked)'), 'taxonomy: root rank is clade (unranked)');
   // A gymnosperm has no ovary: the row says “naked”, with no anatomy link.
   await page.evaluate(() => { location.hash = 'taxonomy/pinus-sylvestris'; });
   await page.waitForFunction(() => /Pinus sylvestris/.test(document.querySelector('.taxo-name')?.textContent ?? ''));
